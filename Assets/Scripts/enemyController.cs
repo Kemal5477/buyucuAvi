@@ -12,13 +12,34 @@ public class enemyController : MonoBehaviour
     private bool hasEntered = false;
     private float timer = 0f;
 
+    /// <summary>
+    /// Kapıdan giriş animasyonu bittiğinde true döner; enemyAI_sc bu sinyalle devreye girer.
+    /// </summary>
+    public bool HasEntered => hasEntered || stopPoint == null;
+
     void Start()
     {
         animator = GetComponent<Animator>();
         spriteRenderer = GetComponent<SpriteRenderer>();
 
-        // Başlangıçta arka planın (0) arkasında gizli dursun
-        if (spriteRenderer != null) spriteRenderer.sortingOrder = -1;
+        // Başlangıçta henüz giriş yapmadıysa arka planın (0) arkasında gizli dursun
+        if (!hasEntered && spriteRenderer != null) spriteRenderer.sortingOrder = -1;
+    }
+
+    /// <summary>
+    /// Eğitim (training) modunda kapı beklemesini atlayıp düşmanı doğrudan arenaya alır.
+    /// </summary>
+    public void CompleteEntryImmediately()
+    {
+        if (animator == null) animator = GetComponent<Animator>();
+        if (spriteRenderer == null) spriteRenderer = GetComponent<SpriteRenderer>();
+
+        hasEntered = true;
+        if (spriteRenderer != null) spriteRenderer.sortingOrder = 2;
+        if (animator != null) animator.SetBool("isWalking", false);
+
+        if (stopPoint != null)
+            transform.position = stopPoint.position;
     }
 
     void Update()
