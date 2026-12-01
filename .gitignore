@@ -136,3 +136,12 @@ crashlytics-build.properties
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Unity ML-Agents training outputs & Python environments
+/results/
+/summaries/
+/.venv-mlagents/
+/venv/
+__pycache__/
+*.pyc
+
