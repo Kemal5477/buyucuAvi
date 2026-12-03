@@ -11,21 +11,26 @@ public class bizController : MonoBehaviour
     [SerializeField] Vector2 sinirY = new Vector2(-3.3f, -1.0f);
 
     [SerializeField] Transform firePoint;
-    [SerializeField] float fireRate = 1.0f;
-    float nextFireTime = 0f;
 
-    [Header("Alev Hareket Ayarı")]
+    [Header("Mermi Hız Ayarları")]
     [SerializeField] float alevHizi = 12f;
+    [SerializeField] float buzHizi = 10f;
 
     [Header("Animasyon Ayarı")]
-    [SerializeField] private float attackDuration = 0.35f; // Ateş animasyonunun Idle'a dönme süresi
+    [SerializeField] private float attackDuration = 0.35f;
     private float attackEndTime = 0f;
     private bool isAttacking = false;
 
     private Animator animator;
 
-    // prefabs
+    [Header("Prefabs")]
     [SerializeField] GameObject alevPrefab;
+    [SerializeField] GameObject buzPrefab;
+    [SerializeField] GameObject karaDelikPrefab;
+
+    [Header("Ulti Ayarı")]
+    [SerializeField] Transform dusmanHedef; // Sahnede düşman objesini buraya sürükleyin
+    [SerializeField] float karaDelikSuresi = 3f;
 
     void Start()
     {
@@ -37,15 +42,8 @@ public class bizController : MonoBehaviour
     {
         movement.x = Input.GetAxisRaw("Horizontal");
         movement.y = Input.GetAxisRaw("Vertical");
-
         movement = movement.normalized;
 
-        if (Input.GetMouseButtonDown(0))
-        {
-            OnFire();
-        }
-
-        // Ateş animasyonu süresi dolduysa isFire'ı kapatıp Idle'a döndür
         if (isAttacking && Time.time >= attackEndTime)
         {
             isAttacking = false;
@@ -58,51 +56,87 @@ public class bizController : MonoBehaviour
         ClampPosition();
     }
 
-    public void OnFire()
+    // 1. Slot: Alev Saldırısı
+    public void AlevSaldirisi()
     {
-        if (Time.time >= nextFireTime)
+        MermiAtesle(alevPrefab, alevHizi);
+    }
+
+    // 2. Slot: Buz Saldırısı
+    public void BuzSaldirisi()
+    {
+        MermiAtesle(buzPrefab, buzHizi);
+    }
+
+    // 3. Slot: Kara Delik Ulti (Düşman neredeyse tam üstünde açılır)
+    public void UltiSaldirisi()
+    {
+        if (karaDelikPrefab == null)
         {
-            if (alevPrefab == null || firePoint == null || Camera.main == null)
-                return;
-
-            // Mouse ekran konumunu al
-            Vector3 imlecKonumu = Input.mousePosition;
-
-            // Kameranın Z uzaklığını hesaba kat
-            imlecKonumu.z = Mathf.Abs(Camera.main.transform.position.z);
-
-            // Ekran koordinatını dünya koordinatına çevir
-            imlecKonumu = Camera.main.ScreenToWorldPoint(imlecKonumu);
-
-            // FirePoint ile mouse arasındaki yönü hesapla
-            Vector2 yon = ((Vector2)imlecKonumu - (Vector2)firePoint.position).normalized;
-
-            if (yon.sqrMagnitude < 0.0001f)
-                return;
-
-            // Merminin bakacağı açıyı hesapla
-            float aci = Mathf.Atan2(yon.y, yon.x) * Mathf.Rad2Deg - 90f;
-
-            Quaternion donus = Quaternion.Euler(0f, 0f, aci);
-
-            // Mermiyi oluştur
-            GameObject alev = Instantiate(alevPrefab, firePoint.position, donus);
-
-            // Mermiyi mouse yönünde hareket ettir
-            if (alev.TryGetComponent<Rigidbody2D>(out Rigidbody2D alevRb))
-            {
-                alevRb.linearVelocity = yon * alevHizi;
-            }
-
-            if (animator != null)
-            {
-                animator.SetBool("isFire", true);
-            }
-
-            isAttacking = true;
-            attackEndTime = Time.time + attackDuration;
-            nextFireTime = Time.time + fireRate;
+            Debug.LogWarning("karaDelikPrefab Inspector'da atanmamış!");
+            return;
         }
+
+        Vector3 hedefKonum;
+
+        if (dusmanHedef != null)
+        {
+            hedefKonum = dusmanHedef.position;
+        }
+        else
+        {
+            // Düşman atanmadıysa farenin olduğu yerde açılır
+            hedefKonum = Input.mousePosition;
+            hedefKonum.z = Mathf.Abs(Camera.main.transform.position.z);
+            hedefKonum = Camera.main.ScreenToWorldPoint(hedefKonum);
+            hedefKonum.z = 0f;
+        }
+
+        GameObject karaDelik = Instantiate(karaDelikPrefab, hedefKonum, Quaternion.identity);
+        Destroy(karaDelik, karaDelikSuresi);
+        SaldiriAnimasyonuBaslat();
+    }
+
+    private void MermiAtesle(GameObject prefab, float hiz)
+    {
+        if (prefab == null || firePoint == null || Camera.main == null)
+            return;
+
+        Vector3 imlecKonumu = Input.mousePosition;
+        imlecKonumu.z = Mathf.Abs(Camera.main.transform.position.z);
+        imlecKonumu = Camera.main.ScreenToWorldPoint(imlecKonumu);
+
+        Vector2 yon = ((Vector2)imlecKonumu - (Vector2)firePoint.position).normalized;
+        if (yon.sqrMagnitude < 0.0001f)
+            return;
+
+        float aci = Mathf.Atan2(yon.y, yon.x) * Mathf.Rad2Deg - 90f;
+        Quaternion donus = Quaternion.Euler(0f, 0f, aci);
+
+        GameObject mermi = Instantiate(prefab, firePoint.position, donus);
+
+        // Rigidbody2D yoksa otomatik ekle ve hareket ayarlarını garantile
+        if (!mermi.TryGetComponent<Rigidbody2D>(out Rigidbody2D mermiRb))
+        {
+            mermiRb = mermi.AddComponent<Rigidbody2D>();
+        }
+        mermiRb.bodyType = RigidbodyType2D.Dynamic;
+        mermiRb.gravityScale = 0f;
+        mermiRb.linearVelocity = yon * hiz;
+
+        Destroy(mermi, 4f);
+        SaldiriAnimasyonuBaslat();
+    }
+
+    private void SaldiriAnimasyonuBaslat()
+    {
+        if (animator != null)
+        {
+            animator.SetBool("isFire", true);
+        }
+
+        isAttacking = true;
+        attackEndTime = Time.time + attackDuration;
     }
 
     void FixedUpdate()
