@@ -20,6 +20,7 @@ public class bizController : MonoBehaviour
     [SerializeField] private float attackDuration = 0.35f;
     private float attackEndTime = 0f;
     private bool isAttacking = false;
+    private bool isWalking=false;
 
     private Animator animator;
 
@@ -43,6 +44,8 @@ public class bizController : MonoBehaviour
         movement.x = Input.GetAxisRaw("Horizontal");
         movement.y = Input.GetAxisRaw("Vertical");
         movement = movement.normalized;
+        isWalkingf();
+
 
         if (isAttacking && Time.time >= attackEndTime)
         {
@@ -138,10 +141,32 @@ public class bizController : MonoBehaviour
         isAttacking = true;
         attackEndTime = Time.time + attackDuration;
     }
+    private void yurumeAnimasyonuBaslat(){
+
+        if(animator!=null){
+            if(isWalking){
+            animator.SetBool("isWalk",true);
+            }
+            else{
+                 animator.SetBool("isWalk",false);
+            }
+
+        }
+    }
+    private void isWalkingf(){
+        if(movement.x==0 &&  movement.y==0){
+            isWalking=false;
+        }
+        else{
+            isWalking=true;
+        }
+    }
 
     void FixedUpdate()
     {
         rb.linearVelocity = movement * speed;
+         yurumeAnimasyonuBaslat();
+
     }
 
     void ClampPosition()
