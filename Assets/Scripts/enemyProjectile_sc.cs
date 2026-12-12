@@ -19,6 +19,8 @@ public class enemyProjectile_sc : MonoBehaviour
     private Vector2 arenaOrigin;
     private float timer;
     private float closestDistance = float.MaxValue;
+    private float hitRewardScale = 1f;
+    private float missPenaltyScale = 1f;
     private bool resolved;
 
     public void Launch(
@@ -27,7 +29,9 @@ public class enemyProjectile_sc : MonoBehaviour
         Vector2 moveDirection,
         float projectileSpeed,
         float targetHitRadius,
-        Vector2 originOffset)
+        Vector2 originOffset,
+        float rewardScale = 1f,
+        float missScale = 1f)
     {
         owner = ownerAgent;
         target = targetTransform;
@@ -35,6 +39,8 @@ public class enemyProjectile_sc : MonoBehaviour
         speed = projectileSpeed;
         hitRadius = targetHitRadius;
         arenaOrigin = originOffset;
+        hitRewardScale = rewardScale;
+        missPenaltyScale = missScale;
         timer = 0f;
         resolved = false;
 
@@ -104,7 +110,7 @@ public class enemyProjectile_sc : MonoBehaviour
 
         if (owner != null)
         {
-            owner.NotifyProjectileHit();
+            owner.NotifyProjectileHit(hitRewardScale);
         }
 
         Destroy(gameObject);
@@ -117,7 +123,7 @@ public class enemyProjectile_sc : MonoBehaviour
 
         if (owner != null)
         {
-            owner.NotifyProjectileMissed(closestDistance);
+            owner.NotifyProjectileMissed(closestDistance, missPenaltyScale);
         }
 
         Destroy(gameObject);
