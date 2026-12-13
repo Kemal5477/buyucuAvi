@@ -1,0 +1,559 @@
+fileFormatVersion: 2
+guid: 977a76f52efc8e84e9cb1cee84699bd8
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1742321415472045808
+    second: easyModeButtonpngs_0
+  - first:
+      213: 7627334850083244446
+    second: easyModeButtonpngs_1
+  - first:
+      213: -1822970391994458770
+    second: easyModeButtonpngs_2
+  - first:
+      213: -6591970299826352204
+    second: easyModeButtonpngs_3
+  - first:
+      213: -4372453317237133930
+    second: easyModeButtonpngs_4
+  - first:
+      213: -3698094931739707051
+    second: easyModeButtonpngs_5
+  - first:
+      213: 6493602513338092974
+    second: easyModeButtonpngs_6
+  - first:
+      213: -1612092424688555927
+    second: easyModeButtonpngs_7
+  - first:
+      213: -8367891357976469386
+    second: easyModeButtonpngs_8
+  - first:
+      213: 6049811654481584146
+    second: easyModeButtonpngs_9
+  - first:
+      213: -3762049474891895727
+    second: easyModeButtonpngs_10
+  - first:
+      213: 5462287190872076193
+    second: easyModeButtonpngs_11
+  - first:
+      213: -2888289304415849084
+    second: easyModeButtonpngs_12
+  - first:
+      213: 7100943495917629192
+    second: easyModeButtonpngs_13
+  - first:
+      213: 4640938709254527783
+    second: easyModeButtonpngs_14
+  - first:
+      213: 3790983746854267711
+    second: easyModeButtonpngs_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: easyModeButtonpngs_0
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 826
+        width: 338
+        height: 183
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 011ab3267e702d7e0800000000000000
+      internalID: -1742321415472045808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: easyModeButtonpngs_1
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 826
+        width: 337
+        height: 183
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e994b2282acb9d960800000000000000
+      internalID: 7627334850083244446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: easyModeButtonpngs_2
+      rect:
+        serializedVersion: 2
+        x: 793
+        y: 825
+        width: 331
+        height: 184
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6d9d15461283b6e0800000000000000
+      internalID: -1822970391994458770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: easyModeButtonpngs_3
+      rect:
+        serializedVersion: 2
+        x: 1177
+        y: 826
+        width: 334
+        height: 184
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bfcce420fd9484a0800000000000000
+      internalID: -6591970299826352204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: easyModeButtonpngs_4
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 571
+        width: 334
+        height: 184
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69d2a1dcfdce153c0800000000000000
+      internalID: -4372453317237133930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: easyModeButtonpngs_5
+      rect:
+        serializedVersion: 2
+        x: 409
+        y: 570
+        width: 336
+        height: 181
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5597bffb04abdacc0800000000000000
+      internalID: -3698094931739707051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: easyModeButtonpngs_6
+      rect:
+        serializedVersion: 2
+        x: 795
+        y: 572
+        width: 334
+        height: 179
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eadc910d419ed1a50800000000000000
+      internalID: 6493602513338092974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: easyModeButtonpngs_7
+      rect:
+        serializedVersion: 2
+        x: 1179
+        y: 572
+        width: 332
+        height: 177
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96827512b72b0a9e0800000000000000
+      internalID: -1612092424688555927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: easyModeButtonpngs_8
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 318
+        width: 334
+        height: 177
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67060c815274fdb80800000000000000
+      internalID: -8367891357976469386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: easyModeButtonpngs_9
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 316
+        width: 328
+        height: 182
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 210a46f75af35f350800000000000000
+      internalID: 6049811654481584146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: easyModeButtonpngs_10
+      rect:
+        serializedVersion: 2
+        x: 795
+        y: 315
+        width: 326
+        height: 184
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15caf9d4fe38acbc0800000000000000
+      internalID: -3762049474891895727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: easyModeButtonpngs_11
+      rect:
+        serializedVersion: 2
+        x: 1179
+        y: 316
+        width: 326
+        height: 184
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1afa8197241fdcb40800000000000000
+      internalID: 5462287190872076193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: easyModeButtonpngs_12
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 58
+        width: 326
+        height: 184
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 485bbb13e2cbae7d0800000000000000
+      internalID: -2888289304415849084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: easyModeButtonpngs_13
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 58
+        width: 325
+        height: 187
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80f6a44bc7e9b8260800000000000000
+      internalID: 7100943495917629192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: easyModeButtonpngs_14
+      rect:
+        serializedVersion: 2
+        x: 795
+        y: 60
+        width: 332
+        height: 185
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72bd975da2de76040800000000000000
+      internalID: 4640938709254527783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: easyModeButtonpngs_15
+      rect:
+        serializedVersion: 2
+        x: 1178
+        y: 59
+        width: 328
+        height: 186
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3b278cd1a74c9430800000000000000
+      internalID: 3790983746854267711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      easyModeButtonpngs_0: -1742321415472045808
+      easyModeButtonpngs_1: 7627334850083244446
+      easyModeButtonpngs_10: -3762049474891895727
+      easyModeButtonpngs_11: 5462287190872076193
+      easyModeButtonpngs_12: -2888289304415849084
+      easyModeButtonpngs_13: 7100943495917629192
+      easyModeButtonpngs_14: 4640938709254527783
+      easyModeButtonpngs_15: 3790983746854267711
+      easyModeButtonpngs_2: -1822970391994458770
+      easyModeButtonpngs_3: -6591970299826352204
+      easyModeButtonpngs_4: -4372453317237133930
+      easyModeButtonpngs_5: -3698094931739707051
+      easyModeButtonpngs_6: 6493602513338092974
+      easyModeButtonpngs_7: -1612092424688555927
+      easyModeButtonpngs_8: -8367891357976469386
+      easyModeButtonpngs_9: 6049811654481584146
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
