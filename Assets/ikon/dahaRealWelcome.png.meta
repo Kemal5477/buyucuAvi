@@ -1,0 +1,1842 @@
+fileFormatVersion: 2
+guid: 4fe07e7efc550084ea9cb7489013b917
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8616302379332729073
+    second: dahaRealWelcome_0
+  - first:
+      213: 1545576891672081166
+    second: dahaRealWelcome_1
+  - first:
+      213: -1114533471910903054
+    second: dahaRealWelcome_2
+  - first:
+      213: 619924153258722642
+    second: dahaRealWelcome_3
+  - first:
+      213: -3788980798018143911
+    second: dahaRealWelcome_4
+  - first:
+      213: 6973333074428078785
+    second: dahaRealWelcome_5
+  - first:
+      213: 8644314957950582315
+    second: dahaRealWelcome_6
+  - first:
+      213: -8227226984422214575
+    second: dahaRealWelcome_7
+  - first:
+      213: 8858260473237924115
+    second: dahaRealWelcome_8
+  - first:
+      213: -5479230598879231075
+    second: dahaRealWelcome_9
+  - first:
+      213: 3110097356425174497
+    second: dahaRealWelcome_10
+  - first:
+      213: 442328815052444232
+    second: dahaRealWelcome_11
+  - first:
+      213: 7785746275245857986
+    second: dahaRealWelcome_12
+  - first:
+      213: 7156664379354231113
+    second: dahaRealWelcome_13
+  - first:
+      213: 9176702681897367721
+    second: dahaRealWelcome_14
+  - first:
+      213: -2638473804120058634
+    second: dahaRealWelcome_15
+  - first:
+      213: -1992412783642769473
+    second: dahaRealWelcome_16
+  - first:
+      213: 9203357148383492625
+    second: dahaRealWelcome_17
+  - first:
+      213: -7958560423380074950
+    second: dahaRealWelcome_18
+  - first:
+      213: 7511490372125263196
+    second: dahaRealWelcome_19
+  - first:
+      213: 5418194510503441545
+    second: dahaRealWelcome_20
+  - first:
+      213: -451000667604737657
+    second: dahaRealWelcome_21
+  - first:
+      213: 8544457523620830916
+    second: dahaRealWelcome_22
+  - first:
+      213: -3007280997670989158
+    second: dahaRealWelcome_23
+  - first:
+      213: 8155471951686081627
+    second: dahaRealWelcome_24
+  - first:
+      213: 4358474287781890247
+    second: dahaRealWelcome_25
+  - first:
+      213: 1712497680089042066
+    second: dahaRealWelcome_26
+  - first:
+      213: -7007546597810907903
+    second: dahaRealWelcome_27
+  - first:
+      213: -2352846998807717520
+    second: dahaRealWelcome_28
+  - first:
+      213: 2923925309720917334
+    second: dahaRealWelcome_29
+  - first:
+      213: 7537426486227667243
+    second: dahaRealWelcome_30
+  - first:
+      213: -3404337312469699992
+    second: dahaRealWelcome_31
+  - first:
+      213: -1047621603480607083
+    second: dahaRealWelcome_32
+  - first:
+      213: 5354912077445949658
+    second: dahaRealWelcome_33
+  - first:
+      213: 4250471445812137721
+    second: dahaRealWelcome_34
+  - first:
+      213: 4383643551526852736
+    second: dahaRealWelcome_35
+  - first:
+      213: 4363368846229949872
+    second: dahaRealWelcome_36
+  - first:
+      213: 6944076983285046940
+    second: dahaRealWelcome_37
+  - first:
+      213: -3935268088827882260
+    second: dahaRealWelcome_38
+  - first:
+      213: 6811466087929329597
+    second: dahaRealWelcome_39
+  - first:
+      213: -6918597307995480364
+    second: dahaRealWelcome_40
+  - first:
+      213: 1223564329097023257
+    second: dahaRealWelcome_41
+  - first:
+      213: -4824482446205116340
+    second: dahaRealWelcome_42
+  - first:
+      213: -2827723334967376989
+    second: dahaRealWelcome_43
+  - first:
+      213: -8790808158513036944
+    second: dahaRealWelcome_44
+  - first:
+      213: 9033423414275647029
+    second: dahaRealWelcome_45
+  - first:
+      213: -8431593034627682428
+    second: dahaRealWelcome_46
+  - first:
+      213: 7593233790298651450
+    second: dahaRealWelcome_47
+  - first:
+      213: 1919660339855777970
+    second: dahaRealWelcome_48
+  - first:
+      213: 8424603546263584722
+    second: dahaRealWelcome_49
+  - first:
+      213: -8107714612208312174
+    second: dahaRealWelcome_50
+  - first:
+      213: -4959717406441787734
+    second: dahaRealWelcome_51
+  - first:
+      213: 8144744264608069858
+    second: dahaRealWelcome_52
+  - first:
+      213: -4489235470512433663
+    second: dahaRealWelcome_53
+  - first:
+      213: -5251346463685622479
+    second: dahaRealWelcome_54
+  - first:
+      213: 4931982926099637230
+    second: dahaRealWelcome_55
+  - first:
+      213: -7908647423411889447
+    second: dahaRealWelcome_56
+  - first:
+      213: 154045657853476594
+    second: dahaRealWelcome_57
+  - first:
+      213: -7721603485977864282
+    second: dahaRealWelcome_58
+  - first:
+      213: 7159992782650980470
+    second: dahaRealWelcome_59
+  - first:
+      213: 2992469757796203900
+    second: dahaRealWelcome_60
+  - first:
+      213: 5490750529855642383
+    second: dahaRealWelcome_61
+  - first:
+      213: 8682854500694599729
+    second: dahaRealWelcome_62
+  - first:
+      213: 2800437685762113846
+    second: dahaRealWelcome_63
+  - first:
+      213: 4069088314441633984
+    second: dahaRealWelcome_64
+  - first:
+      213: -3005776052008082392
+    second: dahaRealWelcome_65
+  - first:
+      213: -5968301404377382611
+    second: dahaRealWelcome_66
+  - first:
+      213: -6489764614700957414
+    second: dahaRealWelcome_67
+  - first:
+      213: -523236468520791394
+    second: dahaRealWelcome_68
+  - first:
+      213: 7146822053215629340
+    second: dahaRealWelcome_69
+  - first:
+      213: -995322822976771556
+    second: dahaRealWelcome_70
+  - first:
+      213: -6291685663346472462
+    second: dahaRealWelcome_71
+  - first:
+      213: -3212689042959124665
+    second: dahaRealWelcome_72
+  - first:
+      213: 4719718537355988189
+    second: dahaRealWelcome_73
+  - first:
+      213: 3806779633186754353
+    second: dahaRealWelcome_74
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: dahaRealWelcome_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3572
+        width: 765
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f8fa75ec51439770800000000000000
+      internalID: 8616302379332729073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dahaRealWelcome_1
+      rect:
+        serializedVersion: 2
+        x: 765
+        y: 3572
+        width: 765
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e03ba218efdf27510800000000000000
+      internalID: 1545576891672081166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dahaRealWelcome_2
+      rect:
+        serializedVersion: 2
+        x: 1530
+        y: 3572
+        width: 765
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f2c77c56b16880f0800000000000000
+      internalID: -1114533471910903054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dahaRealWelcome_3
+      rect:
+        serializedVersion: 2
+        x: 2295
+        y: 3572
+        width: 765
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 255cbae9bb96a9800800000000000000
+      internalID: 619924153258722642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dahaRealWelcome_4
+      rect:
+        serializedVersion: 2
+        x: 3060
+        y: 3572
+        width: 765
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9593a510a06da6bc0800000000000000
+      internalID: -3788980798018143911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dahaRealWelcome_5
+      rect:
+        serializedVersion: 2
+        x: 3825
+        y: 3572
+        width: 765
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1caa4c12c7146c060800000000000000
+      internalID: 6973333074428078785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dahaRealWelcome_6
+      rect:
+        serializedVersion: 2
+        x: 4590
+        y: 3572
+        width: 765
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2e7d3b97a6c6f770800000000000000
+      internalID: 8644314957950582315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dahaRealWelcome_7
+      rect:
+        serializedVersion: 2
+        x: 5355
+        y: 3572
+        width: 765
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 154710bb5a403dd80800000000000000
+      internalID: -8227226984422214575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dahaRealWelcome_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3062
+        width: 765
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 319ea33a7fcdeea70800000000000000
+      internalID: 8858260473237924115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dahaRealWelcome_9
+      rect:
+        serializedVersion: 2
+        x: 765
+        y: 3062
+        width: 765
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d934a5fecccd5f3b0800000000000000
+      internalID: -5479230598879231075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dahaRealWelcome_10
+      rect:
+        serializedVersion: 2
+        x: 1530
+        y: 3062
+        width: 765
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ed9a925119492b20800000000000000
+      internalID: 3110097356425174497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dahaRealWelcome_11
+      rect:
+        serializedVersion: 2
+        x: 2295
+        y: 3062
+        width: 765
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 842de17b6b7732600800000000000000
+      internalID: 442328815052444232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dahaRealWelcome_12
+      rect:
+        serializedVersion: 2
+        x: 3060
+        y: 3062
+        width: 765
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cc99579cf68c0c60800000000000000
+      internalID: 7785746275245857986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dahaRealWelcome_13
+      rect:
+        serializedVersion: 2
+        x: 3825
+        y: 3062
+        width: 765
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 941b91cd554915360800000000000000
+      internalID: 7156664379354231113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dahaRealWelcome_14
+      rect:
+        serializedVersion: 2
+        x: 4590
+        y: 3062
+        width: 765
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a8fddb08723a5f70800000000000000
+      internalID: 9176702681897367721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dahaRealWelcome_15
+      rect:
+        serializedVersion: 2
+        x: 5355
+        y: 3062
+        width: 765
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f4104ced02426bd0800000000000000
+      internalID: -2638473804120058634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dahaRealWelcome_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2552
+        width: 765
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb7860921278954e0800000000000000
+      internalID: -1992412783642769473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dahaRealWelcome_17
+      rect:
+        serializedVersion: 2
+        x: 765
+        y: 2552
+        width: 765
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11a3372a094e8bf70800000000000000
+      internalID: 9203357148383492625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dahaRealWelcome_18
+      rect:
+        serializedVersion: 2
+        x: 1530
+        y: 2552
+        width: 765
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3eb2f016738d8190800000000000000
+      internalID: -7958560423380074950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dahaRealWelcome_19
+      rect:
+        serializedVersion: 2
+        x: 2295
+        y: 2552
+        width: 765
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c550b4422bc2e3860800000000000000
+      internalID: 7511490372125263196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dahaRealWelcome_20
+      rect:
+        serializedVersion: 2
+        x: 3060
+        y: 2552
+        width: 765
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9847782533b413b40800000000000000
+      internalID: 5418194510503441545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dahaRealWelcome_21
+      rect:
+        serializedVersion: 2
+        x: 3825
+        y: 2552
+        width: 765
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 781a4f54849bdb9f0800000000000000
+      internalID: -451000667604737657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dahaRealWelcome_22
+      rect:
+        serializedVersion: 2
+        x: 4590
+        y: 2552
+        width: 765
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ce55d5e8d2049670800000000000000
+      internalID: 8544457523620830916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dahaRealWelcome_23
+      rect:
+        serializedVersion: 2
+        x: 5355
+        y: 2552
+        width: 765
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a92d90aadddf346d0800000000000000
+      internalID: -3007280997670989158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dahaRealWelcome_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2042
+        width: 765
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5c19efc78e0e2170800000000000000
+      internalID: 8155471951686081627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dahaRealWelcome_25
+      rect:
+        serializedVersion: 2
+        x: 765
+        y: 2042
+        width: 765
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c8c9e5c5496c7c30800000000000000
+      internalID: 4358474287781890247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dahaRealWelcome_26
+      rect:
+        serializedVersion: 2
+        x: 1530
+        y: 2042
+        width: 765
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29c436c119304c710800000000000000
+      internalID: 1712497680089042066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dahaRealWelcome_27
+      rect:
+        serializedVersion: 2
+        x: 2295
+        y: 2042
+        width: 765
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 105db723f7130ce90800000000000000
+      internalID: -7007546597810907903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dahaRealWelcome_28
+      rect:
+        serializedVersion: 2
+        x: 3060
+        y: 2042
+        width: 765
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 079d839de12095fd0800000000000000
+      internalID: -2352846998807717520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dahaRealWelcome_29
+      rect:
+        serializedVersion: 2
+        x: 3825
+        y: 2042
+        width: 765
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65570bbd39ed39820800000000000000
+      internalID: 2923925309720917334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dahaRealWelcome_30
+      rect:
+        serializedVersion: 2
+        x: 4590
+        y: 2042
+        width: 765
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b29883844715a9860800000000000000
+      internalID: 7537426486227667243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dahaRealWelcome_31
+      rect:
+        serializedVersion: 2
+        x: 5355
+        y: 2042
+        width: 765
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 862b2a2504d51c0d0800000000000000
+      internalID: -3404337312469699992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dahaRealWelcome_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1532
+        width: 765
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5966381c3b91671f0800000000000000
+      internalID: -1047621603480607083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dahaRealWelcome_33
+      rect:
+        serializedVersion: 2
+        x: 765
+        y: 1532
+        width: 765
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad86d93b928705a40800000000000000
+      internalID: 5354912077445949658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dahaRealWelcome_34
+      rect:
+        serializedVersion: 2
+        x: 1530
+        y: 1532
+        width: 765
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fec29f8245bcfa30800000000000000
+      internalID: 4250471445812137721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dahaRealWelcome_35
+      rect:
+        serializedVersion: 2
+        x: 2295
+        y: 1532
+        width: 765
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08890b6a594d5dc30800000000000000
+      internalID: 4383643551526852736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dahaRealWelcome_36
+      rect:
+        serializedVersion: 2
+        x: 3060
+        y: 1532
+        width: 765
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bdca87f8dccd8c30800000000000000
+      internalID: 4363368846229949872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dahaRealWelcome_37
+      rect:
+        serializedVersion: 2
+        x: 3825
+        y: 1532
+        width: 765
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9edba999315e5060800000000000000
+      internalID: 6944076983285046940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dahaRealWelcome_38
+      rect:
+        serializedVersion: 2
+        x: 4590
+        y: 1532
+        width: 765
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce4db7de58e1369c0800000000000000
+      internalID: -3935268088827882260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dahaRealWelcome_39
+      rect:
+        serializedVersion: 2
+        x: 5355
+        y: 1532
+        width: 765
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db7b5aa7150378e50800000000000000
+      internalID: 6811466087929329597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dahaRealWelcome_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1022
+        width: 765
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4de94f897643cff90800000000000000
+      internalID: -6918597307995480364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dahaRealWelcome_41
+      rect:
+        serializedVersion: 2
+        x: 765
+        y: 1022
+        width: 765
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91fcaab4649faf010800000000000000
+      internalID: 1223564329097023257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dahaRealWelcome_42
+      rect:
+        serializedVersion: 2
+        x: 1530
+        y: 1022
+        width: 765
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4026d0c6cefb0db0800000000000000
+      internalID: -4824482446205116340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dahaRealWelcome_43
+      rect:
+        serializedVersion: 2
+        x: 2295
+        y: 1022
+        width: 765
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a3cf28db98e1c8d0800000000000000
+      internalID: -2827723334967376989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dahaRealWelcome_44
+      rect:
+        serializedVersion: 2
+        x: 3060
+        y: 1022
+        width: 765
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07189373e86c00680800000000000000
+      internalID: -8790808158513036944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dahaRealWelcome_45
+      rect:
+        serializedVersion: 2
+        x: 3825
+        y: 1022
+        width: 765
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 536a891fbba2d5d70800000000000000
+      internalID: 9033423414275647029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dahaRealWelcome_46
+      rect:
+        serializedVersion: 2
+        x: 4590
+        y: 1022
+        width: 765
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48feb58bec6fcfa80800000000000000
+      internalID: -8431593034627682428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dahaRealWelcome_47
+      rect:
+        serializedVersion: 2
+        x: 5355
+        y: 1022
+        width: 765
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3b7e3fc6e5906960800000000000000
+      internalID: 7593233790298651450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dahaRealWelcome_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 765
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b0628688e004aa10800000000000000
+      internalID: 1919660339855777970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dahaRealWelcome_49
+      rect:
+        serializedVersion: 2
+        x: 765
+        y: 512
+        width: 765
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2df79843a443ae470800000000000000
+      internalID: 8424603546263584722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dahaRealWelcome_50
+      rect:
+        serializedVersion: 2
+        x: 1530
+        y: 512
+        width: 765
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2906417448c9b7f80800000000000000
+      internalID: -8107714612208312174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dahaRealWelcome_51
+      rect:
+        serializedVersion: 2
+        x: 2295
+        y: 512
+        width: 765
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aae27baeb4b8b2bb0800000000000000
+      internalID: -4959717406441787734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dahaRealWelcome_52
+      rect:
+        serializedVersion: 2
+        x: 3060
+        y: 512
+        width: 765
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e83d5681c1f70170800000000000000
+      internalID: 8144744264608069858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dahaRealWelcome_53
+      rect:
+        serializedVersion: 2
+        x: 3825
+        y: 512
+        width: 765
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 106d503ef1803b1c0800000000000000
+      internalID: -4489235470512433663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dahaRealWelcome_54
+      rect:
+        serializedVersion: 2
+        x: 4590
+        y: 512
+        width: 765
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 135c38fc6387f17b0800000000000000
+      internalID: -5251346463685622479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dahaRealWelcome_55
+      rect:
+        serializedVersion: 2
+        x: 5355
+        y: 512
+        width: 765
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee3e57c275ce17440800000000000000
+      internalID: 4931982926099637230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dahaRealWelcome_56
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2
+        width: 765
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9dad9b9f117de3290800000000000000
+      internalID: -7908647423411889447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dahaRealWelcome_57
+      rect:
+        serializedVersion: 2
+        x: 765
+        y: 2
+        width: 765
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fe3c8ba5b7432200800000000000000
+      internalID: 154045657853476594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dahaRealWelcome_58
+      rect:
+        serializedVersion: 2
+        x: 1530
+        y: 2
+        width: 765
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a71fd15a8a57d490800000000000000
+      internalID: -7721603485977864282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dahaRealWelcome_59
+      rect:
+        serializedVersion: 2
+        x: 2295
+        y: 2
+        width: 765
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 678b54420876d5360800000000000000
+      internalID: 7159992782650980470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dahaRealWelcome_60
+      rect:
+        serializedVersion: 2
+        x: 3060
+        y: 2
+        width: 765
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7dba82d363678920800000000000000
+      internalID: 2992469757796203900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dahaRealWelcome_61
+      rect:
+        serializedVersion: 2
+        x: 3825
+        y: 2
+        width: 765
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0b55520480133c40800000000000000
+      internalID: 5490750529855642383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dahaRealWelcome_62
+      rect:
+        serializedVersion: 2
+        x: 4590
+        y: 2
+        width: 765
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 138ad462a22bf7870800000000000000
+      internalID: 8682854500694599729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dahaRealWelcome_63
+      rect:
+        serializedVersion: 2
+        x: 5355
+        y: 2
+        width: 765
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 631c773ec372dd620800000000000000
+      internalID: 2800437685762113846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 84328f903babeb0498b08998ae7ade56
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":8.0,"y":8.0},"gridSpriteSize":{"x":765.0,"y":510.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      dahaRealWelcome_0: 8616302379332729073
+      dahaRealWelcome_1: 1545576891672081166
+      dahaRealWelcome_10: 3110097356425174497
+      dahaRealWelcome_11: 442328815052444232
+      dahaRealWelcome_12: 7785746275245857986
+      dahaRealWelcome_13: 7156664379354231113
+      dahaRealWelcome_14: 9176702681897367721
+      dahaRealWelcome_15: -2638473804120058634
+      dahaRealWelcome_16: -1992412783642769473
+      dahaRealWelcome_17: 9203357148383492625
+      dahaRealWelcome_18: -7958560423380074950
+      dahaRealWelcome_19: 7511490372125263196
+      dahaRealWelcome_2: -1114533471910903054
+      dahaRealWelcome_20: 5418194510503441545
+      dahaRealWelcome_21: -451000667604737657
+      dahaRealWelcome_22: 8544457523620830916
+      dahaRealWelcome_23: -3007280997670989158
+      dahaRealWelcome_24: 8155471951686081627
+      dahaRealWelcome_25: 4358474287781890247
+      dahaRealWelcome_26: 1712497680089042066
+      dahaRealWelcome_27: -7007546597810907903
+      dahaRealWelcome_28: -2352846998807717520
+      dahaRealWelcome_29: 2923925309720917334
+      dahaRealWelcome_3: 619924153258722642
+      dahaRealWelcome_30: 7537426486227667243
+      dahaRealWelcome_31: -3404337312469699992
+      dahaRealWelcome_32: -1047621603480607083
+      dahaRealWelcome_33: 5354912077445949658
+      dahaRealWelcome_34: 4250471445812137721
+      dahaRealWelcome_35: 4383643551526852736
+      dahaRealWelcome_36: 4363368846229949872
+      dahaRealWelcome_37: 6944076983285046940
+      dahaRealWelcome_38: -3935268088827882260
+      dahaRealWelcome_39: 6811466087929329597
+      dahaRealWelcome_4: -3788980798018143911
+      dahaRealWelcome_40: -6918597307995480364
+      dahaRealWelcome_41: 1223564329097023257
+      dahaRealWelcome_42: -4824482446205116340
+      dahaRealWelcome_43: -2827723334967376989
+      dahaRealWelcome_44: -8790808158513036944
+      dahaRealWelcome_45: 9033423414275647029
+      dahaRealWelcome_46: -8431593034627682428
+      dahaRealWelcome_47: 7593233790298651450
+      dahaRealWelcome_48: 1919660339855777970
+      dahaRealWelcome_49: 8424603546263584722
+      dahaRealWelcome_5: 6973333074428078785
+      dahaRealWelcome_50: -8107714612208312174
+      dahaRealWelcome_51: -4959717406441787734
+      dahaRealWelcome_52: 8144744264608069858
+      dahaRealWelcome_53: -4489235470512433663
+      dahaRealWelcome_54: -5251346463685622479
+      dahaRealWelcome_55: 4931982926099637230
+      dahaRealWelcome_56: -7908647423411889447
+      dahaRealWelcome_57: 154045657853476594
+      dahaRealWelcome_58: -7721603485977864282
+      dahaRealWelcome_59: 7159992782650980470
+      dahaRealWelcome_6: 8644314957950582315
+      dahaRealWelcome_60: 2992469757796203900
+      dahaRealWelcome_61: 5490750529855642383
+      dahaRealWelcome_62: 8682854500694599729
+      dahaRealWelcome_63: 2800437685762113846
+      dahaRealWelcome_7: -8227226984422214575
+      dahaRealWelcome_8: 8858260473237924115
+      dahaRealWelcome_9: -5479230598879231075
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
