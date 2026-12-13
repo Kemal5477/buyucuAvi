@@ -32,6 +32,7 @@ public class bizController : MonoBehaviour
     [Header("Ulti Ayarı")]
     [SerializeField] Transform dusmanHedef; // Sahnede düşman objesini buraya sürükleyin
     [SerializeField] float karaDelikSuresi = 3f;
+    [SerializeField] float karaDelikHasari = 40f;
 
     void Start()
     {
@@ -82,10 +83,15 @@ public class bizController : MonoBehaviour
 
         Vector3 hedefKonum;
 
-        if (dusmanHedef != null)
-        {
-            hedefKonum = dusmanHedef.position;
-        }
+      if (dusmanHedef != null)
+{
+    hedefKonum = dusmanHedef.position;
+
+    if (dusmanHedef.TryGetComponent<enemyAI_sc>(out enemyAI_sc dusmanAI))
+    {
+        dusmanAI.ApplyBlackHoleStun(karaDelikSuresi, karaDelikHasari);
+    }
+}
         else
         {
             // Düşman atanmadıysa farenin olduğu yerde açılır

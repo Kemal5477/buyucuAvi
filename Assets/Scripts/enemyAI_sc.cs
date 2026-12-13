@@ -126,6 +126,7 @@ public class enemyAI_sc : Agent
     private float spreadCooldownTimer;
     private float castSlowTimer;
     private float iceSlowTimer;
+    private float stunTimer;
     private float hitFlashTimer;
 
     // Çift Dash & Dash sonrası +%10 hız takviyesi durumları
@@ -565,6 +566,12 @@ public class enemyAI_sc : Agent
             currentVelocity = Vector2.zero;
             return;
         }
+        if (stunTimer > 0f)
+        {
+           currentVelocity = Vector2.zero;
+           UpdateVisuals(Vector2.zero);
+           return;
+        }
 
         float moveX = Mathf.Clamp(actions.ContinuousActions[0], -1f, 1f);
         float moveY = Mathf.Clamp(actions.ContinuousActions[1], -1f, 1f);
@@ -667,6 +674,7 @@ public class enemyAI_sc : Agent
         if (dt <= 0f) return;
 
         if (cooldownTimer > 0f) cooldownTimer = Mathf.Max(0f, cooldownTimer - dt);
+         if (stunTimer > 0f) stunTimer = Mathf.Max(0f, stunTimer - dt);
         if (spreadCooldownTimer > 0f) spreadCooldownTimer = Mathf.Max(0f, spreadCooldownTimer - dt);
         if (castSlowTimer > 0f) castSlowTimer = Mathf.Max(0f, castSlowTimer - dt);
         if (repositionRewardCooldown > 0f) repositionRewardCooldown = Mathf.Max(0f, repositionRewardCooldown - dt);
@@ -1084,6 +1092,13 @@ public class enemyAI_sc : Agent
         iceSlowTimer = iceSlowDuration;
         UpdateSpriteTint();
     }
+    public void ApplyBlackHoleStun(float stunDuration, float damage)
+{
+    stunTimer = stunDuration;
+    dashTimer = 0f;
+    currentVelocity = Vector2.zero;
+    OnHitByPlayer(damage, false);
+}
 
     private void ApplyPositioningAndHazardRewards(Vector2 localSelfPos)
     {
@@ -1170,8 +1185,14 @@ public class enemyAI_sc : Agent
         }
     }
 
-    public void OnHitByPlayer(float damage = 10f, bool isIce = false)
+   public void OnHitByPlayer(float damage = 10f, bool isIce = false)
     {
+        // GERÇEK OYUNDA CAN DÜŞÜRME (Eğitim simülasyonu kapalıyken)
+        if (!IsTrainingSimulationActive)
+        {
+            GetComponent<CanSistemi>()?.HasarAl(damage);
+        }
+
         hitFlashTimer = 0.14f;
         if (hasTakeHitParam && animator != null)
         {
@@ -1200,10 +1221,16 @@ public class enemyAI_sc : Agent
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (other == null) return;
-        if (!string.IsNullOrEmpty(playerAttackTag) && SafeCompareTag(other.gameObject, playerAttackTag))
+
+        if (other.CompareTag("alev"))
         {
-            bool isIce = other.gameObject.name.IndexOf("Buz", StringComparison.OrdinalIgnoreCase) >= 0;
-            OnHitByPlayer(10f, isIce);
+            OnHitByPlayer(15f, false); // Alev hasarı + kırmızı efekt
+            Destroy(other.gameObject); // Mermiyi yok et
+        }
+        else if (other.CompareTag("buz"))
+        {
+            OnHitByPlayer(10f, true);  // Buz hasarı + mavi efekt + yavaşlatma
+            Destroy(other.gameObject); // Mermiyi yok et
         }
     }
 
@@ -1215,7 +1242,7 @@ public class enemyAI_sc : Agent
 
         // 1) AlevPrefab(Clone) ve BuzPrefab(Clone) mermilerinin isabet kontrolü (Collider2D olmasa bile)
         Rigidbody2D[] bodies = FindObjectsByType<Rigidbody2D>(FindObjectsSortMode.None);
-        for (int i = 0; i < bodies.Length; i++)
+       /* for (int i = 0; i < bodies.Length; i++)
         {
             Rigidbody2D rb = bodies[i];
             if (!IsRealPlayerProjectile(rb)) continue;
@@ -1234,7 +1261,7 @@ public class enemyAI_sc : Agent
                 OnHitByPlayer(10f, isIce);
                 Destroy(rb.gameObject);
             }
-        }
+        }*/
 
         // 2) UltiPrefab(Clone) Kara Delik taraması (düşük maliyet için saniyede ~8 kez)
         realBlackHoleScanTimer -= dt;
