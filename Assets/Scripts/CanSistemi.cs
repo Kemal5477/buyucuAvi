@@ -1,46 +1,32 @@
-using System;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using System.Collections;
 
 public class CanSistemi : MonoBehaviour
 {
-    public event Action<CanSistemi> OnDied;
-
     [Header("Can Ayarları")]
     public float maxCan = 100f;
     public float mevcutCan;
 
     [Header("UI Bağlantıları")]
-    public Image canBariDolgu;       // Kırmızı veya mor dolgu Image'ı
-    public TMP_Text canYazisiTMP;    // TextMeshPro kullandıysanız bunu bağlayın
-    public Text canYazisiLegacy;     // Normal (Legacy) Text kullandıysanız bunu bağlayın
+    public Image canBariDolgu;
+    public TMP_Text canYazisiTMP;
+    public Text canYazisiLegacy;
 
     private bool olduMu = false;
 
-    public bool OlduMu => olduMu;
+    [SerializeField] bool shield = false;
+    [SerializeField] int bonusDisableWaitTime = 5;
+    [SerializeField] GameObject shieldEffect;
+    Coroutine shieldCoroutine;
 
     void Start()
     {
-        if (mevcutCan <= 0f || mevcutCan > maxCan)
-        {
-            mevcutCan = maxCan;
-        }
-        ArayuzuGuncelle();
-    }
-
-    /// <summary>
-    /// Bölüm ve zorluk yöneticisinin düşman/oyuncu canını dinamik olarak ayarlamasını sağlar.
-    /// </summary>
-    public void CaniAyarla(float yeniMaxCan)
-    {
-        maxCan = Mathf.Max(1f, yeniMaxCan);
         mevcutCan = maxCan;
-        olduMu = false;
         ArayuzuGuncelle();
     }
 
-    // Düşman mermileri (enemyProjectile_sc) doğrudan "TakeDamage" adını aradığı için bunu ekledik
     public void TakeDamage(float miktar)
     {
         HasarAl(miktar);
@@ -48,13 +34,18 @@ public class CanSistemi : MonoBehaviour
 
     public void HasarAl(float miktar)
     {
-        if (olduMu) return;
+        if (olduMu || shield) return;
 
         mevcutCan = Mathf.Clamp(mevcutCan - miktar, 0f, maxCan);
         ArayuzuGuncelle();
 
         if (mevcutCan <= 0f)
         {
+            GameObject smObj = GameObject.Find("SpawnManager");
+            if (smObj != null && smObj.TryGetComponent<SpawnManager_sc>(out SpawnManager_sc sm))
+            {
+                sm.OnPlayerDeath();
+            }
             Ol();
         }
     }
@@ -76,7 +67,34 @@ public class CanSistemi : MonoBehaviour
     {
         olduMu = true;
         Debug.Log(gameObject.name + " yenildi!");
-        OnDied?.Invoke(this);
         gameObject.SetActive(false);
+    }
+
+    public void canEkle(float miktar)
+    {
+        if (olduMu) return;
+
+        mevcutCan = Mathf.Clamp(mevcutCan + miktar, 0f, maxCan);
+        ArayuzuGuncelle();
+    }
+
+    public void EnableShield()
+    {
+        shield = true;
+        if (shieldEffect != null) shieldEffect.SetActive(true);
+
+        if (shieldCoroutine != null)
+        {
+            StopCoroutine(shieldCoroutine);
+        }
+        shieldCoroutine = StartCoroutine(DisableShieldRoutine());
+    }
+
+    IEnumerator DisableShieldRoutine()
+    {
+        yield return new WaitForSeconds(bonusDisableWaitTime);
+        shield = false;
+        if (shieldEffect != null) shieldEffect.SetActive(false);
+        shieldCoroutine = null;
     }
 }

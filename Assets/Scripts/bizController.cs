@@ -214,4 +214,5 @@ public class bizController : MonoBehaviour
         p.y = Mathf.Clamp(p.y, sinirY.x, sinirY.y);
         this.transform.position = p;
     }
+    
 }
