@@ -14,11 +14,11 @@ public class MainMenuController : MonoBehaviour
     public Button masterModeButton;
     public Button quitButton;
 
-    [Header("Buton Hover & Nefes Animasyonu")]
+    [Header("Buton Hover Efekti")]
     public bool enableButtonAnimations = true;
-    public float hoverScale = 1.08f;
-    public float pulseAmplitude = 0.018f;
-    public float pulseSpeed = 2.6f;
+    public float hoverScale = 1.05f;
+    public float pulseAmplitude = 0f;
+    public float pulseSpeed = 0f;
 
     private void Start()
     {
@@ -99,10 +99,10 @@ public class MainMenuController : MonoBehaviour
 /// </summary>
 public class MenuButtonHoverEffect : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerDownHandler, IPointerUpHandler
 {
-    public float hoverScale = 1.08f;
-    public float pressScale = 0.95f;
-    public float pulseAmplitude = 0.018f;
-    public float pulseSpeed = 2.6f;
+    public float hoverScale = 1.05f;
+    public float pressScale = 0.96f;
+    public float pulseAmplitude = 0f;
+    public float pulseSpeed = 0f;
     public float phaseOffset = 0f;
 
     private Vector3 baseScale = Vector3.one;

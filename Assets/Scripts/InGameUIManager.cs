@@ -20,7 +20,7 @@ public class InGameUIManager : MonoBehaviour
     private Text stageHudText;
     private Text aiTelemetryText;
     private GameObject aiTelemetryPanel;
-    private bool showTelemetry = true;
+    private bool showTelemetry = false;
     private float telemetryRefreshTimer;
 
     // Pause Menüsü
@@ -125,14 +125,10 @@ public class InGameUIManager : MonoBehaviour
         if (pauseOverlay != null) pauseOverlay.SetActive(false);
         if (resultOverlay != null) resultOverlay.SetActive(true);
 
-        resultTitleText.text = $"BÖLÜM {stage} / {maxStages} TAMAMLANDI!";
+        resultTitleText.text = $"BÖLÜM {stage} / {maxStages} TAMAMLANDI";
         resultTitleText.color = new Color(0.55f, 0.95f, 0.65f, 1f);
-
-        string aiNote = difficulty == GameSessionManager.GameDifficulty.EasyUntrained
-            ? "\n(Eğitimsiz AI bu bölümde öğrendiklerini bir sonraki bölüme taşıyor!)"
-            : "\n(Sonraki bölümde düşmanın canı ve hasarı biraz daha artacak.)";
-
-        resultSubtitleText.text = $"{GameSessionManager.GetDifficultyTitle(difficulty)}{aiNote}";
+        resultSubtitleText.text = "";
+        resultSubtitleText.gameObject.SetActive(false);
         primaryActionLabel.text = $"Bölüm {stage + 1}'e Geç";
     }
 
@@ -147,11 +143,10 @@ public class InGameUIManager : MonoBehaviour
         if (resultOverlay != null) resultOverlay.SetActive(true);
 
         bool isMaster = difficulty == GameSessionManager.GameDifficulty.MasterBoss;
-        resultTitleText.text = isMaster ? "MASTER BÜYÜCÜ YENİLDİ!" : "TEBRİKLER, KAZANDIN!";
+        resultTitleText.text = isMaster ? "MASTER BÜYÜCÜ YENİLDİ" : "KAZANDIN!";
         resultTitleText.color = new Color(1f, 0.86f, 0.35f, 1f);
-        resultSubtitleText.text = isMaster
-            ? "En güçlü tam eğitimli yapay zekâ boss'unu alt ettin!"
-            : $"{GameSessionManager.GetDifficultyTitle(difficulty)} modundaki tüm bölümleri tamamladın!";
+        resultSubtitleText.text = "";
+        resultSubtitleText.gameObject.SetActive(false);
         primaryActionLabel.text = "Baştan Oyna";
     }
 
@@ -165,15 +160,10 @@ public class InGameUIManager : MonoBehaviour
         if (pauseOverlay != null) pauseOverlay.SetActive(false);
         if (resultOverlay != null) resultOverlay.SetActive(true);
 
-        resultTitleText.text = "YENİLDİN!";
+        resultTitleText.text = "YENİLDİN";
         resultTitleText.color = new Color(1f, 0.42f, 0.42f, 1f);
-
-        string learningHint = difficulty == GameSessionManager.GameDifficulty.EasyUntrained
-            ? "\n(Tekrar denerken düşman AI bu turda öğrendiği deneyimleri korur.)"
-            : "";
-
-        string stageLabel = maxStages > 1 ? $"Bölüm {stage} / {maxStages}" : "Final Boss";
-        resultSubtitleText.text = $"{GameSessionManager.GetDifficultyTitle(difficulty)} — {stageLabel}{learningHint}";
+        resultSubtitleText.text = "";
+        resultSubtitleText.gameObject.SetActive(false);
         primaryActionLabel.text = "Tekrar Dene";
     }
 
@@ -197,10 +187,23 @@ public class InGameUIManager : MonoBehaviour
     {
         if (stageHudText == null) return;
 
-        string stageText = totalStages > 1
-            ? $"Bölüm {currentStage} / {totalStages}"
-            : "Tek Bölüm — Final Boss";
-        stageHudText.text = $"{GameSessionManager.GetDifficultyTitle(currentDifficulty)}  |  {stageText}";
+        string shortMode;
+        switch (currentDifficulty)
+        {
+            case GameSessionManager.GameDifficulty.EasyUntrained:
+                shortMode = "KOLAY";
+                break;
+            case GameSessionManager.GameDifficulty.HardPretrained:
+                shortMode = "ZOR";
+                break;
+            default:
+                shortMode = "MASTER";
+                break;
+        }
+
+        stageHudText.text = totalStages > 1
+            ? $"{shortMode}  •  Bölüm {currentStage} / {totalStages}"
+            : $"{shortMode}  •  Final";
     }
 
     private void RefreshAiTelemetryText()
@@ -250,16 +253,16 @@ public class InGameUIManager : MonoBehaviour
 
     private void BuildTopHud(Transform parent)
     {
-        // Sol üst: Zorluk & Bölüm bandı
-        GameObject hudBar = CreatePanel(parent, "StageHudBar", new Color(0.06f, 0.05f, 0.1f, 0.72f));
+        // Üst orta: Sade Zorluk & Bölüm bandı
+        GameObject hudBar = CreatePanel(parent, "StageHudBar", new Color(0.06f, 0.05f, 0.1f, 0.65f));
         RectTransform hudRt = hudBar.GetComponent<RectTransform>();
         hudRt.anchorMin = new Vector2(0.5f, 1f);
         hudRt.anchorMax = new Vector2(0.5f, 1f);
         hudRt.pivot = new Vector2(0.5f, 1f);
         hudRt.anchoredPosition = new Vector2(0f, -14f);
-        hudRt.sizeDelta = new Vector2(660f, 44f);
+        hudRt.sizeDelta = new Vector2(360f, 38f);
 
-        stageHudText = CreateText(hudBar.transform, "StageHudText", "", 22, TextAnchor.MiddleCenter, new Color(0.96f, 0.92f, 0.8f, 1f));
+        stageHudText = CreateText(hudBar.transform, "StageHudText", "", 20, TextAnchor.MiddleCenter, new Color(0.96f, 0.92f, 0.8f, 1f));
         StretchRect(stageHudText.rectTransform, 10f, 4f);
 
         // Sol alt / üst alt satır: Canlı AI Öğrenme Göstergesi (Jüri ve oynanış videosu için)
@@ -275,14 +278,14 @@ public class InGameUIManager : MonoBehaviour
         StretchRect(aiTelemetryText.rectTransform, 12f, 4f);
         aiTelemetryPanel.SetActive(showTelemetry);
 
-        // Sağ üst: Tıklanabilir Pause / ESC butonu
-        Button pauseBtn = CreateButton(parent, "TopPauseButton", "||  ESC", new Color(0.16f, 0.14f, 0.24f, 0.85f), TogglePause, 19);
+        // Sağ üst: Tıklanabilir Pause butonu
+        Button pauseBtn = CreateButton(parent, "TopPauseButton", "||", new Color(0.16f, 0.14f, 0.24f, 0.8f), TogglePause, 20);
         RectTransform pbRt = pauseBtn.GetComponent<RectTransform>();
         pbRt.anchorMin = new Vector2(1f, 1f);
         pbRt.anchorMax = new Vector2(1f, 1f);
         pbRt.pivot = new Vector2(1f, 1f);
-        pbRt.anchoredPosition = new Vector2(-18f, -14f);
-        pbRt.sizeDelta = new Vector2(126f, 44f);
+        pbRt.anchoredPosition = new Vector2(-16f, -14f);
+        pbRt.sizeDelta = new Vector2(54f, 38f);
     }
 
     private void BuildPausePanel(Transform parent)
@@ -294,19 +297,19 @@ public class InGameUIManager : MonoBehaviour
         RectTransform boxRt = box.GetComponent<RectTransform>();
         boxRt.anchorMin = new Vector2(0.5f, 0.5f);
         boxRt.anchorMax = new Vector2(0.5f, 0.5f);
-        boxRt.sizeDelta = new Vector2(460f, 390f);
+        boxRt.sizeDelta = new Vector2(420f, 340f);
 
-        Text title = CreateText(box.transform, "PauseTitle", "OYUN DURAKLATILDI", 34, TextAnchor.MiddleCenter, new Color(0.98f, 0.86f, 0.45f, 1f));
+        Text title = CreateText(box.transform, "PauseTitle", "DURAKLATILDI", 30, TextAnchor.MiddleCenter, new Color(0.98f, 0.86f, 0.45f, 1f));
         RectTransform titleRt = title.rectTransform;
         titleRt.anchorMin = new Vector2(0f, 1f);
         titleRt.anchorMax = new Vector2(1f, 1f);
         titleRt.pivot = new Vector2(0.5f, 1f);
-        titleRt.anchoredPosition = new Vector2(0f, -26f);
-        titleRt.sizeDelta = new Vector2(0f, 52f);
+        titleRt.anchoredPosition = new Vector2(0f, -24f);
+        titleRt.sizeDelta = new Vector2(0f, 48f);
 
-        CreateMenuButton(box.transform, "ResumeBtn", "Devam Et (ESC)", new Color(0.2f, 0.52f, 0.34f, 1f), new Vector2(0f, 34f), TogglePause);
-        CreateMenuButton(box.transform, "RestartBtn", "Bölümü Yeniden Başlat", new Color(0.28f, 0.32f, 0.55f, 1f), new Vector2(0f, -44f), () => GameSessionManager.RetryCurrentStage());
-        CreateMenuButton(box.transform, "MainMenuBtn", "Ana Menüye Dön", new Color(0.52f, 0.2f, 0.24f, 1f), new Vector2(0f, -122f), () => GameSessionManager.ReturnToMainMenu());
+        CreateMenuButton(box.transform, "ResumeBtn", "Devam Et", new Color(0.2f, 0.52f, 0.34f, 1f), new Vector2(0f, 28f), TogglePause);
+        CreateMenuButton(box.transform, "RestartBtn", "Yeniden Başlat", new Color(0.28f, 0.32f, 0.55f, 1f), new Vector2(0f, -44f), () => GameSessionManager.RetryCurrentStage());
+        CreateMenuButton(box.transform, "MainMenuBtn", "Ana Menü", new Color(0.52f, 0.2f, 0.24f, 1f), new Vector2(0f, -116f), () => GameSessionManager.ReturnToMainMenu());
 
         pauseOverlay.SetActive(false);
     }
@@ -320,28 +323,29 @@ public class InGameUIManager : MonoBehaviour
         RectTransform boxRt = box.GetComponent<RectTransform>();
         boxRt.anchorMin = new Vector2(0.5f, 0.5f);
         boxRt.anchorMax = new Vector2(0.5f, 0.5f);
-        boxRt.sizeDelta = new Vector2(580f, 400f);
+        boxRt.sizeDelta = new Vector2(460f, 290f);
 
-        resultTitleText = CreateText(box.transform, "ResultTitle", "SONUÇ", 36, TextAnchor.MiddleCenter, Color.white);
+        resultTitleText = CreateText(box.transform, "ResultTitle", "SONUÇ", 32, TextAnchor.MiddleCenter, Color.white);
         RectTransform rtTitle = resultTitleText.rectTransform;
         rtTitle.anchorMin = new Vector2(0f, 1f);
         rtTitle.anchorMax = new Vector2(1f, 1f);
         rtTitle.pivot = new Vector2(0.5f, 1f);
         rtTitle.anchoredPosition = new Vector2(0f, -28f);
-        rtTitle.sizeDelta = new Vector2(-32f, 56f);
+        rtTitle.sizeDelta = new Vector2(-32f, 52f);
 
-        resultSubtitleText = CreateText(box.transform, "ResultSubtitle", "", 21, TextAnchor.MiddleCenter, new Color(0.86f, 0.86f, 0.92f, 1f));
+        resultSubtitleText = CreateText(box.transform, "ResultSubtitle", "", 18, TextAnchor.MiddleCenter, new Color(0.86f, 0.86f, 0.92f, 1f));
         RectTransform rtSub = resultSubtitleText.rectTransform;
         rtSub.anchorMin = new Vector2(0f, 1f);
         rtSub.anchorMax = new Vector2(1f, 1f);
         rtSub.pivot = new Vector2(0.5f, 1f);
-        rtSub.anchoredPosition = new Vector2(0f, -94f);
-        rtSub.sizeDelta = new Vector2(-48f, 92f);
+        rtSub.anchoredPosition = new Vector2(0f, -84f);
+        rtSub.sizeDelta = new Vector2(-40f, 40f);
+        resultSubtitleText.gameObject.SetActive(false);
 
-        primaryActionButton = CreateMenuButton(box.transform, "PrimaryActionBtn", "Devam", new Color(0.24f, 0.52f, 0.36f, 1f), new Vector2(0f, -44f), OnPrimaryResultActionClicked);
+        primaryActionButton = CreateMenuButton(box.transform, "PrimaryActionBtn", "Devam", new Color(0.24f, 0.52f, 0.36f, 1f), new Vector2(0f, -12f), OnPrimaryResultActionClicked);
         primaryActionLabel = primaryActionButton.GetComponentInChildren<Text>();
 
-        CreateMenuButton(box.transform, "ResultMainMenuBtn", "Ana Menüye Dön", new Color(0.45f, 0.22f, 0.28f, 1f), new Vector2(0f, -124f), () => GameSessionManager.ReturnToMainMenu());
+        CreateMenuButton(box.transform, "ResultMainMenuBtn", "Ana Menü", new Color(0.45f, 0.22f, 0.28f, 1f), new Vector2(0f, -88f), () => GameSessionManager.ReturnToMainMenu());
 
         resultOverlay.SetActive(false);
     }
@@ -353,7 +357,7 @@ public class InGameUIManager : MonoBehaviour
         rt.anchorMin = new Vector2(0.5f, 0.5f);
         rt.anchorMax = new Vector2(0.5f, 0.5f);
         rt.anchoredPosition = pos;
-        rt.sizeDelta = new Vector2(360f, 60f);
+        rt.sizeDelta = new Vector2(310f, 54f);
         return btn;
     }
 
