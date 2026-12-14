@@ -1,10 +1,13 @@
+using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
-using System.Collections;
 
 public class CanSistemi : MonoBehaviour
 {
+    public event Action<CanSistemi> OnDied;
+
     [Header("Can Ayarları")]
     public float maxCan = 100f;
     public float mevcutCan;
@@ -16,6 +19,8 @@ public class CanSistemi : MonoBehaviour
 
     private bool olduMu = false;
 
+    public bool OlduMu => olduMu;
+
     [SerializeField] bool shield = false;
     [SerializeField] int bonusDisableWaitTime = 5;
     [SerializeField] GameObject shieldEffect;
@@ -23,7 +28,21 @@ public class CanSistemi : MonoBehaviour
 
     void Start()
     {
+        if (mevcutCan <= 0f || mevcutCan > maxCan)
+        {
+            mevcutCan = maxCan;
+        }
+        ArayuzuGuncelle();
+    }
+
+    /// <summary>
+    /// Bölüm ve zorluk yöneticisinin düşman/oyuncu canını dinamik olarak ayarlamasını sağlar.
+    /// </summary>
+    public void CaniAyarla(float yeniMaxCan)
+    {
+        maxCan = Mathf.Max(1f, yeniMaxCan);
         mevcutCan = maxCan;
+        olduMu = false;
         ArayuzuGuncelle();
     }
 
@@ -50,23 +69,24 @@ public class CanSistemi : MonoBehaviour
         }
     }
 
-    private void ArayuzuGuncelle()
+    void ArayuzuGuncelle()
     {
         if (canBariDolgu != null)
         {
             canBariDolgu.fillAmount = mevcutCan / maxCan;
         }
 
-        string yazi = $"{Mathf.CeilToInt(mevcutCan)} / {Mathf.CeilToInt(maxCan)}";
+        string yazi = Mathf.CeilToInt(mevcutCan) + " / " + Mathf.CeilToInt(maxCan);
 
         if (canYazisiTMP != null) canYazisiTMP.text = yazi;
         if (canYazisiLegacy != null) canYazisiLegacy.text = yazi;
     }
 
-    private void Ol()
+    void Ol()
     {
         olduMu = true;
         Debug.Log(gameObject.name + " yenildi!");
+        OnDied?.Invoke(this);
         gameObject.SetActive(false);
     }
 

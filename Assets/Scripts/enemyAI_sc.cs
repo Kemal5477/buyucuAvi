@@ -1,113 +1,121 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
-using Unity.MLAgents;
-using Unity.MLAgents.Actuators;
-using Unity.MLAgents.Policies;
-using Unity.MLAgents.Sensors;
+using System.IO;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
 /// <summary>
-/// buyucuAvi — Uzak dövüş (alev/büyü) ve çoklu yetenek kaçınma odaklı ML-Agents Düşman Yapay Zekâsı.
-/// - Gözlemler (19 float):
-///   [1..2]  Düşmanın arena içi normalize konumu
-///   [3..5]  Oyuncuya bağıl vektör (X, Y) ve mesafe
-///   [6..7]  Oyuncunun anlık hızı (hareketli hedefe ileri nişan almak için)
-///   [8..9]  Düşmanın anlık hızı
-///   [10]    Büyü atış hazırlık oranı (cooldown)
-///   [11]    Buz yavaşlatma (chill) durumu [0..1]
-///   [12..16] En yakın gelen oyuncu mermisi (Alev hız 12 / Buz hız 10): aktif mi, bağıl X/Y, hız X/Y
-///   [17..19] Aktif Kara Delik Ultisi (UltiPrefab): aktif mi, merkeze bağıl X/Y
-///   [20..22] Kısa Dash dolum oranı, Uzun Dash dolum oranı, Dash/Hız Takviyesi durumu
-///   [23]     3'lü Yelpaze Saldırısı dolum oranı
-/// - Aksiyonlar: 3 Sürekli (MoveX, MoveY, AimLeadOffset) + 2 Ayrık dal:
-///   Dal 0 (Saldırı): 0 = Bekle, 1 = Tekli Alev (Attack1), 2 = 3'lü Karanlık Yelpaze (-25°/0°/+25°, 4s CD, Attack2)
-///   Dal 1 (Dash):    0 = Normal, 1 = Kısa Dash (0.1s / 2s CD), 2 = Uzun Dash (0.3s / 5s CD, Jump+Fall)
+/// buyucuAvi — Saf C# Online RL (EnemyRLBrain) Tabanlı Düşman Büyücü Yapay Zekâsı.
+/// - Harici paket (ML-Agents / Python / ONNX) gerektirmez; %100 lokaldir ve itch.io WebGL'de çalışır.
+/// - Kural tabanlı karar mekanizması içermez; hareket, nişan, 3 farklı büyü saldırısı ve çift dash
+///   kararlarının tamamı EnemyRLBrain sinir ağı tarafından verilir.
+/// - Hem Eğitimsiz (oyun oynandıkça sıfırdan öğrenen) hem de Ön Eğitimli (Resources JSON) modları destekler.
 /// </summary>
-[RequireComponent(typeof(BehaviorParameters))]
-public class enemyAI_sc : Agent
+public class enemyAI_sc : MonoBehaviour
 {
-    public const string DefaultBehaviorName = "EnemyWizard";
-    public const int ObservationCount = 23;
+    public const int ObservationCount = 25;
+    public const string HardModelResourcePath = "AIModels/hard_model";
+    public const string MasterModelResourcePath = "AIModels/master_model";
+
+    public enum AIBrainMode
+    {
+        UntrainedOnlineLearning = 0, // Kolay Mod: Sıfırdan başlar, oynadıkça öğrenir, ön eğitimli dosyaları ezmez
+        PretrainedHard = 1,          // Zor Mod: Orta seviye ön eğitimli ağırlıklarla başlar
+        PretrainedMaster = 2,        // Master Mod: Tam eğitimli en güçlü boss ağırlıklarıyla başlar
+        FastSimulationTrainer = 3    // Unity içi hızlı ön eğitim simülasyonu (hard_model.json & master_model.json üretir)
+    }
+
+    [Header("Yapay Zekâ Modu & Karar Ayarları")]
+    public AIBrainMode brainMode = AIBrainMode.UntrainedOnlineLearning;
+    [Tooltip("Kaç FixedUpdate adımında bir sinir ağından yeni karar alınacağı (3 = 60ms).")]
+    [Range(1, 10)] public int decisionPeriod = 3;
+    [Tooltip("Bölüm / zorluk sisteminin düşman hasarını ölçeklemesi için çarpan.")]
+    public float damageMultiplier = 1.0f;
 
     [Header("Hedef ve Giriş Bağlantıları")]
     [Tooltip("Boş bırakılırsa sahnedeki 'Biz' objesini otomatik bulur.")]
     public Transform target;
     private enemyController entryController;
 
-    [Header("Hareket ve Arena Sınırları")]
+    [Header("Hareket ve Eşit Arena Sınırları (Seçenek B: 14.0 x 2.5)")]
     public float moveSpeed = 5.0f;
-    [Tooltip("Büyü atarken kısa süreli yavaşlama çarpanı.")]
-    [Range(0.1f, 1f)] public float castSlowMultiplier = 0.4f;
-    public Vector2 enemyBoundsX = new Vector2(-6.8f, 7.0f);
-    public Vector2 enemyBoundsY = new Vector2(-0.2f, 2.6f);
+    [Range(0.1f, 1f)] public float castSlowMultiplier = 0.45f;
+    public Vector2 enemyBoundsX = new Vector2(-7.0f, 7.0f);
+    public Vector2 enemyBoundsY = new Vector2(0.0f, 2.5f);
 
     [Header("Çift Dash & Hız Takviyesi Ayarları")]
     public float dashSpeed = 10f;
-    [Tooltip("Kısa Dash süresi (0.1 sn) ve bekleme süresi (2 sn).")]
     public float shortDashDuration = 0.1f;
     public float shortDashCooldown = 2.0f;
-    [Tooltip("Uzun Dash süresi (0.3 sn) ve bekleme süresi (5 sn).")]
     public float longDashDuration = 0.3f;
     public float longDashCooldown = 5.0f;
-    [Tooltip("Dash sonrası kazanılan +%10 hız takviyesi çarpanı ve süresi (0.75 sn).")]
     public float dashSpeedBoostMultiplier = 1.1f;
     public float dashSpeedBoostDuration = 0.75f;
-    [Tooltip("Dash sırasında arkada bırakılan mor gölge izi (afterimage) açık mı?")]
     public bool enableDashAfterimage = true;
 
-    [Header("Uzak Dövüş (Düşman Alev / Büyü) Ayarları")]
-    [Tooltip("Özel bir alev prefab'ı atayabilirsin. Boşsa otomatik parlak alev küresi üretir.")]
+    [Header("1. Saldırı: Tekli Alev Küresi (Attack1)")]
     public GameObject projectilePrefab;
-    [Tooltip("Prefab yoksa kullanılacak isteğe bağlı alev sprite'ı.")]
     public Sprite projectileSprite;
     public Transform firePoint;
     public float projectileSpeed = 8.0f;
     public float projectileHitRadius = 0.65f;
+    public float baseProjectileDamage = 10f;
     public float attackCooldown = 1.1f;
-    [Tooltip("Oyuncunun hareket yönüne göre ileri nişan (lead) açı sınırı (derece).")]
     public float maxAimLeadAngle = 35f;
 
-    [Header("3'lü Karanlık Yelpaze (Spread Shot — Attack2)")]
-    [Tooltip("İleride özel karanlık büyü prefab'ı çizersen buraya sürükleyebilirsin.")]
+    [Header("2. Saldırı: 3'lü Karanlık Yelpaze (Attack2)")]
     public GameObject spreadProjectilePrefab;
-    [Tooltip("Prefab yoksa kullanılacak isteğe bağlı karanlık büyü sprite'ı.")]
     public Sprite spreadProjectileSprite;
     public float spreadCooldown = 4.0f;
-    [Tooltip("Sağ ve sol mermilerin merkezden açılma açısı (derece): -25, 0, +25.")]
     public float spreadAngle = 25f;
     public float spreadProjectileSpeed = 7.6f;
+    public float baseSpreadDamage = 9f;
+
+    [Header("3. Saldırı: Kartopu -> Kar Fırtınası Alanı")]
+    [Tooltip("5. adımda eklenecek özel kartopu ve kar fırtınası görselleri için hazır yuvalar.")]
+    public Sprite snowballSprite;
+    public Sprite blizzardZoneSprite;
+    public float blizzardCooldown = 6.5f;
+    public float snowballFlightSpeed = 8.2f;
+    public float blizzardRadius = 1.8f;
+    public float blizzardDuration = 6.0f;
+    public float blizzardDamagePerSecond = 2.0f;
+    [Range(0.05f, 0.8f)] public float blizzardSlowRatio = 0.25f;
+    public float blizzardSlowLingerSeconds = 1.0f;
 
     [Header("Oyuncu Yeteneklerine Tepki (Alev / Buz / Kara Delik)")]
-    public string playerAttackTag = "PlayerAttack";
     public float threatDetectionRadius = 7.5f;
     public float selfHitRadius = 0.58f;
-    [Tooltip("Buz büyüsü isabet ettiğinde uygulanacak yavaşlatma süresi ve çarpanı.")]
     public float iceSlowDuration = 1.4f;
     [Range(0.2f, 1f)] public float iceSlowMultiplier = 0.55f;
-    [Tooltip("Kara Delik ultisinin tehlike yarıçapı ve hafif merkeze çekim gücü.")]
     public float blackHoleDangerRadius = 1.85f;
     public float blackHolePullStrength = 1.1f;
 
-    [Header("Hareketlilik / Anti-Camping Ayarları")]
-    [Tooltip("Bu yarıçapın dışına çıkmadan campThresholdSeconds kadar beklerse ceza alır.")]
+    [Header("Hareketlilik / Anti-Camping Ödül Ayarları")]
     public float campEscapeRadius = 1.35f;
     public float campThresholdSeconds = 1.25f;
 
-    [Header("Eğitim (Training) Ayarları")]
-    [Tooltip("Açıkken mlagents-learn bağlandığında eğitim simülasyonunu otomatik devreye alır.")]
-    public bool autoDetectTrainingMode = true;
-    [Tooltip("mlagents-learn olmadan Editor'de eğitim simülasyonunu izlemek için açabilirsin.")]
-    public bool forceTrainingSimulation = false;
-    public int trainingMaxSteps = 1800;
-    public Vector2 playerBoundsX = new Vector2(-7.1f, 7.4f);
-    public Vector2 playerBoundsY = new Vector2(-3.3f, -1.0f);
-    public float simulatedPlayerSpeed = 4.8f;
-    [Tooltip("Arkadaşının gerçek Alev (12) ve Buz (10) hızlarıyla birebir uyumlu eğitim hızları.")]
+    [Header("Unity İçi Hızlı Ön Eğitim Ayarları (FastSimulationTrainer)")]
+    [Range(1f, 25f)] public float trainerTimeScale = 16f;
+    public int trainingMaxSteps = 1500;
+    public int hardExportStepThreshold = 25000;
+    public int masterExportStepThreshold = 75000;
+    public Vector2 playerBoundsX = new Vector2(-7.0f, 7.0f);
+    public Vector2 playerBoundsY = new Vector2(-3.5f, -1.0f);
+    public float simulatedPlayerSpeed = 5.0f;
     public float simFireBoltSpeed = 12f;
     public float simIceBoltSpeed = 10f;
     public int hitsToWinEpisode = 5;
     public int maxHitsTakenInEpisode = 5;
+
+    // Eğitimsiz (Kolay) modda bölümler ve "Tekrar Dene" arasında öğrenilen ağırlıkları bellekte korur (dosya ezmez)
+    private static EnemyRLBrain.ModelWeights untrainedSessionWeights;
+
+    private EnemyRLBrain brain;
+    private readonly float[] obsBuffer = new float[ObservationCount];
+    private readonly bool[] attackMaskBuffer = new bool[4];
+    private readonly bool[] dashMaskBuffer = new bool[3];
+    private EnemyRLBrain.ActionDecision currentAction;
 
     // Dahili bileşenler
     private Animator animator;
@@ -122,14 +130,20 @@ public class enemyAI_sc : Agent
     private Vector2 lastTargetPos;
     private Vector2 estimatedTargetVel;
 
+    private int fixedStepCounter;
+    private int episodeDecisionSteps;
+    private int completedEpisodes;
+    private float currentEpisodeReward;
+    private float rollingEpisodeReward;
+
     private float cooldownTimer;
     private float spreadCooldownTimer;
+    private float blizzardCooldownTimer;
     private float castSlowTimer;
     private float iceSlowTimer;
     private float stunTimer;
     private float hitFlashTimer;
 
-    // Çift Dash & Dash sonrası +%10 hız takviyesi durumları
     private float dashTimer;
     private float shortDashCooldownTimer;
     private float longDashCooldownTimer;
@@ -138,13 +152,13 @@ public class enemyAI_sc : Agent
     private Vector2 dashDirection;
     private bool wasDashingLastStep;
 
-    // Anti-camping (tek bölgede sabit kalmayı önleme) durumları
     private Vector2 campAnchorPos;
     private float campTimer;
     private float repositionRewardCooldown;
 
     private int hitsLandedInEpisode;
     private int hitsTakenInEpisode;
+    private bool episodeResetting;
 
     private bool hasWalkParam;
     private bool hasAttackParam;
@@ -153,13 +167,11 @@ public class enemyAI_sc : Agent
     private bool hasTakeHitParam;
 
     private readonly List<enemyProjectile_sc> activeProjectiles = new List<enemyProjectile_sc>();
-
-    // Gerçek oyundaki Collider'sız AlevPrefab/BuzPrefab ve UltiPrefab takibi
-    private readonly HashSet<int> processedRealProjectileIds = new HashSet<int>();
+    private readonly List<enemyBlizzard_sc> activeBlizzards = new List<enemyBlizzard_sc>();
     private Transform activeRealBlackHole;
     private float realBlackHoleScanTimer;
 
-    // Eğitim simülasyonu mermileri (Alev & Buz)
+    // Eğitim simülasyonu durumları
     private class SimulatedThreat
     {
         public GameObject visualObj;
@@ -170,7 +182,6 @@ public class enemyAI_sc : Agent
         public bool dodgeRewardGiven;
     }
 
-    // Eğitim simülasyonu Kara Delik ultisi
     private class SimulatedBlackHole
     {
         public GameObject visualObj;
@@ -187,6 +198,10 @@ public class enemyAI_sc : Agent
     private float simPlayerGoalTimer;
     private float simCounterShotTimer;
     private float simBlackHoleCooldownTimer;
+    private float simPlayerSlowRatio;
+    private float simPlayerSlowTimer;
+    private bool hardModelExportedInSession;
+    private float bestMasterRollingReward = float.NegativeInfinity;
 
     private static Sprite fallbackFireSprite;
     private static Sprite fallbackSpreadSprite;
@@ -194,51 +209,24 @@ public class enemyAI_sc : Agent
     private static Sprite fallbackPlayerIceSprite;
     private static Sprite fallbackBlackHoleSprite;
 
-    public bool IsTrainingSimulationActive =>
-        forceTrainingSimulation || (autoDetectTrainingMode && Academy.IsInitialized && Academy.Instance.IsCommunicatorOn);
+    public bool IsTrainingSimulationActive => brainMode == AIBrainMode.FastSimulationTrainer;
+    public EnemyRLBrain Brain => brain;
+    public int TotalBrainSteps => brain != null ? brain.TotalSteps : 0;
+    public int TotalBrainUpdates => brain != null ? brain.TotalUpdates : 0;
+    public float RecentBrainReward => brain != null ? brain.RecentWindowReward : 0f;
+    public float RollingEpisodeReward => rollingEpisodeReward;
 
-    private void Reset()
+    /// <summary>
+    /// Ana Menü'den yeni bir "Kolay (Eğitimsiz)" oyun başlatıldığında çağrılır;
+    /// eğitimsiz oturum ağırlıklarını sıfırlar (ön eğitimli JSON modellerine dokunmaz).
+    /// </summary>
+    public static void ResetUntrainedSessionMemory()
     {
-        ConfigureMLAgentsComponents();
+        untrainedSessionWeights = null;
     }
 
-    private void OnValidate()
+    private void Awake()
     {
-        var bp = GetComponent<BehaviorParameters>();
-        if (bp != null && (bp.BehaviorName == "My Behavior" || bp.BehaviorName == DefaultBehaviorName))
-        {
-            bp.BehaviorName = DefaultBehaviorName;
-            bp.BrainParameters.VectorObservationSize = ObservationCount;
-            bp.BrainParameters.NumStackedVectorObservations = 1;
-            bp.BrainParameters.ActionSpec = new ActionSpec(3, new[] { 3, 3 });
-        }
-    }
-
-    private void ConfigureMLAgentsComponents()
-    {
-        var bp = GetComponent<BehaviorParameters>();
-        if (bp != null)
-        {
-            bp.BehaviorName = DefaultBehaviorName;
-            bp.BrainParameters.VectorObservationSize = ObservationCount;
-            bp.BrainParameters.NumStackedVectorObservations = 1;
-            bp.BrainParameters.ActionSpec = new ActionSpec(3, new[] { 3, 3 });
-        }
-
-        var requester = GetComponent<DecisionRequester>();
-        if (requester == null)
-        {
-            requester = gameObject.AddComponent<DecisionRequester>();
-        }
-        requester.DecisionPeriod = 3;
-        requester.TakeActionsBetweenDecisions = true;
-
-        MaxStep = trainingMaxSteps;
-    }
-
-    public override void Initialize()
-    {
-        // Pencere odağı kaybolsa bile (Alt+Tab) eğitimin arka planda kesintisiz sürmesini sağlar
         Application.runInBackground = true;
 
         animator = GetComponent<Animator>();
@@ -252,28 +240,91 @@ public class enemyAI_sc : Agent
             selfRb.constraints = RigidbodyConstraints2D.FreezeRotation;
         }
 
-        var requester = GetComponent<DecisionRequester>();
-        if (requester == null)
-        {
-            requester = gameObject.AddComponent<DecisionRequester>();
-            requester.TakeActionsBetweenDecisions = true;
-        }
-        // Hız 12 alevlerden zamanında kaçabilmek için 3 adımlık (60ms) karar periyodu
-        requester.DecisionPeriod = 3;
-
         arenaOrigin = transform.parent != null ? (Vector2)transform.parent.position : Vector2.zero;
+    }
 
+    private void Start()
+    {
         ResolveTargetReference();
         CacheAnimatorParameters();
+        InitializeBrainForMode(brainMode);
+        BeginEpisode();
+    }
 
-        MaxStep = IsTrainingSimulationActive ? trainingMaxSteps : 0;
+    /// <summary>
+    /// Zorluk/Bölüm yöneticisi tarafından çalışma anında mod değiştirmek için çağrılabilir.
+    /// </summary>
+    public void ConfigureBrainMode(AIBrainMode mode)
+    {
+        brainMode = mode;
+        InitializeBrainForMode(mode);
+    }
 
-        if (target != null)
+    private void InitializeBrainForMode(AIBrainMode mode)
+    {
+        brain = new EnemyRLBrain(ObservationCount, 48, 3, 4, 3);
+
+        switch (mode)
         {
-            lastTargetPos = target.position;
+            case AIBrainMode.UntrainedOnlineLearning:
+                // Oynadıkça hızlı ve gözle görülür adaptasyon için yüksek online öğrenme hızı
+                brain.LearningEnabled = true;
+                brain.LearningRate = 1.1e-3f;
+                brain.RolloutHorizon = 24;
+                brain.EntropyCoef = 0.018f;
+
+                if (untrainedSessionWeights != null)
+                {
+                    brain.ImportWeights(untrainedSessionWeights);
+                }
+                else
+                {
+                    brain.InitializeRandomWeights();
+                    untrainedSessionWeights = brain.ExportWeightsClone();
+                }
+                break;
+
+            case AIBrainMode.PretrainedHard:
+                LoadPretrainedFromResources(HardModelResourcePath, allowFallbackToMaster: false);
+                // Zor modda ön eğitimli model kullanılır, Resources dosyasına asla yazılmaz
+                brain.LearningEnabled = true;
+                brain.LearningRate = 3.5e-4f;
+                brain.RolloutHorizon = 32;
+                brain.EntropyCoef = 0.01f;
+                break;
+
+            case AIBrainMode.PretrainedMaster:
+                LoadPretrainedFromResources(MasterModelResourcePath, allowFallbackToMaster: true);
+                // Master modda tam eğitimli en güçlü ağırlıklar sabit ve kararlı çalışır
+                brain.LearningEnabled = false;
+                break;
+
+            case AIBrainMode.FastSimulationTrainer:
+                brain.LearningEnabled = true;
+                brain.LearningRate = 6.5e-4f;
+                brain.RolloutHorizon = 64;
+                brain.PpoEpochs = 3;
+                brain.EntropyCoef = 0.014f;
+                Time.timeScale = trainerTimeScale;
+                break;
+        }
+    }
+
+    private void LoadPretrainedFromResources(string resourcePath, bool allowFallbackToMaster)
+    {
+        TextAsset asset = Resources.Load<TextAsset>(resourcePath);
+        if (asset == null && allowFallbackToMaster)
+        {
+            asset = Resources.Load<TextAsset>(HardModelResourcePath);
         }
 
-        campAnchorPos = (Vector2)transform.position - arenaOrigin;
+        if (asset != null && brain.LoadFromJson(asset.text))
+        {
+            return;
+        }
+
+        Debug.LogWarning($"enemyAI_sc: '{resourcePath}' ön eğitimli modeli henüz bulunamadı, başlangıç ağırlıklarıyla çalışıyor.");
+        brain.InitializeRandomWeights();
     }
 
     private void ResolveTargetReference()
@@ -332,17 +383,27 @@ public class enemyAI_sc : Agent
         }
     }
 
-    public override void OnEpisodeBegin()
+    /// <summary>
+    /// Yeni tur / bölüm başlangıcında sahne durumunu temizler ve varsa önceki tur öğrenmesini kaydeder.
+    /// </summary>
+    public void BeginEpisode()
     {
+        episodeResetting = false;
         ClearActiveProjectiles();
+        ClearActiveBlizzards();
         ClearSimulatedThreats();
         ClearSimulatedBlackHole();
-        processedRealProjectileIds.Clear();
+
+        fixedStepCounter = 0;
+        episodeDecisionSteps = 0;
+        currentEpisodeReward = 0f;
 
         cooldownTimer = 0.25f;
         spreadCooldownTimer = 0.75f;
+        blizzardCooldownTimer = 1.2f;
         castSlowTimer = 0f;
         iceSlowTimer = 0f;
+        stunTimer = 0f;
         hitFlashTimer = 0f;
         dashTimer = 0f;
         shortDashCooldownTimer = 0f;
@@ -353,16 +414,17 @@ public class enemyAI_sc : Agent
         wasDashingLastStep = false;
         campTimer = 0f;
         repositionRewardCooldown = 0.5f;
+        simPlayerSlowRatio = 0f;
+        simPlayerSlowTimer = 0f;
+
         hitsLandedInEpisode = 0;
         hitsTakenInEpisode = 0;
         currentVelocity = Vector2.zero;
         estimatedTargetVel = Vector2.zero;
+        currentAction = default;
         UpdateSpriteTint();
 
-        bool training = IsTrainingSimulationActive;
-        MaxStep = training ? trainingMaxSteps : 0;
-
-        if (training)
+        if (IsTrainingSimulationActive)
         {
             if (entryController != null)
             {
@@ -375,7 +437,7 @@ public class enemyAI_sc : Agent
 
             Vector2 randomEnemyPos = arenaOrigin + new Vector2(
                 Random.Range(enemyBoundsX.x + 0.6f, enemyBoundsX.y - 0.6f),
-                Random.Range(enemyBoundsY.x + 0.3f, enemyBoundsY.y - 0.3f)
+                Random.Range(enemyBoundsY.x + 0.25f, enemyBoundsY.y - 0.25f)
             );
             SetSelfPosition(randomEnemyPos);
 
@@ -410,6 +472,65 @@ public class enemyAI_sc : Agent
         campAnchorPos = (Vector2)transform.position - arenaOrigin;
     }
 
+    /// <summary>
+    /// Bölüm bittiğinde (düşman veya oyuncu yenildiğinde ya da simülasyon turu tamamlandığında)
+    /// son öğrenme güncellemesini çalıştırır ve Eğitimsiz oturum ağırlıklarını belleğe yedekler.
+    /// </summary>
+    public void FinishEpisode(float terminalReward = 0f, bool autoRestartEpisode = false)
+    {
+        if (episodeResetting) return;
+        episodeResetting = true;
+
+        if (Mathf.Abs(terminalReward) > 0.0001f)
+        {
+            GiveReward(terminalReward);
+        }
+
+        if (brain != null)
+        {
+            brain.EndEpisode();
+            if (brainMode == AIBrainMode.UntrainedOnlineLearning)
+            {
+                untrainedSessionWeights = brain.ExportWeightsClone();
+            }
+        }
+
+        completedEpisodes++;
+        rollingEpisodeReward = completedEpisodes == 1
+            ? currentEpisodeReward
+            : Mathf.Lerp(rollingEpisodeReward, currentEpisodeReward, 0.12f);
+
+        if (IsTrainingSimulationActive)
+        {
+            HandleTrainerCheckpointsAndLogs();
+        }
+
+        if (autoRestartEpisode)
+        {
+            BeginEpisode();
+        }
+    }
+
+    private void OnDisable()
+    {
+        // Sahne yenilenirken veya düşman yenildiğinde (CanSistemi SetActive(false) yaptığında)
+        // açık deneyimlerin boşa gitmemesi için online öğrenmeyi tamamla ve oturuma kaydet!
+        if (brain != null && brain.LearningEnabled && !episodeResetting)
+        {
+            brain.EndEpisode();
+            if (brainMode == AIBrainMode.UntrainedOnlineLearning)
+            {
+                untrainedSessionWeights = brain.ExportWeightsClone();
+            }
+        }
+    }
+
+    private void GiveReward(float amount)
+    {
+        currentEpisodeReward += amount;
+        brain?.AddReward(amount);
+    }
+
     private bool IsReadyToAct()
     {
         if (IsTrainingSimulationActive) return true;
@@ -417,271 +538,107 @@ public class enemyAI_sc : Agent
     }
 
     private bool IsDashing => dashTimer > 0f;
+    private bool CanCastSingle() => IsReadyToAct() && !IsDashing && stunTimer <= 0f && cooldownTimer <= 0f;
+    private bool CanCastSpread() => IsReadyToAct() && !IsDashing && stunTimer <= 0f && spreadCooldownTimer <= 0f;
+    private bool CanCastBlizzard() => IsReadyToAct() && !IsDashing && stunTimer <= 0f && blizzardCooldownTimer <= 0f;
+    private bool CanShortDash() => IsReadyToAct() && !IsDashing && stunTimer <= 0f && shortDashCooldownTimer <= 0f;
+    private bool CanLongDash() => IsReadyToAct() && !IsDashing && stunTimer <= 0f && longDashCooldownTimer <= 0f;
 
-    private bool CanCastSpell()
+    private void FixedUpdate()
     {
-        return IsReadyToAct() && !IsDashing && cooldownTimer <= 0f;
-    }
+        float dt = Time.fixedDeltaTime;
+        if (dt <= 0f || brain == null) return;
 
-    private bool CanCastSpreadSpell()
-    {
-        return IsReadyToAct() && !IsDashing && spreadCooldownTimer <= 0f;
-    }
+        UpdateTimers(dt);
 
-    private bool CanShortDash()
-    {
-        return IsReadyToAct() && !IsDashing && shortDashCooldownTimer <= 0f;
-    }
-
-    private bool CanLongDash()
-    {
-        return IsReadyToAct() && !IsDashing && longDashCooldownTimer <= 0f;
-    }
-
-    public override void WriteDiscreteActionMask(IDiscreteActionMask actionMask)
-    {
-        if (!CanCastSpell())
+        if (IsTrainingSimulationActive)
         {
-            actionMask.SetActionEnabled(0, 1, false);
+            UpdateTrainingSimulation(dt);
+            if (episodeResetting) return;
+        }
+        else if (IsReadyToAct())
+        {
+            ScanRealBlackHole(dt);
         }
 
-        if (!CanCastSpreadSpell())
+        if (target != null)
         {
-            actionMask.SetActionEnabled(0, 2, false);
+            Vector2 currentTargetPos = target.position;
+            Vector2 rawVel = (currentTargetPos - lastTargetPos) / dt;
+            estimatedTargetVel = Vector2.Lerp(estimatedTargetVel, rawVel, 0.5f);
+            lastTargetPos = currentTargetPos;
         }
 
-        if (!CanShortDash())
-        {
-            actionMask.SetActionEnabled(1, 1, false);
-        }
-
-        if (!CanLongDash())
-        {
-            actionMask.SetActionEnabled(1, 2, false);
-        }
-    }
-
-    public override void CollectObservations(VectorSensor sensor)
-    {
-        if (target == null)
-        {
-            for (int i = 0; i < ObservationCount; i++)
-            {
-                sensor.AddObservation(0f);
-            }
-            return;
-        }
-
-        Vector2 selfPos = (Vector2)transform.position - arenaOrigin;
-        Vector2 targetPos = (Vector2)target.position - arenaOrigin;
-        Vector2 toTarget = targetPos - selfPos;
-        float distance = toTarget.magnitude;
-
-        // 1-2: Düşmanın arena içi normalize konumu [-1, 1]
-        sensor.AddObservation(NormalizeRange(selfPos.x, enemyBoundsX.x, enemyBoundsX.y));
-        sensor.AddObservation(NormalizeRange(selfPos.y, enemyBoundsY.x, enemyBoundsY.y));
-
-        // 3-5: Oyuncuya göre bağıl konum ve mesafe
-        sensor.AddObservation(Mathf.Clamp(toTarget.x / 15f, -1f, 1f));
-        sensor.AddObservation(Mathf.Clamp(toTarget.y / 8f, -1f, 1f));
-        sensor.AddObservation(Mathf.Clamp01(distance / 15f));
-
-        // 6-7: Oyuncunun tahmini hızı
-        sensor.AddObservation(Mathf.Clamp(estimatedTargetVel.x / 6f, -1f, 1f));
-        sensor.AddObservation(Mathf.Clamp(estimatedTargetVel.y / 6f, -1f, 1f));
-
-        // 8-9: Düşmanın kendi hızı
-        float maxSpd = Mathf.Max(moveSpeed, 0.01f);
-        sensor.AddObservation(Mathf.Clamp(currentVelocity.x / maxSpd, -1f, 1f));
-        sensor.AddObservation(Mathf.Clamp(currentVelocity.y / maxSpd, -1f, 1f));
-
-        // 10: Büyü hazırlık oranı (1 = atışa hazır)
-        float readyRatio = attackCooldown > 0.01f
-            ? Mathf.Clamp01(1f - (cooldownTimer / attackCooldown))
-            : 1f;
-        sensor.AddObservation(readyRatio);
-
-        // 11: Buz yavaşlatma etkisi oranı (0 = normal, >0 = buzlanmış)
-        float chillRatio = iceSlowDuration > 0.01f
-            ? Mathf.Clamp01(iceSlowTimer / iceSlowDuration)
-            : 0f;
-        sensor.AddObservation(chillRatio);
-
-        // 12-16: En yakın gelen mermi tehdidi (Alev hız 12 / Buz hız 10)
-        if (TryGetNearestProjectileThreat(out Vector2 threatRelPos, out Vector2 threatVel))
-        {
-            sensor.AddObservation(1f);
-            sensor.AddObservation(Mathf.Clamp(threatRelPos.x / threatDetectionRadius, -1f, 1f));
-            sensor.AddObservation(Mathf.Clamp(threatRelPos.y / threatDetectionRadius, -1f, 1f));
-            sensor.AddObservation(Mathf.Clamp(threatVel.x / 14f, -1f, 1f));
-            sensor.AddObservation(Mathf.Clamp(threatVel.y / 14f, -1f, 1f));
-        }
-        else
-        {
-            sensor.AddObservation(0f);
-            sensor.AddObservation(0f);
-            sensor.AddObservation(0f);
-            sensor.AddObservation(0f);
-            sensor.AddObservation(0f);
-        }
-
-        // 17-19: Aktif Kara Delik Ultisi (UltiPrefab) alan tehdidi
-        if (TryGetActiveBlackHole(out Vector2 bhRelPos))
-        {
-            float normRadius = Mathf.Max(blackHoleDangerRadius * 2f, 0.5f);
-            sensor.AddObservation(1f);
-            sensor.AddObservation(Mathf.Clamp(bhRelPos.x / normRadius, -1f, 1f));
-            sensor.AddObservation(Mathf.Clamp(bhRelPos.y / normRadius, -1f, 1f));
-        }
-        else
-        {
-            sensor.AddObservation(0f);
-            sensor.AddObservation(0f);
-            sensor.AddObservation(0f);
-        }
-
-        // 20-22: Kısa Dash hazırlık, Uzun Dash hazırlık ve aktif Dash / +%10 Hız Takviyesi durumu
-        float shortDashReady = shortDashCooldown > 0.01f
-            ? Mathf.Clamp01(1f - (shortDashCooldownTimer / shortDashCooldown))
-            : 1f;
-        float longDashReady = longDashCooldown > 0.01f
-            ? Mathf.Clamp01(1f - (longDashCooldownTimer / longDashCooldown))
-            : 1f;
-        float dashState = IsDashing ? 1f : (speedBoostTimer > 0f ? 0.4f : 0f);
-        sensor.AddObservation(shortDashReady);
-        sensor.AddObservation(longDashReady);
-        sensor.AddObservation(dashState);
-
-        // 23: 3'lü Karanlık Yelpaze saldırısı hazırlık oranı
-        float spreadReady = spreadCooldown > 0.01f
-            ? Mathf.Clamp01(1f - (spreadCooldownTimer / spreadCooldown))
-            : 1f;
-        sensor.AddObservation(spreadReady);
-    }
-
-    public override void OnActionReceived(ActionBuffers actions)
-    {
         if (!IsReadyToAct())
         {
             currentVelocity = Vector2.zero;
             return;
         }
+
         if (stunTimer > 0f)
         {
-           currentVelocity = Vector2.zero;
-           UpdateVisuals(Vector2.zero);
-           return;
+            currentVelocity = Vector2.zero;
+            UpdateVisuals(Vector2.zero);
+            return;
         }
 
-        float moveX = Mathf.Clamp(actions.ContinuousActions[0], -1f, 1f);
-        float moveY = Mathf.Clamp(actions.ContinuousActions[1], -1f, 1f);
-        float aimAdjust = Mathf.Clamp(actions.ContinuousActions[2], -1f, 1f);
-        int castAction = actions.DiscreteActions[0];
-        int dashAction = actions.DiscreteActions.Length > 1 ? actions.DiscreteActions[1] : 0;
+        // Karar periyodu geldiğinde sinir ağından yeni aksiyon al
+        if (fixedStepCounter % decisionPeriod == 0)
+        {
+            FillObservations(obsBuffer);
+            FillActionMasks();
 
-        Vector2 moveInput = new Vector2(moveX, moveY);
-        if (moveInput.sqrMagnitude > 1f)
-        {
-            moveInput.Normalize();
-        }
+            bool deterministic = brainMode == AIBrainMode.PretrainedMaster && !brain.LearningEnabled;
+            // Master modda bile çok hafif çeşitlilik için %85 deterministik / %15 örnekleme yerine stokastik politika da kullanılabilir;
+            // öğrenilmiş düşük std sayesinde stokastik örnekleme zaten keskin ve doğal davranır.
+            currentAction = brain.DecideAction(obsBuffer, attackMaskBuffer, dashMaskBuffer, deterministic: false);
+            episodeDecisionSteps++;
 
-        // Çift Dash tetikleme (Dal 1: 1 = Kısa Dash [0.1s/2s CD], 2 = Uzun Dash [0.3s/5s CD])
-        if (dashAction == 1 && CanShortDash())
-        {
-            TriggerDash(false, moveInput);
-        }
-        else if (dashAction == 2 && CanLongDash())
-        {
-            TriggerDash(true, moveInput);
-        }
+            ExecuteDiscreteDecisions(currentAction);
+            ApplyStepShapingRewards();
 
-        if (IsDashing)
-        {
-            currentVelocity = dashDirection * dashSpeed;
-        }
-        else
-        {
-            float speedMult = 1f;
-            if (castSlowTimer > 0f) speedMult *= castSlowMultiplier;
-            if (iceSlowTimer > 0f) speedMult *= iceSlowMultiplier;
-            if (speedBoostTimer > 0f) speedMult *= dashSpeedBoostMultiplier;
-
-            currentVelocity = moveInput * (moveSpeed * speedMult);
-        }
-
-        // Aktif Kara Delik varsa merkeze hafif çekim uygula (dash anında çekim azalır)
-        Vector2 pullVel = Vector2.zero;
-        if (TryGetActiveBlackHole(out Vector2 bhRelPos))
-        {
-            float bhDist = bhRelPos.magnitude;
-            if (bhDist < blackHoleDangerRadius && bhDist > 0.02f)
+            if (IsTrainingSimulationActive && episodeDecisionSteps >= trainingMaxSteps)
             {
-                float pullMult = IsDashing ? 0.35f : 1f;
-                pullVel = (bhRelPos / bhDist) * (blackHolePullStrength * pullMult);
+                FinishEpisode(0f, autoRestartEpisode: true);
+                return;
             }
         }
 
-        Vector2 nextPos = (Vector2)transform.position + (currentVelocity + pullVel) * Time.fixedDeltaTime;
-        nextPos.x = Mathf.Clamp(nextPos.x, arenaOrigin.x + enemyBoundsX.x, arenaOrigin.x + enemyBoundsX.y);
-        nextPos.y = Mathf.Clamp(nextPos.y, arenaOrigin.y + enemyBoundsY.x, arenaOrigin.y + enemyBoundsY.y);
-        SetSelfPosition(nextPos);
-
-        UpdateVisuals(IsDashing ? dashDirection : moveInput);
-
-        if (castAction == 1 && CanCastSpell())
-        {
-            CastRangedSpell(aimAdjust);
-        }
-        else if (castAction == 2 && CanCastSpreadSpell())
-        {
-            CastSpreadSpell(aimAdjust);
-        }
-
-        ApplyPositioningAndHazardRewards(nextPos - arenaOrigin);
+        fixedStepCounter++;
+        ApplyContinuousMovement(dt, currentAction);
     }
 
-    public override void Heuristic(in ActionBuffers actionsOut)
+    private void UpdateTimers(float dt)
     {
-        var cont = actionsOut.ContinuousActions;
-        var disc = actionsOut.DiscreteActions;
-
-        float hx = 0f;
-        float hy = 0f;
-        if (Input.GetKey(KeyCode.J)) hx -= 1f;
-        if (Input.GetKey(KeyCode.L)) hx += 1f;
-        if (Input.GetKey(KeyCode.I)) hy += 1f;
-        if (Input.GetKey(KeyCode.K)) hy -= 1f;
-
-        cont[0] = hx;
-        cont[1] = hy;
-        cont[2] = 0f;
-
-        if (Input.GetKey(KeyCode.Q)) disc[0] = 2;
-        else if (Input.GetKey(KeyCode.Space)) disc[0] = 1;
-        else disc[0] = 0;
-
-        if (disc.Length > 1)
-        {
-            if (Input.GetKey(KeyCode.LeftShift)) disc[1] = 1;
-            else if (Input.GetKey(KeyCode.E)) disc[1] = 2;
-            else disc[1] = 0;
-        }
-    }
-
-    private void FixedUpdate()
-    {
-        float dt = Time.fixedDeltaTime;
-        if (dt <= 0f) return;
-
         if (cooldownTimer > 0f) cooldownTimer = Mathf.Max(0f, cooldownTimer - dt);
-         if (stunTimer > 0f) stunTimer = Mathf.Max(0f, stunTimer - dt);
         if (spreadCooldownTimer > 0f) spreadCooldownTimer = Mathf.Max(0f, spreadCooldownTimer - dt);
+        if (blizzardCooldownTimer > 0f) blizzardCooldownTimer = Mathf.Max(0f, blizzardCooldownTimer - dt);
+        if (stunTimer > 0f) stunTimer = Mathf.Max(0f, stunTimer - dt);
         if (castSlowTimer > 0f) castSlowTimer = Mathf.Max(0f, castSlowTimer - dt);
         if (repositionRewardCooldown > 0f) repositionRewardCooldown = Mathf.Max(0f, repositionRewardCooldown - dt);
         if (shortDashCooldownTimer > 0f) shortDashCooldownTimer = Mathf.Max(0f, shortDashCooldownTimer - dt);
         if (longDashCooldownTimer > 0f) longDashCooldownTimer = Mathf.Max(0f, longDashCooldownTimer - dt);
 
-        bool dashTintChanged = false;
+        if (IsReadyToAct() && stunTimer <= 0f)
+        {
+            Vector2 localSelf = (Vector2)transform.position - arenaOrigin;
+            if (Vector2.Distance(localSelf, campAnchorPos) >= campEscapeRadius)
+            {
+                campAnchorPos = localSelf;
+                campTimer = 0f;
+                if (repositionRewardCooldown <= 0f)
+                {
+                    GiveReward(0.03f);
+                    repositionRewardCooldown = 0.85f;
+                }
+            }
+            else
+            {
+                campTimer += dt;
+            }
+        }
+
+        bool tintChanged = false;
         if (dashTimer > 0f)
         {
             dashTimer = Mathf.Max(0f, dashTimer - dt);
@@ -699,43 +656,22 @@ public class enemyAI_sc : Agent
 
             if (dashTimer <= 0f)
             {
-                // Dash bittiği an 0.75 sn boyunca +%10 hız takviyesi başlar
                 speedBoostTimer = dashSpeedBoostDuration;
                 wasDashingLastStep = false;
-                dashTintChanged = true;
+                tintChanged = true;
             }
         }
         else if (speedBoostTimer > 0f)
         {
             speedBoostTimer = Mathf.Max(0f, speedBoostTimer - dt);
-            if (speedBoostTimer <= 0f) dashTintChanged = true;
+            if (speedBoostTimer <= 0f) tintChanged = true;
         }
         else if (wasDashingLastStep)
         {
             wasDashingLastStep = false;
-            dashTintChanged = true;
+            tintChanged = true;
         }
 
-        if (IsReadyToAct())
-        {
-            Vector2 localSelf = (Vector2)transform.position - arenaOrigin;
-            if (Vector2.Distance(localSelf, campAnchorPos) >= campEscapeRadius)
-            {
-                campAnchorPos = localSelf;
-                campTimer = 0f;
-                if (repositionRewardCooldown <= 0f)
-                {
-                    AddReward(0.03f);
-                    repositionRewardCooldown = 0.85f;
-                }
-            }
-            else
-            {
-                campTimer += dt;
-            }
-        }
-
-        bool tintChanged = false;
         if (iceSlowTimer > 0f)
         {
             iceSlowTimer = Mathf.Max(0f, iceSlowTimer - dt);
@@ -746,35 +682,183 @@ public class enemyAI_sc : Agent
             hitFlashTimer = Mathf.Max(0f, hitFlashTimer - dt);
             tintChanged = true;
         }
-        if (tintChanged || dashTintChanged)
+        if (tintChanged)
         {
             UpdateSpriteTint();
         }
+    }
 
-        if (IsTrainingSimulationActive)
+    private void FillActionMasks()
+    {
+        // Fiziksel bekleme süresi (cooldown) maskeleri
+        attackMaskBuffer[0] = true;
+        attackMaskBuffer[1] = CanCastSingle();
+        attackMaskBuffer[2] = CanCastSpread();
+        attackMaskBuffer[3] = CanCastBlizzard();
+
+        dashMaskBuffer[0] = true;
+        dashMaskBuffer[1] = CanShortDash();
+        dashMaskBuffer[2] = CanLongDash();
+    }
+
+    private void FillObservations(float[] obs)
+    {
+        if (target == null)
         {
-            UpdateTrainingSimulation(dt);
-        }
-        else if (IsReadyToAct())
-        {
-            UpdateRealGameplayHazards(dt);
+            Array.Clear(obs, 0, obs.Length);
+            return;
         }
 
-        if (target != null)
+        Vector2 selfPos = (Vector2)transform.position - arenaOrigin;
+        Vector2 targetPos = (Vector2)target.position - arenaOrigin;
+        Vector2 toTarget = targetPos - selfPos;
+        float distance = toTarget.magnitude;
+
+        // 0-1: Düşman normalize konumu
+        obs[0] = NormalizeRange(selfPos.x, enemyBoundsX.x, enemyBoundsX.y);
+        obs[1] = NormalizeRange(selfPos.y, enemyBoundsY.x, enemyBoundsY.y);
+
+        // 2-4: Oyuncuya bağıl konum ve mesafe
+        obs[2] = Mathf.Clamp(toTarget.x / 14f, -1f, 1f);
+        obs[3] = Mathf.Clamp(toTarget.y / 7f, -1f, 1f);
+        obs[4] = Mathf.Clamp01(distance / 15f);
+
+        // 5-6: Oyuncunun tahmini hızı
+        obs[5] = Mathf.Clamp(estimatedTargetVel.x / 6f, -1f, 1f);
+        obs[6] = Mathf.Clamp(estimatedTargetVel.y / 6f, -1f, 1f);
+
+        // 7-8: Düşmanın kendi hızı
+        float maxSpd = Mathf.Max(moveSpeed, 0.01f);
+        obs[7] = Mathf.Clamp(currentVelocity.x / maxSpd, -1f, 1f);
+        obs[8] = Mathf.Clamp(currentVelocity.y / maxSpd, -1f, 1f);
+
+        // 9-10: Tekli büyü hazırlığı ve buzlanma oranı
+        obs[9] = attackCooldown > 0.01f ? Mathf.Clamp01(1f - cooldownTimer / attackCooldown) : 1f;
+        obs[10] = iceSlowDuration > 0.01f ? Mathf.Clamp01(iceSlowTimer / iceSlowDuration) : 0f;
+
+        // 11-15: En yakın gelen oyuncu mermisi (Alev 12 / Buz 10)
+        if (TryGetNearestProjectileThreat(out Vector2 threatRelPos, out Vector2 threatVel))
         {
-            Vector2 currentTargetPos = target.position;
-            Vector2 rawVel = (currentTargetPos - lastTargetPos) / dt;
-            estimatedTargetVel = Vector2.Lerp(estimatedTargetVel, rawVel, 0.5f);
-            lastTargetPos = currentTargetPos;
+            obs[11] = 1f;
+            obs[12] = Mathf.Clamp(threatRelPos.x / threatDetectionRadius, -1f, 1f);
+            obs[13] = Mathf.Clamp(threatRelPos.y / threatDetectionRadius, -1f, 1f);
+            obs[14] = Mathf.Clamp(threatVel.x / 14f, -1f, 1f);
+            obs[15] = Mathf.Clamp(threatVel.y / 14f, -1f, 1f);
+        }
+        else
+        {
+            obs[11] = 0f;
+            obs[12] = 0f;
+            obs[13] = 0f;
+            obs[14] = 0f;
+            obs[15] = 0f;
+        }
+
+        // 16-18: Aktif Kara Delik Ultisi
+        if (TryGetActiveBlackHole(out Vector2 bhRelPos))
+        {
+            float normRadius = Mathf.Max(blackHoleDangerRadius * 2f, 0.5f);
+            obs[16] = 1f;
+            obs[17] = Mathf.Clamp(bhRelPos.x / normRadius, -1f, 1f);
+            obs[18] = Mathf.Clamp(bhRelPos.y / normRadius, -1f, 1f);
+        }
+        else
+        {
+            obs[16] = 0f;
+            obs[17] = 0f;
+            obs[18] = 0f;
+        }
+
+        // 19-21: Kısa Dash, Uzun Dash ve aktif Dash/Boost durumu
+        obs[19] = shortDashCooldown > 0.01f ? Mathf.Clamp01(1f - shortDashCooldownTimer / shortDashCooldown) : 1f;
+        obs[20] = longDashCooldown > 0.01f ? Mathf.Clamp01(1f - longDashCooldownTimer / longDashCooldown) : 1f;
+        obs[21] = IsDashing ? 1f : (speedBoostTimer > 0f ? 0.4f : 0f);
+
+        // 22: 3'lü Yelpaze hazırlık oranı
+        obs[22] = spreadCooldown > 0.01f ? Mathf.Clamp01(1f - spreadCooldownTimer / spreadCooldown) : 1f;
+
+        // 23-24: Kar Fırtınası hazırlık oranı ve sahnede aktif fırtına var mı
+        obs[23] = blizzardCooldown > 0.01f ? Mathf.Clamp01(1f - blizzardCooldownTimer / blizzardCooldown) : 1f;
+        activeBlizzards.RemoveAll(b => b == null);
+        obs[24] = activeBlizzards.Count > 0 ? 1f : 0f;
+    }
+
+    private void ExecuteDiscreteDecisions(EnemyRLBrain.ActionDecision decision)
+    {
+        Vector2 modelMoveDir = new Vector2(decision.moveX, decision.moveY);
+
+        // Dash kararı (yön tamamen sinir ağının ürettiği moveX/moveY vektöründen alınır — sıfır kural tabanlı karar!)
+        if (decision.dashAction == 1 && CanShortDash())
+        {
+            TriggerDash(false, modelMoveDir);
+        }
+        else if (decision.dashAction == 2 && CanLongDash())
+        {
+            TriggerDash(true, modelMoveDir);
+        }
+
+        // Saldırı kararı (1: Tekli Alev, 2: 3'lü Yelpaze, 3: Kartopu -> Kar Fırtınası)
+        if (decision.attackAction == 1 && CanCastSingle())
+        {
+            CastSingleFireball(decision.aimAdjust);
+        }
+        else if (decision.attackAction == 2 && CanCastSpread())
+        {
+            CastSpreadSpell(decision.aimAdjust);
+        }
+        else if (decision.attackAction == 3 && CanCastBlizzard())
+        {
+            CastSnowballBlizzard(decision.aimAdjust);
         }
     }
 
-    private void TriggerDash(bool isLongDash, Vector2 moveInput)
+    private void ApplyContinuousMovement(float dt, EnemyRLBrain.ActionDecision decision)
     {
-        Vector2 localSelf = (Vector2)transform.position - arenaOrigin;
-        Vector2 chosenDir = moveInput.sqrMagnitude > 0.08f
-            ? moveInput.normalized
-            : ComputeFallbackDashDirection(localSelf);
+        Vector2 moveInput = new Vector2(decision.moveX, decision.moveY);
+        if (moveInput.sqrMagnitude > 1f)
+        {
+            moveInput.Normalize();
+        }
+
+        if (IsDashing)
+        {
+            currentVelocity = dashDirection * dashSpeed;
+        }
+        else
+        {
+            float speedMult = 1f;
+            if (castSlowTimer > 0f) speedMult *= castSlowMultiplier;
+            if (iceSlowTimer > 0f) speedMult *= iceSlowMultiplier;
+            if (speedBoostTimer > 0f) speedMult *= dashSpeedBoostMultiplier;
+
+            currentVelocity = moveInput * (moveSpeed * speedMult);
+        }
+
+        Vector2 pullVel = Vector2.zero;
+        if (TryGetActiveBlackHole(out Vector2 bhRelPos))
+        {
+            float bhDist = bhRelPos.magnitude;
+            if (bhDist < blackHoleDangerRadius && bhDist > 0.02f)
+            {
+                float pullMult = IsDashing ? 0.35f : 1f;
+                pullVel = (bhRelPos / bhDist) * (blackHolePullStrength * pullMult);
+            }
+        }
+
+        Vector2 nextPos = (Vector2)transform.position + (currentVelocity + pullVel) * dt;
+        nextPos.x = Mathf.Clamp(nextPos.x, arenaOrigin.x + enemyBoundsX.x, arenaOrigin.x + enemyBoundsX.y);
+        nextPos.y = Mathf.Clamp(nextPos.y, arenaOrigin.y + enemyBoundsY.x, arenaOrigin.y + enemyBoundsY.y);
+        SetSelfPosition(nextPos);
+
+        UpdateVisuals(IsDashing ? dashDirection : moveInput);
+    }
+
+    private void TriggerDash(bool isLongDash, Vector2 modelMoveVec)
+    {
+        // Yön %100 sinir ağı çıktısından gelir (kural tabanlı kaçış yönü seçimi yoktur)
+        Vector2 chosenDir = modelMoveVec.sqrMagnitude > 0.0001f
+            ? modelMoveVec.normalized
+            : new Vector2(modelMoveVec.x >= 0f ? 1f : -1f, 0f);
 
         dashDirection = chosenDir;
         dashTimer = isLongDash ? longDashDuration : shortDashDuration;
@@ -784,7 +868,6 @@ public class enemyAI_sc : Agent
         if (isLongDash)
         {
             longDashCooldownTimer = longDashCooldown;
-            // Uzun Dash (0.3 sn) sırasında Jump + Fall animasyonunu oynat
             if (hasLongDashParam && animator != null)
             {
                 animator.SetTrigger("LongDash");
@@ -802,127 +885,11 @@ public class enemyAI_sc : Agent
         }
         UpdateSpriteTint();
 
-        // Dash kararını tehdit durumuna göre ödüllendir veya boşa harcandıysa hafif cezalandır
+        Vector2 localSelf = (Vector2)transform.position - arenaOrigin;
         EvaluateDashReflexReward(isLongDash, chosenDir, localSelf);
     }
 
-    private Vector2 ComputeFallbackDashDirection(Vector2 localSelf)
-    {
-        if (TryGetProjectileEscapeDirection(localSelf, out Vector2 projEscape, out _))
-        {
-            return projEscape;
-        }
-
-        if (TryGetActiveBlackHole(out Vector2 bhRelPos) && bhRelPos.magnitude < blackHoleDangerRadius)
-        {
-            if (bhRelPos.sqrMagnitude > 0.001f) return (-bhRelPos).normalized;
-        }
-
-        // Tehdit yoksa arenada daha geniş alan bulunan yatay yöne atıl
-        float roomRight = enemyBoundsX.y - localSelf.x;
-        float roomLeft = localSelf.x - enemyBoundsX.x;
-        return roomRight >= roomLeft ? Vector2.right : Vector2.left;
-    }
-
-    private void EvaluateDashReflexReward(bool isLongDash, Vector2 chosenDir, Vector2 localSelf)
-    {
-        bool projectileDanger = TryGetProjectileEscapeDirection(localSelf, out Vector2 projEscape, out float lateralOffset)
-            && lateralOffset < 1.55f;
-
-        bool blackHoleDanger = TryGetActiveBlackHole(out Vector2 bhRelPos)
-            && bhRelPos.magnitude < blackHoleDangerRadius;
-
-        if (blackHoleDanger)
-        {
-            Vector2 awayFromHole = bhRelPos.sqrMagnitude > 0.001f ? (-bhRelPos).normalized : chosenDir;
-            float align = Vector2.Dot(chosenDir, awayFromHole);
-            if (align > 0.35f)
-            {
-                // Kara Delikten çıkmak için özellikle Uzun Dash çok etkilidir
-                AddReward(isLongDash ? 0.28f : 0.18f);
-            }
-            else if (align < -0.2f)
-            {
-                AddReward(-0.10f);
-            }
-            return;
-        }
-
-        if (projectileDanger)
-        {
-            float align = Vector2.Dot(chosenDir, projEscape);
-            if (align > 0.35f)
-            {
-                // Mermiden ani sıyrılma refleksi
-                AddReward(isLongDash ? 0.24f : 0.22f);
-            }
-            else if (align < -0.2f)
-            {
-                AddReward(-0.10f);
-            }
-            return;
-        }
-
-        // Yakında tehdit yokken dash'i boşa harcamayı önle (özellikle 5 sn'lik Uzun Dash'i korusun)
-        AddReward(isLongDash ? -0.16f : -0.08f);
-    }
-
-    private bool TryGetProjectileEscapeDirection(Vector2 localSelfPos, out Vector2 escapeDir, out float lateralOffset)
-    {
-        escapeDir = Vector2.zero;
-        lateralOffset = float.MaxValue;
-
-        if (!TryGetNearestProjectileThreat(out Vector2 threatRelPos, out Vector2 threatVel) ||
-            threatVel.sqrMagnitude <= 0.5f)
-        {
-            return false;
-        }
-
-        Vector2 boltDir = threatVel.normalized;
-        Vector2 toSelf = -threatRelPos;
-        float along = Vector2.Dot(toSelf, boltDir);
-        if (along <= 0f) return false;
-
-        Vector2 perpVec = toSelf - boltDir * along;
-        lateralOffset = perpVec.magnitude;
-
-        if (lateralOffset > 0.08f)
-        {
-            escapeDir = perpVec / lateralOffset;
-        }
-        else
-        {
-            Vector2 rightPerp = new Vector2(-boltDir.y, boltDir.x);
-            float roomRight = enemyBoundsX.y - localSelfPos.x;
-            float roomLeft = localSelfPos.x - enemyBoundsX.x;
-            float preferredXSign = roomRight >= roomLeft ? 1f : -1f;
-            escapeDir = (rightPerp.x * preferredXSign >= 0f) ? rightPerp : -rightPerp;
-        }
-
-        return true;
-    }
-
-    private void SpawnDashAfterimage()
-    {
-        if (spriteRenderer == null || spriteRenderer.sprite == null) return;
-
-        GameObject ghost = new GameObject("EnemyDashGhost");
-        ghost.transform.position = transform.position;
-        ghost.transform.rotation = transform.rotation;
-        ghost.transform.localScale = transform.localScale;
-
-        SpriteRenderer gsr = ghost.AddComponent<SpriteRenderer>();
-        gsr.sprite = spriteRenderer.sprite;
-        gsr.flipX = spriteRenderer.flipX;
-        gsr.sortingLayerID = spriteRenderer.sortingLayerID;
-        gsr.sortingOrder = spriteRenderer.sortingOrder - 1;
-        gsr.color = new Color(0.68f, 0.25f, 1f, 0.55f);
-
-        var fade = ghost.AddComponent<DashAfterimageFade>();
-        fade.Init(gsr, 0.22f);
-    }
-
-    private void CastRangedSpell(float aimAdjust)
+    private void CastSingleFireball(float aimAdjust)
     {
         if (target == null) return;
 
@@ -934,23 +901,14 @@ public class enemyAI_sc : Agent
             animator.SetTrigger("Attack");
         }
 
-        Vector2 spawnPos = firePoint != null
-            ? (Vector2)firePoint.position
-            : (Vector2)transform.position + new Vector2(0f, -0.25f);
-
-        Vector2 baseDir = (Vector2)target.position - spawnPos;
-        if (baseDir.sqrMagnitude < 0.0001f) baseDir = Vector2.down;
-        baseDir.Normalize();
-
-        float angleOffset = aimAdjust * maxAimLeadAngle;
-        Vector2 finalDir = RotateVector(baseDir, angleOffset);
+        Vector2 spawnPos = GetSpellSpawnPosition();
+        Vector2 baseDir = GetDirectionToTarget(spawnPos);
+        Vector2 finalDir = RotateVector(baseDir, aimAdjust * maxAimLeadAngle);
 
         GameObject projObj = CreateOrInstantiateProjectile(spawnPos, false);
         enemyProjectile_sc proj = projObj.GetComponent<enemyProjectile_sc>();
-        if (proj == null)
-        {
-            proj = projObj.AddComponent<enemyProjectile_sc>();
-        }
+        if (proj == null) proj = projObj.AddComponent<enemyProjectile_sc>();
+        proj.damage = baseProjectileDamage * damageMultiplier;
 
         activeProjectiles.RemoveAll(p => p == null);
         activeProjectiles.Add(proj);
@@ -962,27 +920,13 @@ public class enemyAI_sc : Agent
         if (target == null) return;
 
         spreadCooldownTimer = spreadCooldown;
-        // 3'lü ağır saldırıdan hemen sonra aynı karede tekli atış spam'ini önle
         cooldownTimer = Mathf.Max(cooldownTimer, 0.55f);
         castSlowTimer = 0.28f;
 
-        if (hasAttack2Param && animator != null)
-        {
-            animator.SetTrigger("Attack2");
-        }
-        else if (hasAttackParam && animator != null)
-        {
-            animator.SetTrigger("Attack");
-        }
+        TriggerHeavyCastAnimation();
 
-        Vector2 spawnPos = firePoint != null
-            ? (Vector2)firePoint.position
-            : (Vector2)transform.position + new Vector2(0f, -0.25f);
-
-        Vector2 baseDir = (Vector2)target.position - spawnPos;
-        if (baseDir.sqrMagnitude < 0.0001f) baseDir = Vector2.down;
-        baseDir.Normalize();
-
+        Vector2 spawnPos = GetSpellSpawnPosition();
+        Vector2 baseDir = GetDirectionToTarget(spawnPos);
         float centerOffset = aimAdjust * (maxAimLeadAngle * 0.7f);
         float[] fanAngles = { -spreadAngle, 0f, spreadAngle };
 
@@ -993,14 +937,70 @@ public class enemyAI_sc : Agent
             Vector2 shotDir = RotateVector(baseDir, centerOffset + fanAngles[i]);
             GameObject projObj = CreateOrInstantiateProjectile(spawnPos, true);
             enemyProjectile_sc proj = projObj.GetComponent<enemyProjectile_sc>();
-            if (proj == null)
-            {
-                proj = projObj.AddComponent<enemyProjectile_sc>();
-            }
+            if (proj == null) proj = projObj.AddComponent<enemyProjectile_sc>();
+            proj.damage = baseSpreadDamage * damageMultiplier;
 
             activeProjectiles.Add(proj);
             proj.Launch(this, target, shotDir, spreadProjectileSpeed, projectileHitRadius, arenaOrigin, 0.85f, 0.55f);
         }
+    }
+
+    private void CastSnowballBlizzard(float aimAdjust)
+    {
+        if (target == null) return;
+
+        blizzardCooldownTimer = blizzardCooldown;
+        cooldownTimer = Mathf.Max(cooldownTimer, 0.5f);
+        castSlowTimer = 0.28f;
+
+        TriggerHeavyCastAnimation();
+
+        Vector2 spawnPos = GetSpellSpawnPosition();
+        // Modelin aimAdjust çıktısına göre oyuncu koridorunda (-7..7, -3.5..-1.0) hedef iniş noktası
+        Vector2 targetPos = target.position;
+        Vector2 leadTarget = targetPos + new Vector2(aimAdjust * 2.6f, 0f);
+        leadTarget.x = Mathf.Clamp(leadTarget.x, arenaOrigin.x + playerBoundsX.x + 0.6f, arenaOrigin.x + playerBoundsX.y - 0.6f);
+        leadTarget.y = Mathf.Clamp(leadTarget.y, arenaOrigin.y + playerBoundsY.x + 0.2f, arenaOrigin.y + playerBoundsY.y - 0.2f);
+
+        GameObject snowObj = new GameObject("EnemySnowballBlizzard");
+        snowObj.transform.position = spawnPos;
+        enemyBlizzard_sc blizzard = snowObj.AddComponent<enemyBlizzard_sc>();
+
+        activeBlizzards.RemoveAll(b => b == null);
+        activeBlizzards.Add(blizzard);
+
+        blizzard.LaunchSnowball(
+            this,
+            target,
+            leadTarget,
+            snowballFlightSpeed,
+            blizzardRadius,
+            blizzardDuration,
+            blizzardDamagePerSecond * damageMultiplier,
+            blizzardSlowRatio,
+            blizzardSlowLingerSeconds,
+            snowballSprite,
+            blizzardZoneSprite);
+    }
+
+    private Vector2 GetSpellSpawnPosition()
+    {
+        return firePoint != null
+            ? (Vector2)firePoint.position
+            : (Vector2)transform.position + new Vector2(0f, -0.25f);
+    }
+
+    private Vector2 GetDirectionToTarget(Vector2 fromPos)
+    {
+        Vector2 dir = (Vector2)target.position - fromPos;
+        return dir.sqrMagnitude < 0.0001f ? Vector2.down : dir.normalized;
+    }
+
+    private void TriggerHeavyCastAnimation()
+    {
+        if (animator == null) return;
+        if (hasAttack2Param) animator.SetTrigger("Attack2");
+        else if (hasAttackParam) animator.SetTrigger("Attack");
     }
 
     private GameObject CreateOrInstantiateProjectile(Vector2 spawnPos, bool isSpread)
@@ -1040,6 +1040,26 @@ public class enemyAI_sc : Agent
         return go;
     }
 
+    private void SpawnDashAfterimage()
+    {
+        if (spriteRenderer == null || spriteRenderer.sprite == null) return;
+
+        GameObject ghost = new GameObject("EnemyDashGhost");
+        ghost.transform.position = transform.position;
+        ghost.transform.rotation = transform.rotation;
+        ghost.transform.localScale = transform.localScale;
+
+        SpriteRenderer gsr = ghost.AddComponent<SpriteRenderer>();
+        gsr.sprite = spriteRenderer.sprite;
+        gsr.flipX = spriteRenderer.flipX;
+        gsr.sortingLayerID = spriteRenderer.sortingLayerID;
+        gsr.sortingOrder = spriteRenderer.sortingOrder - 1;
+        gsr.color = new Color(0.68f, 0.25f, 1f, 0.55f);
+
+        var fade = ghost.AddComponent<DashAfterimageFade>();
+        fade.Init(gsr, 0.22f);
+    }
+
     private void UpdateVisuals(Vector2 moveInput)
     {
         bool moving = moveInput.sqrMagnitude > 0.03f;
@@ -1066,109 +1086,107 @@ public class enemyAI_sc : Agent
         if (spriteRenderer == null) return;
 
         if (hitFlashTimer > 0f)
-        {
             spriteRenderer.color = new Color(1f, 0.45f, 0.45f, 1f);
-        }
         else if (IsDashing)
-        {
             spriteRenderer.color = new Color(0.82f, 0.6f, 1f, 0.85f);
-        }
         else if (iceSlowTimer > 0f)
-        {
             spriteRenderer.color = new Color(0.55f, 0.88f, 1f, 1f);
-        }
         else if (speedBoostTimer > 0f)
-        {
             spriteRenderer.color = new Color(1f, 0.92f, 0.72f, 1f);
-        }
         else
-        {
             spriteRenderer.color = Color.white;
-        }
     }
 
-    public void ApplyIceSlow()
+    // ---------------- ÖDÜL VE GERİ BİLDİRİM METOTLARI ----------------
+
+    private void EvaluateDashReflexReward(bool isLongDash, Vector2 chosenDir, Vector2 localSelf)
     {
-        iceSlowTimer = iceSlowDuration;
-        UpdateSpriteTint();
-    }
-    public void ApplyBlackHoleStun(float stunDuration, float damage)
-{
-    stunTimer = stunDuration;
-    dashTimer = 0f;
-    currentVelocity = Vector2.zero;
-    OnHitByPlayer(damage, false);
-}
+        bool projectileDanger = TryGetProjectileEscapeDirection(localSelf, out Vector2 projEscape, out float lateralOffset)
+            && lateralOffset < 1.55f;
 
-    private void ApplyPositioningAndHazardRewards(Vector2 localSelfPos)
+        bool blackHoleDanger = TryGetActiveBlackHole(out Vector2 bhRelPos)
+            && bhRelPos.magnitude < blackHoleDangerRadius;
+
+        if (blackHoleDanger)
+        {
+            Vector2 awayFromHole = bhRelPos.sqrMagnitude > 0.001f ? (-bhRelPos).normalized : chosenDir;
+            float align = Vector2.Dot(chosenDir, awayFromHole);
+            if (align > 0.35f) GiveReward(isLongDash ? 0.28f : 0.18f);
+            else if (align < -0.2f) GiveReward(-0.10f);
+            return;
+        }
+
+        if (projectileDanger)
+        {
+            float align = Vector2.Dot(chosenDir, projEscape);
+            if (align > 0.35f) GiveReward(isLongDash ? 0.24f : 0.22f);
+            else if (align < -0.2f) GiveReward(-0.10f);
+            return;
+        }
+
+        GiveReward(isLongDash ? -0.16f : -0.08f);
+    }
+
+    private void ApplyStepShapingRewards()
     {
         if (target == null) return;
 
+        Vector2 localSelfPos = (Vector2)transform.position - arenaOrigin;
         Vector2 localTargetPos = (Vector2)target.position - arenaOrigin;
         float dist = Vector2.Distance(localSelfPos, localTargetPos);
         bool isCamping = campTimer >= campThresholdSeconds;
 
-        // İdeal menzil ödülünü yalnızca sabit kamp kurmadığında ve hareket halindeyken ver
-        if (!isCamping && currentVelocity.sqrMagnitude > 0.4f && dist >= 3.2f && dist <= 6.5f)
+        if (!isCamping && currentVelocity.sqrMagnitude > 0.4f && dist >= 3.0f && dist <= 6.5f)
         {
-            AddReward(0.0015f);
+            GiveReward(0.002f);
         }
-        else if (dist < 2.2f)
+        else if (dist < 2.1f)
         {
-            AddReward(-0.003f);
+            GiveReward(-0.003f);
         }
 
-        // 1) Anti-camping: Aynı küçük bölgede beklemeye devam ederse artan adım cezası
         if (isCamping)
         {
             float extraCamp = Mathf.Clamp01((campTimer - campThresholdSeconds) / 1.5f);
-            AddReward(-0.012f - 0.012f * extraCamp);
+            GiveReward(-0.012f - 0.012f * extraCamp);
         }
 
-        // Köşelere veya duvar dibine yapışıp kalmayı önleyen ceza
         float edgeDistX = Mathf.Min(localSelfPos.x - enemyBoundsX.x, enemyBoundsX.y - localSelfPos.x);
         float edgeDistY = Mathf.Min(localSelfPos.y - enemyBoundsY.x, enemyBoundsY.y - localSelfPos.y);
-        if (edgeDistX < 0.35f || edgeDistY < 0.25f)
+        if (edgeDistX < 0.35f || edgeDistY < 0.22f)
         {
-            AddReward(-0.004f);
+            GiveReward(-0.004f);
         }
 
-        // 2) Anlık mermi çizgisinden yana (dik yönde) kaçma yönlendirmesi
         if (TryGetProjectileEscapeDirection(localSelfPos, out Vector2 escapeDir, out float lateralOffset) &&
             lateralOffset < 1.35f)
         {
             float evadeSpeed = Vector2.Dot(currentVelocity, escapeDir);
             if (evadeSpeed > 1.2f)
-            {
-                AddReward(0.018f);
-            }
+                GiveReward(0.02f);
             else if (lateralOffset < 0.9f && (currentVelocity.sqrMagnitude < 0.6f || evadeSpeed < -0.4f))
-            {
-                AddReward(-0.018f);
-            }
+                GiveReward(-0.02f);
         }
 
-        // 3) Kara Delik ultisinin içinde kalmaya devam ederse adım başı ceza
         if (TryGetActiveBlackHole(out Vector2 bhRelPos))
         {
             float bhDist = bhRelPos.magnitude;
             if (bhDist < blackHoleDangerRadius)
             {
                 float severity = 1f - Mathf.Clamp01(bhDist / blackHoleDangerRadius);
-                AddReward(-0.02f - 0.02f * severity);
+                GiveReward(-0.02f - 0.02f * severity);
             }
         }
     }
 
     public void NotifyProjectileHit(float rewardScale = 1f)
     {
-        AddReward(1.0f * rewardScale);
+        GiveReward(1.0f * rewardScale);
         hitsLandedInEpisode++;
 
         if (IsTrainingSimulationActive && hitsLandedInEpisode >= hitsToWinEpisode)
         {
-            AddReward(0.5f);
-            EndEpisode();
+            FinishEpisode(0.5f, autoRestartEpisode: true);
         }
     }
 
@@ -1177,17 +1195,52 @@ public class enemyAI_sc : Agent
         if (closestApproach < 2.0f)
         {
             float nearBonus = Mathf.Lerp(0.05f, 0f, closestApproach / 2.0f);
-            AddReward((nearBonus - 0.06f) * missScale);
+            GiveReward((nearBonus - 0.06f) * missScale);
         }
         else
         {
-            AddReward(-0.08f * missScale);
+            GiveReward(-0.08f * missScale);
         }
     }
 
-   public void OnHitByPlayer(float damage = 10f, bool isIce = false)
+    public void NotifyBlizzardCaughtTarget()
     {
-        // GERÇEK OYUNDA CAN DÜŞÜRME (Eğitim simülasyonu kapalıyken)
+        GiveReward(0.45f);
+    }
+
+    public void NotifyBlizzardDamageTick()
+    {
+        GiveReward(0.18f);
+    }
+
+    public void NotifyBlizzardExpiredWithoutHit()
+    {
+        GiveReward(-0.08f);
+    }
+
+    public void NotifySimulatedPlayerInBlizzard(float slowRatio, float lingerSeconds)
+    {
+        if (!IsTrainingSimulationActive) return;
+        simPlayerSlowRatio = Mathf.Clamp(slowRatio, 0f, 0.85f);
+        simPlayerSlowTimer = Mathf.Max(simPlayerSlowTimer, lingerSeconds);
+    }
+
+    public void ApplyIceSlow()
+    {
+        iceSlowTimer = iceSlowDuration;
+        UpdateSpriteTint();
+    }
+
+    public void ApplyBlackHoleStun(float stunDuration, float damage)
+    {
+        stunTimer = stunDuration;
+        dashTimer = 0f;
+        currentVelocity = Vector2.zero;
+        OnHitByPlayer(damage, false);
+    }
+
+    public void OnHitByPlayer(float damage = 10f, bool isIce = false)
+    {
         if (!IsTrainingSimulationActive)
         {
             GetComponent<CanSistemi>()?.HasarAl(damage);
@@ -1199,22 +1252,15 @@ public class enemyAI_sc : Agent
             animator.SetTrigger("TakeHit");
         }
 
-        if (isIce)
-        {
-            ApplyIceSlow();
-        }
-        else
-        {
-            UpdateSpriteTint();
-        }
+        if (isIce) ApplyIceSlow();
+        else UpdateSpriteTint();
 
-        AddReward(isIce ? -0.65f : -0.6f);
+        GiveReward(isIce ? -0.65f : -0.6f);
         hitsTakenInEpisode++;
 
         if (IsTrainingSimulationActive && hitsTakenInEpisode >= maxHitsTakenInEpisode)
         {
-            AddReward(-0.4f);
-            EndEpisode();
+            FinishEpisode(-0.4f, autoRestartEpisode: true);
         }
     }
 
@@ -1222,65 +1268,38 @@ public class enemyAI_sc : Agent
     {
         if (other == null) return;
 
-        if (other.CompareTag("alev"))
+        if (SafeCompareTag(other.gameObject, "alev"))
         {
-            OnHitByPlayer(15f, false); // Alev hasarı + kırmızı efekt
-            Destroy(other.gameObject); // Mermiyi yok et
+            OnHitByPlayer(15f, false);
+            Destroy(other.gameObject);
         }
-        else if (other.CompareTag("buz"))
+        else if (SafeCompareTag(other.gameObject, "buz"))
         {
-            OnHitByPlayer(10f, true);  // Buz hasarı + mavi efekt + yavaşlatma
-            Destroy(other.gameObject); // Mermiyi yok et
+            OnHitByPlayer(10f, true);
+            Destroy(other.gameObject);
         }
     }
 
-    // ---------------- GERÇEK OYUN: COLLIDER'SIZ ALEV / BUZ / KARA DELİK ALGILAMA ----------------
+    // ---------------- TEHDİT ALGILAMA (GERÇEK OYUN + SİMÜLASYON ORTAK) ----------------
 
-    private void UpdateRealGameplayHazards(float dt)
+    private void ScanRealBlackHole(float dt)
     {
-        Vector2 selfPos = transform.position;
-
-        // 1) AlevPrefab(Clone) ve BuzPrefab(Clone) mermilerinin isabet kontrolü (Collider2D olmasa bile)
-        Rigidbody2D[] bodies = FindObjectsByType<Rigidbody2D>(FindObjectsSortMode.None);
-       /* for (int i = 0; i < bodies.Length; i++)
-        {
-            Rigidbody2D rb = bodies[i];
-            if (!IsRealPlayerProjectile(rb)) continue;
-
-            int id = rb.gameObject.GetInstanceID();
-            if (processedRealProjectileIds.Contains(id)) continue;
-
-            Vector2 currPos = rb.transform.position;
-            Vector2 prevPos = currPos - rb.linearVelocity * dt;
-            float segDist = DistancePointToSegment(selfPos, prevPos, currPos);
-
-            if (segDist <= selfHitRadius)
-            {
-                processedRealProjectileIds.Add(id);
-                bool isIce = rb.gameObject.name.IndexOf("Buz", StringComparison.OrdinalIgnoreCase) >= 0;
-                OnHitByPlayer(10f, isIce);
-                Destroy(rb.gameObject);
-            }
-        }*/
-
-        // 2) UltiPrefab(Clone) Kara Delik taraması (düşük maliyet için saniyede ~8 kez)
         realBlackHoleScanTimer -= dt;
-        if (realBlackHoleScanTimer <= 0f)
+        if (realBlackHoleScanTimer > 0f) return;
+        realBlackHoleScanTimer = 0.12f;
+
+        if (activeRealBlackHole == null)
         {
-            realBlackHoleScanTimer = 0.12f;
-            if (activeRealBlackHole == null)
+            Animator[] anims = FindObjectsByType<Animator>(FindObjectsSortMode.None);
+            for (int i = 0; i < anims.Length; i++)
             {
-                Animator[] anims = FindObjectsByType<Animator>(FindObjectsSortMode.None);
-                for (int i = 0; i < anims.Length; i++)
+                if (anims[i] == null || anims[i] == animator) continue;
+                string objName = anims[i].gameObject.name;
+                if (objName.IndexOf("Ulti", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    objName.IndexOf("KaraDelik", StringComparison.OrdinalIgnoreCase) >= 0)
                 {
-                    if (anims[i] == null || anims[i] == animator) continue;
-                    string objName = anims[i].gameObject.name;
-                    if (objName.IndexOf("Ulti", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                        objName.IndexOf("KaraDelik", StringComparison.OrdinalIgnoreCase) >= 0)
-                    {
-                        activeRealBlackHole = anims[i].transform;
-                        break;
-                    }
+                    activeRealBlackHole = anims[i].transform;
+                    break;
                 }
             }
         }
@@ -1294,10 +1313,126 @@ public class enemyAI_sc : Agent
         return rb.linearVelocity.sqrMagnitude > 1.0f;
     }
 
-    // ---------------- EĞİTİM SİMÜLASYONU (ALEV 12 + BUZ 10 + KARA DELİK ULTİ) ----------------
+    private bool TryGetNearestProjectileThreat(out Vector2 relPos, out Vector2 vel)
+    {
+        relPos = Vector2.zero;
+        vel = Vector2.zero;
+        Vector2 selfPos = transform.position;
+        float bestDistSq = threatDetectionRadius * threatDetectionRadius;
+        bool found = false;
+
+        for (int i = 0; i < simulatedThreats.Count; i++)
+        {
+            SimulatedThreat th = simulatedThreats[i];
+            Vector2 toSelf = selfPos - th.position;
+            if (Vector2.Dot(th.velocity, toSelf) <= 0f) continue;
+
+            float dSq = toSelf.sqrMagnitude;
+            if (dSq < bestDistSq)
+            {
+                bestDistSq = dSq;
+                relPos = th.position - selfPos;
+                vel = th.velocity;
+                found = true;
+            }
+        }
+
+        if (!IsTrainingSimulationActive)
+        {
+            Rigidbody2D[] bodies = FindObjectsByType<Rigidbody2D>(FindObjectsSortMode.None);
+            for (int i = 0; i < bodies.Length; i++)
+            {
+                Rigidbody2D rb = bodies[i];
+                if (!IsRealPlayerProjectile(rb)) continue;
+
+                Vector2 objPos = rb.transform.position;
+                Vector2 objVel = rb.linearVelocity;
+                Vector2 toSelf = selfPos - objPos;
+                if (Vector2.Dot(objVel, toSelf) <= 0.5f) continue;
+
+                float dSq = toSelf.sqrMagnitude;
+                if (dSq < bestDistSq)
+                {
+                    bestDistSq = dSq;
+                    relPos = objPos - selfPos;
+                    vel = objVel;
+                    found = true;
+                }
+            }
+        }
+
+        return found;
+    }
+
+    private bool TryGetProjectileEscapeDirection(Vector2 localSelfPos, out Vector2 escapeDir, out float lateralOffset)
+    {
+        escapeDir = Vector2.zero;
+        lateralOffset = float.MaxValue;
+
+        if (!TryGetNearestProjectileThreat(out Vector2 threatRelPos, out Vector2 threatVel) ||
+            threatVel.sqrMagnitude <= 0.5f)
+        {
+            return false;
+        }
+
+        Vector2 boltDir = threatVel.normalized;
+        Vector2 toSelf = -threatRelPos;
+        float along = Vector2.Dot(toSelf, boltDir);
+        if (along <= 0f) return false;
+
+        Vector2 perpVec = toSelf - boltDir * along;
+        lateralOffset = perpVec.magnitude;
+
+        if (lateralOffset > 0.08f)
+        {
+            escapeDir = perpVec / lateralOffset;
+        }
+        else
+        {
+            Vector2 rightPerp = new Vector2(-boltDir.y, boltDir.x);
+            float roomRight = enemyBoundsX.y - localSelfPos.x;
+            float roomLeft = localSelfPos.x - enemyBoundsX.x;
+            float preferredXSign = roomRight >= roomLeft ? 1f : -1f;
+            escapeDir = (rightPerp.x * preferredXSign >= 0f) ? rightPerp : -rightPerp;
+        }
+
+        return true;
+    }
+
+    private bool TryGetActiveBlackHole(out Vector2 relPos)
+    {
+        relPos = Vector2.zero;
+        Vector2 selfPos = transform.position;
+
+        if (simBlackHole != null)
+        {
+            relPos = simBlackHole.position - selfPos;
+            return true;
+        }
+
+        if (!IsTrainingSimulationActive && activeRealBlackHole != null)
+        {
+            relPos = (Vector2)activeRealBlackHole.position - selfPos;
+            return true;
+        }
+
+        return false;
+    }
+
+    // ---------------- UNITY İÇİ HIZLI ÖN EĞİTİM SİMÜLASYONU ----------------
 
     private void UpdateTrainingSimulation(float dt)
     {
+        if (simPlayerSlowTimer > 0f)
+        {
+            simPlayerSlowTimer -= dt;
+            if (simPlayerSlowTimer <= 0f)
+            {
+                simPlayerSlowTimer = 0f;
+                simPlayerSlowRatio = 0f;
+            }
+        }
+
         if (target != null)
         {
             simPlayerGoalTimer -= dt;
@@ -1307,7 +1442,6 @@ public class enemyAI_sc : Agent
                 PickNewSimulatedPlayerGoal();
             }
 
-            // Gelen düşman alevlerinden kısmi kaçınma (düşmanın ileri nişan öğrenmesi için)
             Vector2 dodgeOffset = Vector2.zero;
             for (int i = activeProjectiles.Count - 1; i >= 0; i--)
             {
@@ -1324,15 +1458,32 @@ public class enemyAI_sc : Agent
                 }
             }
 
+            // Aktif Kar Fırtınası alanından dışarı çıkmaya çalışan simüle oyuncu
+            for (int i = activeBlizzards.Count - 1; i >= 0; i--)
+            {
+                if (activeBlizzards[i] == null)
+                {
+                    activeBlizzards.RemoveAt(i);
+                    continue;
+                }
+                if (!activeBlizzards[i].IsZoneActive) continue;
+
+                Vector2 away = currentPlayerPos - activeBlizzards[i].ZoneCenter;
+                if (away.magnitude < activeBlizzards[i].ZoneRadius + 0.25f)
+                {
+                    dodgeOffset += (away.sqrMagnitude > 0.001f ? away.normalized : Vector2.right) * 1.1f;
+                }
+            }
+
             Vector2 desiredDir = (simPlayerGoal - currentPlayerPos).normalized + dodgeOffset;
             if (desiredDir.sqrMagnitude > 1f) desiredDir.Normalize();
 
-            Vector2 nextPlayerPos = currentPlayerPos + desiredDir * (simulatedPlayerSpeed * dt);
+            float simSpeedMult = simPlayerSlowTimer > 0f ? (1f - simPlayerSlowRatio) : 1f;
+            Vector2 nextPlayerPos = currentPlayerPos + desiredDir * (simulatedPlayerSpeed * simSpeedMult * dt);
             nextPlayerPos.x = Mathf.Clamp(nextPlayerPos.x, arenaOrigin.x + playerBoundsX.x, arenaOrigin.x + playerBoundsX.y);
             nextPlayerPos.y = Mathf.Clamp(nextPlayerPos.y, arenaOrigin.y + playerBoundsY.x, arenaOrigin.y + playerBoundsY.y);
             target.position = nextPlayerPos;
 
-            // 1. & 2. Slot Simülasyonu: Gerçek hızlarda Alev (12) veya Buz (10) fırlat
             simCounterShotTimer -= dt;
             if (simCounterShotTimer <= 0f)
             {
@@ -1340,7 +1491,6 @@ public class enemyAI_sc : Agent
                 simCounterShotTimer = Random.Range(1.25f, 2.35f);
             }
 
-            // 3. Slot Simülasyonu: Düşmanın tepesinde Kara Delik Ultisi aç (3 saniye kalır)
             if (simBlackHole == null)
             {
                 simBlackHoleCooldownTimer -= dt;
@@ -1352,9 +1502,8 @@ public class enemyAI_sc : Agent
             }
         }
 
-        int epBefore = CompletedEpisodes;
         UpdateSimulatedThreats(dt);
-        if (CompletedEpisodes != epBefore) return;
+        if (episodeResetting) return;
 
         UpdateSimulatedBlackHole(dt);
     }
@@ -1374,7 +1523,6 @@ public class enemyAI_sc : Agent
         if (toEnemy.sqrMagnitude < 0.001f) toEnemy = Vector2.up;
         Vector2 dir = RotateVector(toEnemy.normalized, Random.Range(-9f, 9f));
 
-        // %60 Alev (hız 12), %40 Buz (hız 10 + yavaşlatma)
         bool isIce = Random.value < 0.4f;
         float threatSpeed = isIce ? simIceBoltSpeed : simFireBoltSpeed;
 
@@ -1419,22 +1567,17 @@ public class enemyAI_sc : Agent
 
             if (segDist <= selfHitRadius)
             {
-                int episodeBefore = CompletedEpisodes;
                 bool wasIce = th.isIce;
                 RemoveSimulatedThreatAt(i);
                 OnHitByPlayer(10f, wasIce);
-                if (CompletedEpisodes != episodeBefore || i > simulatedThreats.Count)
-                {
-                    return;
-                }
+                if (episodeResetting || i > simulatedThreats.Count) return;
                 continue;
             }
 
-            // Mermi düşmanın yanından vuramadan geçtiği anda (ekran dışını beklemeden) anında kaçış ödülü ver
             if (!th.dodgeRewardGiven && th.closestDist < 2.2f && Vector2.Dot(th.velocity, selfPos - next) < -0.25f)
             {
                 th.dodgeRewardGiven = true;
-                AddReward(0.32f);
+                GiveReward(0.32f);
             }
 
             Vector2 relArena = next - arenaOrigin;
@@ -1442,7 +1585,7 @@ public class enemyAI_sc : Agent
             {
                 if (!th.dodgeRewardGiven && th.closestDist < 2.2f)
                 {
-                    AddReward(0.32f);
+                    GiveReward(0.32f);
                 }
                 RemoveSimulatedThreatAt(i);
             }
@@ -1466,10 +1609,7 @@ public class enemyAI_sc : Agent
         {
             visualObj = vis,
             position = spawnCenter,
-            remainingTime = 3.0f,
-            timeInside = 0f,
-            escapedRewardGiven = false,
-            heavyPenaltyGiven = false
+            remainingTime = 3.0f
         };
     }
 
@@ -1487,20 +1627,17 @@ public class enemyAI_sc : Agent
         if (dist < blackHoleDangerRadius)
         {
             simBlackHole.timeInside += dt;
-            // Kara deliğin içinde çok uzun süre (1.35 sn+) hareketsiz kalırsa ağır ulti hasarı cezası
             if (!simBlackHole.heavyPenaltyGiven && simBlackHole.timeInside >= 1.35f)
             {
                 simBlackHole.heavyPenaltyGiven = true;
-                int epBefore = CompletedEpisodes;
                 OnHitByPlayer(15f, false);
-                if (CompletedEpisodes != epBefore) return;
+                if (episodeResetting) return;
             }
         }
         else if (!simBlackHole.escapedRewardGiven)
         {
-            // Üstünde açılan Kara Delik alanından başarıyla dışarı kaçtı!
             simBlackHole.escapedRewardGiven = true;
-            AddReward(0.42f);
+            GiveReward(0.42f);
         }
 
         if (simBlackHole.remainingTime <= 0f)
@@ -1509,82 +1646,39 @@ public class enemyAI_sc : Agent
         }
     }
 
-    // ---------------- TEHDİT SORGULARI (GÖZLEMLER VE HAREKET İÇİN ORTAK) ----------------
-
-    private bool TryGetNearestProjectileThreat(out Vector2 relPos, out Vector2 vel)
+    private void HandleTrainerCheckpointsAndLogs()
     {
-        relPos = Vector2.zero;
-        vel = Vector2.zero;
-        Vector2 selfPos = transform.position;
-        float bestDistSq = threatDetectionRadius * threatDetectionRadius;
-        bool found = false;
+        if (brain == null) return;
 
-        // 1) Eğitimdeki simüle Alev/Buz mermileri
-        for (int i = 0; i < simulatedThreats.Count; i++)
+        if (completedEpisodes % 20 == 0)
         {
-            SimulatedThreat th = simulatedThreats[i];
-            Vector2 toSelf = selfPos - th.position;
-            if (Vector2.Dot(th.velocity, toSelf) <= 0f) continue;
-
-            float dSq = toSelf.sqrMagnitude;
-            if (dSq < bestDistSq)
-            {
-                bestDistSq = dSq;
-                relPos = th.position - selfPos;
-                vel = th.velocity;
-                found = true;
-            }
+            Debug.Log($"[C# RL Eğitim] Tur: {completedEpisodes} | Karar Adımı: {brain.TotalSteps} | Güncelleme: {brain.TotalUpdates} | Ortalama Ödül: {rollingEpisodeReward:F2}");
         }
 
-        // 2) Gerçek oyundaki Collider'sız AlevPrefab(Clone) ve BuzPrefab(Clone) mermileri
-        if (!IsTrainingSimulationActive)
+#if UNITY_EDITOR
+        string dir = Path.Combine(Application.dataPath, "Resources", "AIModels");
+
+        if (!hardModelExportedInSession && brain.TotalSteps >= hardExportStepThreshold)
         {
-            Rigidbody2D[] bodies = FindObjectsByType<Rigidbody2D>(FindObjectsSortMode.None);
-            for (int i = 0; i < bodies.Length; i++)
-            {
-                Rigidbody2D rb = bodies[i];
-                if (!IsRealPlayerProjectile(rb)) continue;
-
-                Vector2 objPos = rb.transform.position;
-                Vector2 objVel = rb.linearVelocity;
-                Vector2 toSelf = selfPos - objPos;
-
-                bool matchesTag = !string.IsNullOrEmpty(playerAttackTag) && SafeCompareTag(rb.gameObject, playerAttackTag);
-                if (!matchesTag && Vector2.Dot(objVel, toSelf) <= 0.5f) continue;
-
-                float dSq = toSelf.sqrMagnitude;
-                if (dSq < bestDistSq)
-                {
-                    bestDistSq = dSq;
-                    relPos = objPos - selfPos;
-                    vel = objVel;
-                    found = true;
-                }
-            }
+            Directory.CreateDirectory(dir);
+            string hardPath = Path.Combine(dir, "hard_model.json");
+            File.WriteAllText(hardPath, brain.ToJson(false));
+            hardModelExportedInSession = true;
+            Debug.Log($"[C# RL Eğitim] Zor Mod ön eğitimli modeli kaydedildi: {hardPath} (Adım: {brain.TotalSteps})");
         }
 
-        return found;
+        if (brain.TotalSteps >= masterExportStepThreshold && rollingEpisodeReward > bestMasterRollingReward)
+        {
+            bestMasterRollingReward = rollingEpisodeReward;
+            Directory.CreateDirectory(dir);
+            string masterPath = Path.Combine(dir, "master_model.json");
+            File.WriteAllText(masterPath, brain.ToJson(false));
+            Debug.Log($"[C# RL Eğitim] Master Mod en iyi modeli güncellendi: {masterPath} (Ödül: {rollingEpisodeReward:F2}, Adım: {brain.TotalSteps})");
+        }
+#endif
     }
 
-    private bool TryGetActiveBlackHole(out Vector2 relPos)
-    {
-        relPos = Vector2.zero;
-        Vector2 selfPos = transform.position;
-
-        if (simBlackHole != null)
-        {
-            relPos = simBlackHole.position - selfPos;
-            return true;
-        }
-
-        if (!IsTrainingSimulationActive && activeRealBlackHole != null)
-        {
-            relPos = (Vector2)activeRealBlackHole.position - selfPos;
-            return true;
-        }
-
-        return false;
-    }
+    // ---------------- YARDIMCI TEMİZLİK VE GÖRSEL ÜRETİM ----------------
 
     private static bool SafeCompareTag(GameObject go, string tagToCheck)
     {
@@ -1605,12 +1699,18 @@ public class enemyAI_sc : Agent
     {
         for (int i = 0; i < activeProjectiles.Count; i++)
         {
-            if (activeProjectiles[i] != null)
-            {
-                Destroy(activeProjectiles[i].gameObject);
-            }
+            if (activeProjectiles[i] != null) Destroy(activeProjectiles[i].gameObject);
         }
         activeProjectiles.Clear();
+    }
+
+    private void ClearActiveBlizzards()
+    {
+        for (int i = 0; i < activeBlizzards.Count; i++)
+        {
+            if (activeBlizzards[i] != null) Destroy(activeBlizzards[i].gameObject);
+        }
+        activeBlizzards.Clear();
     }
 
     private void ClearSimulatedThreats()
@@ -1642,6 +1742,7 @@ public class enemyAI_sc : Agent
     private void OnDestroy()
     {
         ClearActiveProjectiles();
+        ClearActiveBlizzards();
         ClearSimulatedThreats();
         ClearSimulatedBlackHole();
     }
@@ -1749,12 +1850,9 @@ public class enemyAI_sc : Agent
             {
                 float d = Vector2.Distance(new Vector2(x, y), center) / maxR;
                 Color c;
-                if (d > 1f)
-                    c = Color.clear;
-                else if (d < 0.42f)
-                    c = Color.Lerp(core, mid, d / 0.42f);
-                else
-                    c = Color.Lerp(mid, edge, (d - 0.42f) / 0.58f);
+                if (d > 1f) c = Color.clear;
+                else if (d < 0.42f) c = Color.Lerp(core, mid, d / 0.42f);
+                else c = Color.Lerp(mid, edge, (d - 0.42f) / 0.58f);
 
                 tex.SetPixel(x, y, c);
             }
@@ -1764,9 +1862,6 @@ public class enemyAI_sc : Agent
         return Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), ppu);
     }
 
-    /// <summary>
-    /// Dash sırasında düşmanın arkasında kalan mor gölge izini yumuşakça söndürüp siler.
-    /// </summary>
     private class DashAfterimageFade : MonoBehaviour
     {
         private SpriteRenderer sr;
@@ -1795,23 +1890,16 @@ public class enemyAI_sc : Agent
             c.a = Mathf.Lerp(startColor.a, 0f, t);
             sr.color = c;
 
-            if (t >= 1f)
-            {
-                Destroy(gameObject);
-            }
+            if (t >= 1f) Destroy(gameObject);
         }
-
     }
-    private void LateUpdate()
-{
-    ClampPosition();
-}
-
-private void ClampPosition()
-{
+    private void LateUpdate(){
+        ClampPosition();
+    }
+    private void ClampPosition(){
     Vector3 p = transform.position;
     p.x = Mathf.Clamp(p.x, arenaOrigin.x + enemyBoundsX.x, arenaOrigin.x + enemyBoundsX.y);
     p.y = Mathf.Clamp(p.y, arenaOrigin.y + 1.3f, arenaOrigin.y + enemyBoundsY.y);
     transform.position = p;
-}
+    }
 }
