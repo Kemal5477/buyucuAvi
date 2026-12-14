@@ -1,0 +1,1345 @@
+fileFormatVersion: 2
+guid: 9ee5c4f3136fe2e4f941616b2305683a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5979228596581097025
+    second: "meteorF\u0131rlamas\u0131_0"
+  - first:
+      213: -6358810822192016217
+    second: "meteorF\u0131rlamas\u0131_1"
+  - first:
+      213: -6303484614452611311
+    second: "meteorF\u0131rlamas\u0131_2"
+  - first:
+      213: 3154430632453190487
+    second: "meteorF\u0131rlamas\u0131_3"
+  - first:
+      213: 8178287009232446396
+    second: "meteorF\u0131rlamas\u0131_4"
+  - first:
+      213: -6104397498680580943
+    second: "meteorF\u0131rlamas\u0131_5"
+  - first:
+      213: -1534320879076761727
+    second: "meteorF\u0131rlamas\u0131_6"
+  - first:
+      213: -7761473258241981710
+    second: "meteorF\u0131rlamas\u0131_7"
+  - first:
+      213: 5275693266200768112
+    second: "meteorF\u0131rlamas\u0131_8"
+  - first:
+      213: -1842380723192845982
+    second: "meteorF\u0131rlamas\u0131_9"
+  - first:
+      213: 9007363809387433660
+    second: "meteorF\u0131rlamas\u0131_10"
+  - first:
+      213: -6494446202076697736
+    second: "meteorF\u0131rlamas\u0131_11"
+  - first:
+      213: 3213841416359576189
+    second: "meteorF\u0131rlamas\u0131_12"
+  - first:
+      213: 7413717490877326449
+    second: "meteorF\u0131rlamas\u0131_13"
+  - first:
+      213: 2674853097972819321
+    second: "meteorF\u0131rlamas\u0131_14"
+  - first:
+      213: 5975154123495024533
+    second: "meteorF\u0131rlamas\u0131_15"
+  - first:
+      213: -4845855728901975796
+    second: "meteorF\u0131rlamas\u0131_16"
+  - first:
+      213: -4394289042858829163
+    second: "meteorF\u0131rlamas\u0131_17"
+  - first:
+      213: 6341957651778202776
+    second: "meteorF\u0131rlamas\u0131_18"
+  - first:
+      213: -2874574576424057393
+    second: "meteorF\u0131rlamas\u0131_19"
+  - first:
+      213: -4721458425079890255
+    second: "meteorF\u0131rlamas\u0131_20"
+  - first:
+      213: -5330019371584516021
+    second: "meteorF\u0131rlamas\u0131_21"
+  - first:
+      213: -7216052032891019834
+    second: "meteorF\u0131rlamas\u0131_22"
+  - first:
+      213: -5112913091472539475
+    second: "meteorF\u0131rlamas\u0131_23"
+  - first:
+      213: -442586773912139810
+    second: "meteorF\u0131rlamas\u0131_24"
+  - first:
+      213: -3219203117599816146
+    second: "meteorF\u0131rlamas\u0131_25"
+  - first:
+      213: 8974795141840278938
+    second: "meteorF\u0131rlamas\u0131_26"
+  - first:
+      213: -633266983865072865
+    second: "meteorF\u0131rlamas\u0131_27"
+  - first:
+      213: -2005014949226319206
+    second: "meteorF\u0131rlamas\u0131_28"
+  - first:
+      213: -7933651944343030628
+    second: "meteorF\u0131rlamas\u0131_29"
+  - first:
+      213: 5635491420880532237
+    second: "meteorF\u0131rlamas\u0131_30"
+  - first:
+      213: 6955442053705074110
+    second: "meteorF\u0131rlamas\u0131_31"
+  - first:
+      213: 3040781174014188824
+    second: "meteorF\u0131rlamas\u0131_32"
+  - first:
+      213: 1725797930938133168
+    second: "meteorF\u0131rlamas\u0131_33"
+  - first:
+      213: 6659605822794991367
+    second: "meteorF\u0131rlamas\u0131_34"
+  - first:
+      213: -4596201443902060365
+    second: "meteorF\u0131rlamas\u0131_35"
+  - first:
+      213: 2647118602711602148
+    second: "meteorF\u0131rlamas\u0131_36"
+  - first:
+      213: -5373559615260452983
+    second: "meteorF\u0131rlamas\u0131_37"
+  - first:
+      213: 5743143902838106011
+    second: "meteorF\u0131rlamas\u0131_38"
+  - first:
+      213: 2264558188678190563
+    second: "meteorF\u0131rlamas\u0131_39"
+  - first:
+      213: 2455101926621728773
+    second: "meteorF\u0131rlamas\u0131_40"
+  - first:
+      213: 2740691539223512645
+    second: "meteorF\u0131rlamas\u0131_41"
+  - first:
+      213: -8859842910897073011
+    second: "meteorF\u0131rlamas\u0131_42"
+  - first:
+      213: 2301226876680566902
+    second: "meteorF\u0131rlamas\u0131_43"
+  - first:
+      213: 4929334886867821915
+    second: "meteorF\u0131rlamas\u0131_44"
+  - first:
+      213: 2252405409276847181
+    second: "meteorF\u0131rlamas\u0131_45"
+  - first:
+      213: -7131460019600222240
+    second: "meteorF\u0131rlamas\u0131_46"
+  - first:
+      213: 3905233113203286090
+    second: "meteorF\u0131rlamas\u0131_47"
+  - first:
+      213: 4994594077425912101
+    second: "meteorF\u0131rlamas\u0131_48"
+  - first:
+      213: 7902493849753854035
+    second: "meteorF\u0131rlamas\u0131_49"
+  - first:
+      213: 4758987228438649722
+    second: "meteorF\u0131rlamas\u0131_50"
+  - first:
+      213: 7398008622060605819
+    second: "meteorF\u0131rlamas\u0131_51"
+  - first:
+      213: 1097817445557482567
+    second: "meteorF\u0131rlamas\u0131_52"
+  - first:
+      213: -3312280244512886238
+    second: "meteorF\u0131rlamas\u0131_53"
+  - first:
+      213: -5625187412490953198
+    second: "meteorF\u0131rlamas\u0131_54"
+  - first:
+      213: 5816148250347096508
+    second: "meteorF\u0131rlamas\u0131_55"
+  - first:
+      213: 8279792045169558176
+    second: "meteorF\u0131rlamas\u0131_56"
+  - first:
+      213: -3004737046219924002
+    second: "meteorF\u0131rlamas\u0131_57"
+  - first:
+      213: 583543654758578620
+    second: "meteorF\u0131rlamas\u0131_58"
+  - first:
+      213: 7092727166701730276
+    second: "meteorF\u0131rlamas\u0131_59"
+  - first:
+      213: -2520354291103877446
+    second: "meteorF\u0131rlamas\u0131_60"
+  - first:
+      213: 3423122248104852431
+    second: "meteorF\u0131rlamas\u0131_61"
+  - first:
+      213: -3323315359026816927
+    second: "meteorF\u0131rlamas\u0131_62"
+  - first:
+      213: -1999064962357493510
+    second: "meteorF\u0131rlamas\u0131_63"
+  - first:
+      213: -523881319592779463
+    second: "meteorF\u0131rlamas\u0131_64"
+  - first:
+      213: 6961014558574075533
+    second: "meteorF\u0131rlamas\u0131_65"
+  - first:
+      213: -2143138703288796830
+    second: "meteorF\u0131rlamas\u0131_66"
+  - first:
+      213: -6492318979250434286
+    second: "meteorF\u0131rlamas\u0131_67"
+  - first:
+      213: -7486798096004873335
+    second: "meteorF\u0131rlamas\u0131_68"
+  - first:
+      213: -3626450926677551377
+    second: "meteorF\u0131rlamas\u0131_69"
+  - first:
+      213: -7657107239164265995
+    second: "meteorF\u0131rlamas\u0131_70"
+  - first:
+      213: 6928993875739678586
+    second: "meteorF\u0131rlamas\u0131_71"
+  - first:
+      213: 564920097091588575
+    second: "meteorF\u0131rlamas\u0131_72"
+  - first:
+      213: -6806707510128309074
+    second: "meteorF\u0131rlamas\u0131_73"
+  - first:
+      213: 6309267542101330545
+    second: "meteorF\u0131rlamas\u0131_74"
+  - first:
+      213: -8521223100535039168
+    second: "meteorF\u0131rlamas\u0131_75"
+  - first:
+      213: 6190164697628687925
+    second: "meteorF\u0131rlamas\u0131_76"
+  - first:
+      213: -5420473818696053015
+    second: "meteorF\u0131rlamas\u0131_77"
+  - first:
+      213: -1863673468042125923
+    second: "meteorF\u0131rlamas\u0131_78"
+  - first:
+      213: -6983111653037674514
+    second: "meteorF\u0131rlamas\u0131_79"
+  - first:
+      213: 355245598666331285
+    second: "meteorF\u0131rlamas\u0131_80"
+  - first:
+      213: 4226191429359253794
+    second: "meteorF\u0131rlamas\u0131_81"
+  - first:
+      213: 2710341822471232839
+    second: "meteorF\u0131rlamas\u0131_82"
+  - first:
+      213: -1191993828235467293
+    second: "meteorF\u0131rlamas\u0131_83"
+  - first:
+      213: 1779712015708324963
+    second: "meteorF\u0131rlamas\u0131_84"
+  - first:
+      213: 5620006367724026283
+    second: "meteorF\u0131rlamas\u0131_85"
+  - first:
+      213: 4344810319443915236
+    second: "meteorF\u0131rlamas\u0131_86"
+  - first:
+      213: -5676937943167935130
+    second: "meteorF\u0131rlamas\u0131_87"
+  - first:
+      213: 4390088471523492167
+    second: "meteorF\u0131rlamas\u0131_88"
+  - first:
+      213: -3479853097330351413
+    second: "meteorF\u0131rlamas\u0131_89"
+  - first:
+      213: -4604532189765683165
+    second: "meteorF\u0131rlamas\u0131_90"
+  - first:
+      213: -2435945797408148352
+    second: "meteorF\u0131rlamas\u0131_91"
+  - first:
+      213: 5150740635514610937
+    second: "meteorF\u0131rlamas\u0131_92"
+  - first:
+      213: -5893053018042446941
+    second: "meteorF\u0131rlamas\u0131_93"
+  - first:
+      213: -2943820258146958488
+    second: "meteorF\u0131rlamas\u0131_94"
+  - first:
+      213: -5280276862580494259
+    second: "meteorF\u0131rlamas\u0131_95"
+  - first:
+      213: -1729222319140947349
+    second: "meteorF\u0131rlamas\u0131_96"
+  - first:
+      213: 1530338080099111464
+    second: "meteorF\u0131rlamas\u0131_97"
+  - first:
+      213: 6048863930856432255
+    second: "meteorF\u0131rlamas\u0131_98"
+  - first:
+      213: 1527024157602106990
+    second: "meteorF\u0131rlamas\u0131_99"
+  - first:
+      213: 556195214430009666
+    second: "meteorF\u0131rlamas\u0131_100"
+  - first:
+      213: -9117523135152097036
+    second: "meteorF\u0131rlamas\u0131_101"
+  - first:
+      213: -2076167614941878971
+    second: "meteorF\u0131rlamas\u0131_102"
+  - first:
+      213: 619002071581270837
+    second: "meteorF\u0131rlamas\u0131_103"
+  - first:
+      213: -2909904886464733611
+    second: "meteorF\u0131rlamas\u0131_104"
+  - first:
+      213: -8749187797632311249
+    second: "meteorF\u0131rlamas\u0131_105"
+  - first:
+      213: -3879235565232202350
+    second: "meteorF\u0131rlamas\u0131_106"
+  - first:
+      213: 7632281719705310887
+    second: "meteorF\u0131rlamas\u0131_107"
+  - first:
+      213: -936701144125944376
+    second: "meteorF\u0131rlamas\u0131_108"
+  - first:
+      213: -5391437672498337458
+    second: "meteorF\u0131rlamas\u0131_109"
+  - first:
+      213: -8118253761124342748
+    second: "meteorF\u0131rlamas\u0131_110"
+  - first:
+      213: 7011647985122718637
+    second: "meteorF\u0131rlamas\u0131_111"
+  - first:
+      213: 3006154823813324889
+    second: "meteorF\u0131rlamas\u0131_112"
+  - first:
+      213: -5241340398862043784
+    second: "meteorF\u0131rlamas\u0131_113"
+  - first:
+      213: -5914127788243815736
+    second: "meteorF\u0131rlamas\u0131_114"
+  - first:
+      213: -1444279453282907486
+    second: "meteorF\u0131rlamas\u0131_115"
+  - first:
+      213: 7278129749243796549
+    second: "meteorF\u0131rlamas\u0131_116"
+  - first:
+      213: 4195431605253579711
+    second: "meteorF\u0131rlamas\u0131_117"
+  - first:
+      213: -6209696704205977175
+    second: "meteorF\u0131rlamas\u0131_118"
+  - first:
+      213: 9188755627768289417
+    second: "meteorF\u0131rlamas\u0131_119"
+  - first:
+      213: -9136225589014102295
+    second: "meteorF\u0131rlamas\u0131_120"
+  - first:
+      213: -2788273541793974497
+    second: "meteorF\u0131rlamas\u0131_121"
+  - first:
+      213: 5868074133853546674
+    second: "meteorF\u0131rlamas\u0131_122"
+  - first:
+      213: 2433797255899941432
+    second: "meteorF\u0131rlamas\u0131_123"
+  - first:
+      213: 443254998048401190
+    second: "meteorF\u0131rlamas\u0131_124"
+  - first:
+      213: -5274754497200611155
+    second: "meteorF\u0131rlamas\u0131_125"
+  - first:
+      213: -3730306067289569386
+    second: "meteorF\u0131rlamas\u0131_126"
+  - first:
+      213: 574094153976784761
+    second: "meteorF\u0131rlamas\u0131_127"
+  - first:
+      213: -4496197297919941865
+    second: "meteorF\u0131rlamas\u0131_128"
+  - first:
+      213: -742327812266332029
+    second: "meteorF\u0131rlamas\u0131_129"
+  - first:
+      213: -5073875395507129399
+    second: "meteorF\u0131rlamas\u0131_130"
+  - first:
+      213: 7239155213357191239
+    second: "meteorF\u0131rlamas\u0131_131"
+  - first:
+      213: -2588367665283276307
+    second: "meteorF\u0131rlamas\u0131_132"
+  - first:
+      213: -6124674416296984448
+    second: "meteorF\u0131rlamas\u0131_133"
+  - first:
+      213: 975668530444559480
+    second: "meteorF\u0131rlamas\u0131_134"
+  - first:
+      213: 3337970015116998143
+    second: "meteorF\u0131rlamas\u0131_135"
+  - first:
+      213: 434110316398959788
+    second: "meteorF\u0131rlamas\u0131_136"
+  - first:
+      213: 1475781917666668761
+    second: "meteorF\u0131rlamas\u0131_137"
+  - first:
+      213: -6192652727856500541
+    second: "meteorF\u0131rlamas\u0131_138"
+  - first:
+      213: 2426507610651751142
+    second: "meteorF\u0131rlamas\u0131_139"
+  - first:
+      213: 1071677770542273967
+    second: "meteorF\u0131rlamas\u0131_140"
+  - first:
+      213: 261949367019889672
+    second: "meteorF\u0131rlamas\u0131_141"
+  - first:
+      213: 3802411949743204061
+    second: "meteorF\u0131rlamas\u0131_142"
+  - first:
+      213: 9034501687906002759
+    second: "meteorF\u0131rlamas\u0131_143"
+  - first:
+      213: 3590432458491997933
+    second: "meteorF\u0131rlamas\u0131_144"
+  - first:
+      213: 6079224732056101523
+    second: "meteorF\u0131rlamas\u0131_145"
+  - first:
+      213: -468354674974523136
+    second: "meteorF\u0131rlamas\u0131_146"
+  - first:
+      213: -3675526848528025503
+    second: "meteorF\u0131rlamas\u0131_147"
+  - first:
+      213: 981799811555995677
+    second: "meteorF\u0131rlamas\u0131_148"
+  - first:
+      213: -3210539700664917086
+    second: "meteorF\u0131rlamas\u0131_149"
+  - first:
+      213: -1563501715712669650
+    second: "meteorF\u0131rlamas\u0131_150"
+  - first:
+      213: 1256034236076043411
+    second: "meteorF\u0131rlamas\u0131_151"
+  - first:
+      213: -5766044292874671568
+    second: "meteorF\u0131rlamas\u0131_152"
+  - first:
+      213: 7806133142479039999
+    second: "meteorF\u0131rlamas\u0131_153"
+  - first:
+      213: -8698542481941138169
+    second: "meteorF\u0131rlamas\u0131_154"
+  - first:
+      213: 5129301805260308933
+    second: "meteorF\u0131rlamas\u0131_155"
+  - first:
+      213: 5572210307722744589
+    second: "meteorF\u0131rlamas\u0131_156"
+  - first:
+      213: -8532487421420686899
+    second: "meteorF\u0131rlamas\u0131_157"
+  - first:
+      213: 2197373709749283698
+    second: "meteorF\u0131rlamas\u0131_158"
+  - first:
+      213: -5192522368172284545
+    second: "meteorF\u0131rlamas\u0131_159"
+  - first:
+      213: -4697781349345824888
+    second: "meteorF\u0131rlamas\u0131_160"
+  - first:
+      213: -8833763987108945997
+    second: "meteorF\u0131rlamas\u0131_161"
+  - first:
+      213: -3630436621680976876
+    second: "meteorF\u0131rlamas\u0131_162"
+  - first:
+      213: 5223638549086645512
+    second: "meteorF\u0131rlamas\u0131_163"
+  - first:
+      213: 2235939126956022807
+    second: "meteorF\u0131rlamas\u0131_164"
+  - first:
+      213: -5143233297170844705
+    second: "meteorF\u0131rlamas\u0131_165"
+  - first:
+      213: -536129547183901354
+    second: "meteorF\u0131rlamas\u0131_166"
+  - first:
+      213: -4794095147044398794
+    second: "meteorF\u0131rlamas\u0131_167"
+  - first:
+      213: -8302994185513890054
+    second: "meteorF\u0131rlamas\u0131_168"
+  - first:
+      213: 8298687739647319643
+    second: "meteorF\u0131rlamas\u0131_169"
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: "meteorF\u0131rlamas\u0131_0"
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 820
+        width: 256
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb12ded4543850da0800000000000000
+      internalID: -5979228596581097025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "meteorF\u0131rlamas\u0131_1"
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 820
+        width: 256
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a4d5556f37f0c7a0800000000000000
+      internalID: -6358810822192016217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "meteorF\u0131rlamas\u0131_2"
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 820
+        width: 256
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1177964f3268588a0800000000000000
+      internalID: -6303484614452611311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "meteorF\u0131rlamas\u0131_3"
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 820
+        width: 256
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 753bbf382f9c6cb20800000000000000
+      internalID: 3154430632453190487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "meteorF\u0131rlamas\u0131_4"
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 820
+        width: 256
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb3ed7854bc1f7170800000000000000
+      internalID: 8178287009232446396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "meteorF\u0131rlamas\u0131_5"
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 820
+        width: 256
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b46c5341d2d84ba0800000000000000
+      internalID: -6104397498680580943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "meteorF\u0131rlamas\u0131_6"
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 616
+        width: 256
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18f1a272a4ff4bae0800000000000000
+      internalID: -1534320879076761727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "meteorF\u0131rlamas\u0131_7"
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 616
+        width: 256
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f20bc49135b94490800000000000000
+      internalID: -7761473258241981710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "meteorF\u0131rlamas\u0131_8"
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 616
+        width: 256
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07e21d3e217073940800000000000000
+      internalID: 5275693266200768112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "meteorF\u0131rlamas\u0131_9"
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 616
+        width: 256
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 269201d5e7c8e66e0800000000000000
+      internalID: -1842380723192845982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "meteorF\u0131rlamas\u0131_10"
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 616
+        width: 256
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbe4f3d59a5900d70800000000000000
+      internalID: 9007363809387433660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "meteorF\u0131rlamas\u0131_11"
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 616
+        width: 256
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87b655896971fd5a0800000000000000
+      internalID: -6494446202076697736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "meteorF\u0131rlamas\u0131_12"
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 412
+        width: 256
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d720d829dbbd99c20800000000000000
+      internalID: 3213841416359576189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "meteorF\u0131rlamas\u0131_13"
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 412
+        width: 256
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 174e7d447c0d2e660800000000000000
+      internalID: 7413717490877326449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "meteorF\u0131rlamas\u0131_14"
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 412
+        width: 256
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 975e50b78bcfe1520800000000000000
+      internalID: 2674853097972819321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "meteorF\u0131rlamas\u0131_15"
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 412
+        width: 256
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 597a12184030ce250800000000000000
+      internalID: 5975154123495024533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "meteorF\u0131rlamas\u0131_16"
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 412
+        width: 256
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c01910693ef00ccb0800000000000000
+      internalID: -4845855728901975796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "meteorF\u0131rlamas\u0131_17"
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 412
+        width: 256
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59a1200c5695403c0800000000000000
+      internalID: -4394289042858829163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "meteorF\u0131rlamas\u0131_18"
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 208
+        width: 256
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89c6fc612e8230850800000000000000
+      internalID: 6341957651778202776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "meteorF\u0131rlamas\u0131_19"
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 208
+        width: 256
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc500e327a57b18d0800000000000000
+      internalID: -2874574576424057393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "meteorF\u0131rlamas\u0131_20"
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 208
+        width: 256
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1be7657e3920a7eb0800000000000000
+      internalID: -4721458425079890255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "meteorF\u0131rlamas\u0131_21"
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 208
+        width: 256
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4011c60f97f706b0800000000000000
+      internalID: -5330019371584516021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "meteorF\u0131rlamas\u0131_22"
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 208
+        width: 256
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cd9bca88ee6bdb90800000000000000
+      internalID: -7216052032891019834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "meteorF\u0131rlamas\u0131_23"
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 208
+        width: 256
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da0c557f1a84b09b0800000000000000
+      internalID: -5112913091472539475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "meteorF\u0131rlamas\u0131_24"
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4
+        width: 256
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed74eae8cad9bd9f0800000000000000
+      internalID: -442586773912139810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "meteorF\u0131rlamas\u0131_25"
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 4
+        width: 256
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2602a312d71353d0800000000000000
+      internalID: -3219203117599816146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "meteorF\u0131rlamas\u0131_26"
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 4
+        width: 256
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a959a4981a0ec8c70800000000000000
+      internalID: 8974795141840278938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "meteorF\u0131rlamas\u0131_27"
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 4
+        width: 256
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f134dba880f2637f0800000000000000
+      internalID: -633266983865072865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "meteorF\u0131rlamas\u0131_28"
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 4
+        width: 256
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a927406d681cc24e0800000000000000
+      internalID: -2005014949226319206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "meteorF\u0131rlamas\u0131_29"
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 4
+        width: 256
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c94b8d5479106e190800000000000000
+      internalID: -7933651944343030628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 4b7f12a5da5889845b39b7fd8811c51e
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":6.0,"y":5.0},"gridSpriteSize":{"x":256.0,"y":204.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      "meteorF\u0131rlamas\u0131_0": -5979228596581097025
+      "meteorF\u0131rlamas\u0131_1": -6358810822192016217
+      "meteorF\u0131rlamas\u0131_10": 9007363809387433660
+      "meteorF\u0131rlamas\u0131_11": -6494446202076697736
+      "meteorF\u0131rlamas\u0131_12": 3213841416359576189
+      "meteorF\u0131rlamas\u0131_13": 7413717490877326449
+      "meteorF\u0131rlamas\u0131_14": 2674853097972819321
+      "meteorF\u0131rlamas\u0131_15": 5975154123495024533
+      "meteorF\u0131rlamas\u0131_16": -4845855728901975796
+      "meteorF\u0131rlamas\u0131_17": -4394289042858829163
+      "meteorF\u0131rlamas\u0131_18": 6341957651778202776
+      "meteorF\u0131rlamas\u0131_19": -2874574576424057393
+      "meteorF\u0131rlamas\u0131_2": -6303484614452611311
+      "meteorF\u0131rlamas\u0131_20": -4721458425079890255
+      "meteorF\u0131rlamas\u0131_21": -5330019371584516021
+      "meteorF\u0131rlamas\u0131_22": -7216052032891019834
+      "meteorF\u0131rlamas\u0131_23": -5112913091472539475
+      "meteorF\u0131rlamas\u0131_24": -442586773912139810
+      "meteorF\u0131rlamas\u0131_25": -3219203117599816146
+      "meteorF\u0131rlamas\u0131_26": 8974795141840278938
+      "meteorF\u0131rlamas\u0131_27": -633266983865072865
+      "meteorF\u0131rlamas\u0131_28": -2005014949226319206
+      "meteorF\u0131rlamas\u0131_29": -7933651944343030628
+      "meteorF\u0131rlamas\u0131_3": 3154430632453190487
+      "meteorF\u0131rlamas\u0131_4": 8178287009232446396
+      "meteorF\u0131rlamas\u0131_5": -6104397498680580943
+      "meteorF\u0131rlamas\u0131_6": -1534320879076761727
+      "meteorF\u0131rlamas\u0131_7": -7761473258241981710
+      "meteorF\u0131rlamas\u0131_8": 5275693266200768112
+      "meteorF\u0131rlamas\u0131_9": -1842380723192845982
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

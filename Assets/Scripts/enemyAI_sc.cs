@@ -1800,5 +1800,18 @@ public class enemyAI_sc : Agent
                 Destroy(gameObject);
             }
         }
+
     }
+    private void LateUpdate()
+{
+    ClampPosition();
+}
+
+private void ClampPosition()
+{
+    Vector3 p = transform.position;
+    p.x = Mathf.Clamp(p.x, arenaOrigin.x + enemyBoundsX.x, arenaOrigin.x + enemyBoundsX.y);
+    p.y = Mathf.Clamp(p.y, arenaOrigin.y + 1.3f, arenaOrigin.y + enemyBoundsY.y);
+    transform.position = p;
+}
 }

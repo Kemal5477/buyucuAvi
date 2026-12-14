@@ -1,0 +1,1243 @@
+fileFormatVersion: 2
+guid: 95608576fd8db4f42bfdd2b8dc508767
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1253240916681283237
+    second: kalkanEffect_0
+  - first:
+      213: 4425474899769479891
+    second: kalkanEffect_1
+  - first:
+      213: -1506166309185039965
+    second: kalkanEffect_2
+  - first:
+      213: 1226130399833713117
+    second: kalkanEffect_3
+  - first:
+      213: 8142505089690078720
+    second: kalkanEffect_4
+  - first:
+      213: 2230277857174899076
+    second: kalkanEffect_5
+  - first:
+      213: 5564245654947010903
+    second: kalkanEffect_6
+  - first:
+      213: 8855397089708522517
+    second: kalkanEffect_7
+  - first:
+      213: -8254978565183080649
+    second: kalkanEffect_8
+  - first:
+      213: 2365978184076044301
+    second: kalkanEffect_9
+  - first:
+      213: -7273176353005500526
+    second: kalkanEffect_10
+  - first:
+      213: -2841767508502644105
+    second: kalkanEffect_11
+  - first:
+      213: 7157526074018875456
+    second: kalkanEffect_12
+  - first:
+      213: 599866297493287429
+    second: kalkanEffect_13
+  - first:
+      213: -4609131437720098107
+    second: kalkanEffect_14
+  - first:
+      213: 8545927667269392484
+    second: kalkanEffect_15
+  - first:
+      213: 1320358242509265004
+    second: kalkanEffect_16
+  - first:
+      213: 6627739018955762175
+    second: kalkanEffect_17
+  - first:
+      213: 6982521770654218591
+    second: kalkanEffect_18
+  - first:
+      213: 4478955222354483982
+    second: kalkanEffect_19
+  - first:
+      213: 1179375152670128815
+    second: kalkanEffect_20
+  - first:
+      213: -8385568777333021651
+    second: kalkanEffect_21
+  - first:
+      213: 160435255366724987
+    second: kalkanEffect_22
+  - first:
+      213: -1676364654895529019
+    second: kalkanEffect_23
+  - first:
+      213: 8305756579846985132
+    second: kalkanEffect_24
+  - first:
+      213: 1365920125634155226
+    second: kalkanEffect_25
+  - first:
+      213: -8965322889377369850
+    second: kalkanEffect_26
+  - first:
+      213: -1898190144867320491
+    second: kalkanEffect_27
+  - first:
+      213: -8633597039035855787
+    second: kalkanEffect_28
+  - first:
+      213: 1310779735940119542
+    second: kalkanEffect_29
+  - first:
+      213: -4758455301481516027
+    second: kalkanEffect_30
+  - first:
+      213: -1289838590406592581
+    second: kalkanEffect_31
+  - first:
+      213: 7405728858729484813
+    second: kalkanEffect_32
+  - first:
+      213: 8876814139789459105
+    second: kalkanEffect_33
+  - first:
+      213: 2735958026555438756
+    second: kalkanEffect_34
+  - first:
+      213: -4812573849886876708
+    second: kalkanEffect_35
+  - first:
+      213: 4800053650250981211
+    second: kalkanEffect_36
+  - first:
+      213: 1651422188242765539
+    second: kalkanEffect_37
+  - first:
+      213: 6963995357313655838
+    second: kalkanEffect_38
+  - first:
+      213: -4384072886912812392
+    second: kalkanEffect_39
+  - first:
+      213: -7058556678069428301
+    second: kalkanEffect_40
+  - first:
+      213: -8484842786800019860
+    second: kalkanEffect_41
+  - first:
+      213: -4078717809312903243
+    second: kalkanEffect_42
+  - first:
+      213: -7821302189512740490
+    second: kalkanEffect_43
+  - first:
+      213: 1587782700213923424
+    second: kalkanEffect_44
+  - first:
+      213: -8639402751414664082
+    second: kalkanEffect_45
+  - first:
+      213: 2140962760444366550
+    second: kalkanEffect_46
+  - first:
+      213: -2930594533001217121
+    second: kalkanEffect_47
+  - first:
+      213: 7906921082529776853
+    second: kalkanEffect_48
+  - first:
+      213: -62252087595270377
+    second: kalkanEffect_49
+  - first:
+      213: -4981719281311516521
+    second: kalkanEffect_50
+  - first:
+      213: -3098740930521496931
+    second: kalkanEffect_51
+  - first:
+      213: 6019939498629988059
+    second: kalkanEffect_52
+  - first:
+      213: -1079590616259596445
+    second: kalkanEffect_53
+  - first:
+      213: 4076937914255421000
+    second: kalkanEffect_54
+  - first:
+      213: 7830073452703700479
+    second: kalkanEffect_55
+  - first:
+      213: -6151514978447555351
+    second: kalkanEffect_56
+  - first:
+      213: -756549435083134596
+    second: kalkanEffect_57
+  - first:
+      213: 3731333628920258393
+    second: kalkanEffect_58
+  - first:
+      213: 7755527102986836410
+    second: kalkanEffect_59
+  - first:
+      213: -1760085413188061284
+    second: kalkanEffect_60
+  - first:
+      213: -6303270303324128039
+    second: kalkanEffect_61
+  - first:
+      213: 759650879771381631
+    second: kalkanEffect_62
+  - first:
+      213: 6511793846584347846
+    second: kalkanEffect_63
+  - first:
+      213: -491411999216709086
+    second: kalkanEffect_64
+  - first:
+      213: 2036897711742538224
+    second: kalkanEffect_65
+  - first:
+      213: -41854193752760614
+    second: kalkanEffect_66
+  - first:
+      213: 8757180439004014367
+    second: kalkanEffect_67
+  - first:
+      213: 886812377121631431
+    second: kalkanEffect_68
+  - first:
+      213: -1973552312996317611
+    second: kalkanEffect_69
+  - first:
+      213: -3857862381597289873
+    second: kalkanEffect_70
+  - first:
+      213: -5989203993914660244
+    second: kalkanEffect_71
+  - first:
+      213: 9207604411431517429
+    second: kalkanEffect_72
+  - first:
+      213: -407207488565226200
+    second: kalkanEffect_73
+  - first:
+      213: 7671056767453265046
+    second: kalkanEffect_74
+  - first:
+      213: -4467762933478665833
+    second: kalkanEffect_75
+  - first:
+      213: -7872760688876700862
+    second: kalkanEffect_76
+  - first:
+      213: -1064136671525505455
+    second: kalkanEffect_77
+  - first:
+      213: -4165247794804144050
+    second: kalkanEffect_78
+  - first:
+      213: 190736134436338886
+    second: kalkanEffect_79
+  - first:
+      213: -2232890232431678844
+    second: kalkanEffect_80
+  - first:
+      213: -8005471439585297254
+    second: kalkanEffect_81
+  - first:
+      213: 3679448435434434294
+    second: kalkanEffect_82
+  - first:
+      213: 5503731859337462996
+    second: kalkanEffect_83
+  - first:
+      213: -6224172406347320806
+    second: kalkanEffect_84
+  - first:
+      213: -1231639712148513491
+    second: kalkanEffect_85
+  - first:
+      213: 7306466841921749410
+    second: kalkanEffect_86
+  - first:
+      213: -6750484820655851005
+    second: kalkanEffect_87
+  - first:
+      213: 5001381407799628247
+    second: kalkanEffect_88
+  - first:
+      213: -5774867709593588231
+    second: kalkanEffect_89
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: kalkanEffect_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1280
+        width: 170
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b592a37b6089b9ee0800000000000000
+      internalID: -1253240916681283237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalkanEffect_1
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 1280
+        width: 170
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d2da2369f17a6d30800000000000000
+      internalID: 4425474899769479891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalkanEffect_2
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 1280
+        width: 170
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a15d58c8b5091be0800000000000000
+      internalID: -1506166309185039965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalkanEffect_3
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 1280
+        width: 170
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd965623a17140110800000000000000
+      internalID: 1226130399833713117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalkanEffect_4
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 1280
+        width: 170
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00e89ccfc3dfff070800000000000000
+      internalID: 8142505089690078720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalkanEffect_5
+      rect:
+        serializedVersion: 2
+        x: 850
+        y: 1280
+        width: 170
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 489445305e983fe10800000000000000
+      internalID: 2230277857174899076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalkanEffect_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 170
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 759902a41fb283d40800000000000000
+      internalID: 5564245654947010903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalkanEffect_7
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 1024
+        width: 170
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51cba153cb0b4ea70800000000000000
+      internalID: 8855397089708522517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalkanEffect_8
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 1024
+        width: 170
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7377cc15bbc607d80800000000000000
+      internalID: -8254978565183080649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalkanEffect_9
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 1024
+        width: 170
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d082d287f94a5d020800000000000000
+      internalID: 2365978184076044301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalkanEffect_10
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 1024
+        width: 170
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 297065254ac701b90800000000000000
+      internalID: -7273176353005500526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalkanEffect_11
+      rect:
+        serializedVersion: 2
+        x: 850
+        y: 1024
+        width: 170
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77af371e1830098d0800000000000000
+      internalID: -2841767508502644105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalkanEffect_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 170
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 048cd78ca04a45360800000000000000
+      internalID: 7157526074018875456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalkanEffect_13
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 768
+        width: 170
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 502f0d62837235800800000000000000
+      internalID: 599866297493287429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalkanEffect_14
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 768
+        width: 170
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5caab9ba0631900c0800000000000000
+      internalID: -4609131437720098107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalkanEffect_15
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 768
+        width: 170
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46856c36feb399670800000000000000
+      internalID: 8545927667269392484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalkanEffect_16
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 768
+        width: 170
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c68160573dad25210800000000000000
+      internalID: 1320358242509265004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalkanEffect_17
+      rect:
+        serializedVersion: 2
+        x: 850
+        y: 768
+        width: 170
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff9aad0c5857afb50800000000000000
+      internalID: 6627739018955762175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalkanEffect_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 170
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f59b6403e86e6e060800000000000000
+      internalID: 6982521770654218591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalkanEffect_19
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 512
+        width: 170
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0bd1515b02782e30800000000000000
+      internalID: 4478955222354483982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalkanEffect_20
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 512
+        width: 170
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: faa33d7e37bfd5010800000000000000
+      internalID: 1179375152670128815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalkanEffect_21
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 512
+        width: 170
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d24657b20a970ab80800000000000000
+      internalID: -8385568777333021651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalkanEffect_22
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 512
+        width: 170
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7d2595c30bf93200800000000000000
+      internalID: 160435255366724987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalkanEffect_23
+      rect:
+        serializedVersion: 2
+        x: 850
+        y: 512
+        width: 170
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c38ee66a3b5cb8e0800000000000000
+      internalID: -1676364654895529019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalkanEffect_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 170
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca594a48a99f34370800000000000000
+      internalID: 8305756579846985132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalkanEffect_25
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 256
+        width: 170
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad21bf70e19b4f210800000000000000
+      internalID: 1365920125634155226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalkanEffect_26
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 256
+        width: 170
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 601bbf91556c49380800000000000000
+      internalID: -8965322889377369850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalkanEffect_27
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 256
+        width: 170
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55d390bce1648a5e0800000000000000
+      internalID: -1898190144867320491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalkanEffect_28
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 256
+        width: 170
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55c476a5c3d4f2880800000000000000
+      internalID: -8633597039035855787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalkanEffect_29
+      rect:
+        serializedVersion: 2
+        x: 850
+        y: 256
+        width: 170
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fbbd7b9933d03210800000000000000
+      internalID: 1310779735940119542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalkanEffect_30
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 170
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 504be9b5d1296fdb0800000000000000
+      internalID: -4758455301481516027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalkanEffect_31
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 0
+        width: 170
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb77939c2a2991ee0800000000000000
+      internalID: -1289838590406592581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalkanEffect_32
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 0
+        width: 170
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d021e67e82f66c660800000000000000
+      internalID: 7405728858729484813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalkanEffect_33
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 0
+        width: 170
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1aeb053cd67c03b70800000000000000
+      internalID: 8876814139789459105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalkanEffect_34
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 0
+        width: 170
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a63735545318f520800000000000000
+      internalID: 2735958026555438756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalkanEffect_35
+      rect:
+        serializedVersion: 2
+        x: 850
+        y: 0
+        width: 170
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdb9826e49d463db0800000000000000
+      internalID: -4812573849886876708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 281563bd834d5924bb8f92df8a64d169
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":6.0,"y":6.0},"gridSpriteSize":{"x":170.0,"y":256.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      kalkanEffect_0: -1253240916681283237
+      kalkanEffect_1: 4425474899769479891
+      kalkanEffect_10: -7273176353005500526
+      kalkanEffect_11: -2841767508502644105
+      kalkanEffect_12: 7157526074018875456
+      kalkanEffect_13: 599866297493287429
+      kalkanEffect_14: -4609131437720098107
+      kalkanEffect_15: 8545927667269392484
+      kalkanEffect_16: 1320358242509265004
+      kalkanEffect_17: 6627739018955762175
+      kalkanEffect_18: 6982521770654218591
+      kalkanEffect_19: 4478955222354483982
+      kalkanEffect_2: -1506166309185039965
+      kalkanEffect_20: 1179375152670128815
+      kalkanEffect_21: -8385568777333021651
+      kalkanEffect_22: 160435255366724987
+      kalkanEffect_23: -1676364654895529019
+      kalkanEffect_24: 8305756579846985132
+      kalkanEffect_25: 1365920125634155226
+      kalkanEffect_26: -8965322889377369850
+      kalkanEffect_27: -1898190144867320491
+      kalkanEffect_28: -8633597039035855787
+      kalkanEffect_29: 1310779735940119542
+      kalkanEffect_3: 1226130399833713117
+      kalkanEffect_30: -4758455301481516027
+      kalkanEffect_31: -1289838590406592581
+      kalkanEffect_32: 7405728858729484813
+      kalkanEffect_33: 8876814139789459105
+      kalkanEffect_34: 2735958026555438756
+      kalkanEffect_35: -4812573849886876708
+      kalkanEffect_4: 8142505089690078720
+      kalkanEffect_5: 2230277857174899076
+      kalkanEffect_6: 5564245654947010903
+      kalkanEffect_7: 8855397089708522517
+      kalkanEffect_8: -8254978565183080649
+      kalkanEffect_9: 2365978184076044301
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

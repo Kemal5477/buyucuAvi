@@ -1,0 +1,1555 @@
+fileFormatVersion: 2
+guid: 98b3f695b77d88f41a8179082b16b191
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -524950724884202592
+    second: kalps_0
+  - first:
+      213: 2845628117350617578
+    second: kalps_1
+  - first:
+      213: -6660755766934756670
+    second: kalps_2
+  - first:
+      213: 1967466068643982045
+    second: kalps_3
+  - first:
+      213: 5640461037002670033
+    second: kalps_4
+  - first:
+      213: 6756127254454369736
+    second: kalps_5
+  - first:
+      213: -2867425341218908825
+    second: kalps_6
+  - first:
+      213: 8233653187119347067
+    second: kalps_7
+  - first:
+      213: 635783665980185465
+    second: kalps_8
+  - first:
+      213: 161862983392351915
+    second: kalps_9
+  - first:
+      213: -4291406441315834289
+    second: kalps_10
+  - first:
+      213: -8112791796778574955
+    second: kalps_11
+  - first:
+      213: 2179988679205593577
+    second: kalps_12
+  - first:
+      213: -6729558262928903931
+    second: kalps_13
+  - first:
+      213: 8355798349252803669
+    second: kalps_14
+  - first:
+      213: 7638300183420397992
+    second: kalps_15
+  - first:
+      213: 2866207049843879707
+    second: kalps_16
+  - first:
+      213: -4768003263242369438
+    second: kalps_17
+  - first:
+      213: -6649396249729253614
+    second: kalps_18
+  - first:
+      213: -8215134639082049400
+    second: kalps_19
+  - first:
+      213: 8699459973282759478
+    second: kalps_20
+  - first:
+      213: -1129602410096808820
+    second: kalps_21
+  - first:
+      213: 996178214115960019
+    second: kalps_22
+  - first:
+      213: 9126054428598446118
+    second: kalps_23
+  - first:
+      213: -2167147603953596461
+    second: kalps_24
+  - first:
+      213: 7163810818831979453
+    second: kalps_25
+  - first:
+      213: 1675947003680011359
+    second: kalps_26
+  - first:
+      213: 3293655993427198347
+    second: kalps_27
+  - first:
+      213: -669696721943338382
+    second: kalps_28
+  - first:
+      213: -2003631597167569663
+    second: kalps_29
+  - first:
+      213: 4565049952764553055
+    second: kalps_30
+  - first:
+      213: 3814434534520799552
+    second: kalps_31
+  - first:
+      213: 3710504918951695778
+    second: kalps_32
+  - first:
+      213: 2971844008697351990
+    second: kalps_33
+  - first:
+      213: 9025433556277299788
+    second: kalps_34
+  - first:
+      213: 4377941642037918707
+    second: kalps_35
+  - first:
+      213: -6917729587835538676
+    second: kalps_36
+  - first:
+      213: -4462039579285653415
+    second: kalps_37
+  - first:
+      213: 4818944692262376815
+    second: kalps_38
+  - first:
+      213: 8567542605718009566
+    second: kalps_39
+  - first:
+      213: -2020387002626613319
+    second: kalps_40
+  - first:
+      213: 8180654342581754692
+    second: kalps_41
+  - first:
+      213: 687269890050734765
+    second: kalps_42
+  - first:
+      213: -7104376489813825703
+    second: kalps_43
+  - first:
+      213: -376482143630191740
+    second: kalps_44
+  - first:
+      213: -3624851294120846451
+    second: kalps_45
+  - first:
+      213: 7283932905650301891
+    second: kalps_46
+  - first:
+      213: 4017441809272190922
+    second: kalps_47
+  - first:
+      213: 6670246674522354465
+    second: kalps_48
+  - first:
+      213: 9063358615022260980
+    second: kalps_49
+  - first:
+      213: 8209726695660183941
+    second: kalps_50
+  - first:
+      213: -3791039396551206528
+    second: kalps_51
+  - first:
+      213: 8659169569151925766
+    second: kalps_52
+  - first:
+      213: 5039306639425741295
+    second: kalps_53
+  - first:
+      213: 7860852797512004106
+    second: kalps_54
+  - first:
+      213: -9118112084749912782
+    second: kalps_55
+  - first:
+      213: 111142191150263120
+    second: kalps_56
+  - first:
+      213: -8023434053521761607
+    second: kalps_57
+  - first:
+      213: -7658259086404854051
+    second: kalps_58
+  - first:
+      213: 3992663746824919383
+    second: kalps_59
+  - first:
+      213: 8848959550739800783
+    second: kalps_60
+  - first:
+      213: -7114283257998447907
+    second: kalps_61
+  - first:
+      213: -4106852916312446620
+    second: kalps_62
+  - first:
+      213: 4255496915791837849
+    second: kalps_63
+  - first:
+      213: 4454728795656079589
+    second: kalps_64
+  - first:
+      213: 6542457160816049251
+    second: kalps_65
+  - first:
+      213: 2499748821422306366
+    second: kalps_66
+  - first:
+      213: -8433721305326869595
+    second: kalps_67
+  - first:
+      213: -276632057258189369
+    second: kalps_68
+  - first:
+      213: 1342859924966606753
+    second: kalps_69
+  - first:
+      213: 8899063345073676538
+    second: kalps_70
+  - first:
+      213: -7715472429941840025
+    second: kalps_71
+  - first:
+      213: 1635433441249158206
+    second: kalps_72
+  - first:
+      213: 205148196578391288
+    second: kalps_73
+  - first:
+      213: -417529194497925457
+    second: kalps_74
+  - first:
+      213: 7344144038166058110
+    second: kalps_75
+  - first:
+      213: -5428017057948108100
+    second: kalps_76
+  - first:
+      213: 7296609968581743040
+    second: kalps_77
+  - first:
+      213: 3175112354105455163
+    second: kalps_78
+  - first:
+      213: 1965034017998112082
+    second: kalps_79
+  - first:
+      213: 137189495049213075
+    second: kalps_80
+  - first:
+      213: -3442989892456063836
+    second: kalps_81
+  - first:
+      213: 8977103552225852469
+    second: kalps_82
+  - first:
+      213: 1912386697676830047
+    second: kalps_83
+  - first:
+      213: 5487881875435401632
+    second: kalps_84
+  - first:
+      213: 2160217789922343028
+    second: kalps_85
+  - first:
+      213: -7766158672273570195
+    second: kalps_86
+  - first:
+      213: -8882211022207662178
+    second: kalps_87
+  - first:
+      213: 6655826682123253717
+    second: kalps_88
+  - first:
+      213: -7601338689231151334
+    second: kalps_89
+  - first:
+      213: -339831079587099000
+    second: kalps_90
+  - first:
+      213: -6268910050617655240
+    second: kalps_91
+  - first:
+      213: 5220780752794518375
+    second: kalps_92
+  - first:
+      213: -697223083422999930
+    second: kalps_93
+  - first:
+      213: 6626039689247091073
+    second: kalps_94
+  - first:
+      213: -576069514777706661
+    second: kalps_95
+  - first:
+      213: -8424473440588124042
+    second: kalps_96
+  - first:
+      213: 490159210042152854
+    second: kalps_97
+  - first:
+      213: -6024580177888989788
+    second: kalps_98
+  - first:
+      213: -1964209929875554053
+    second: kalps_99
+  - first:
+      213: -5080131172524241893
+    second: kalps_100
+  - first:
+      213: 4779271915428321245
+    second: kalps_101
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: kalps_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 854
+        width: 192
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ab71b6d81007b8f0800000000000000
+      internalID: -524950724884202592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalps_1
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 854
+        width: 192
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae11c8922b3bd7720800000000000000
+      internalID: 2845628117350617578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalps_2
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 854
+        width: 192
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c228309bed3093a0800000000000000
+      internalID: -6660755766934756670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalps_3
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 854
+        width: 192
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddaa82127f7dd4b10800000000000000
+      internalID: 1967466068643982045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalps_4
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 854
+        width: 192
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1dfb9ffbd61f64e40800000000000000
+      internalID: 5640461037002670033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalps_5
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 854
+        width: 192
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cd761341f592cd50800000000000000
+      internalID: 6756127254454369736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalps_6
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 854
+        width: 192
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76591bc28dbd438d0800000000000000
+      internalID: -2867425341218908825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalps_7
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 854
+        width: 192
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b75f20e23ffc34270800000000000000
+      internalID: 8233653187119347067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalps_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 684
+        width: 192
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97b9ebc20e1c2d800800000000000000
+      internalID: 635783665980185465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalps_9
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 684
+        width: 192
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba6d26b968d0f3200800000000000000
+      internalID: 161862983392351915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalps_10
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 684
+        width: 192
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f46eb86149cd174c0800000000000000
+      internalID: -4291406441315834289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalps_11
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 684
+        width: 192
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59b5f4028d2996f80800000000000000
+      internalID: -8112791796778574955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalps_12
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 684
+        width: 192
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e12c665720e04e10800000000000000
+      internalID: 2179988679205593577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalps_13
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 684
+        width: 192
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 501f3d22a6ecb92a0800000000000000
+      internalID: -6729558262928903931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalps_14
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 684
+        width: 192
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55c3206e352c5f370800000000000000
+      internalID: 8355798349252803669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalps_15
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 684
+        width: 192
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a9e2902c81b00a60800000000000000
+      internalID: 7638300183420397992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalps_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 514
+        width: 192
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1f2aa24020d6c720800000000000000
+      internalID: 2866207049843879707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalps_17
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 514
+        width: 192
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26609864b46a4ddb0800000000000000
+      internalID: -4768003263242369438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalps_18
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 514
+        width: 192
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21fb214475998b3a0800000000000000
+      internalID: -6649396249729253614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalps_19
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 514
+        width: 192
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 880f187429afdfd80800000000000000
+      internalID: -8215134639082049400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalps_20
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 514
+        width: 192
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6338f3501c0bab870800000000000000
+      internalID: 8699459973282759478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalps_21
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 514
+        width: 192
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8c21c8c798d250f0800000000000000
+      internalID: -1129602410096808820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalps_22
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 514
+        width: 192
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d46d59cec223dd00800000000000000
+      internalID: 996178214115960019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalps_23
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 514
+        width: 192
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 628ad71a62246ae70800000000000000
+      internalID: 9126054428598446118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalps_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 344
+        width: 192
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d7c18a7cbebce1e0800000000000000
+      internalID: -2167147603953596461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalps_25
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 344
+        width: 192
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db39496fbf7fa6360800000000000000
+      internalID: 7163810818831979453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalps_26
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 344
+        width: 192
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f543ab89be8224710800000000000000
+      internalID: 1675947003680011359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalps_27
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 344
+        width: 192
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b81809cecaa65bd20800000000000000
+      internalID: 3293655993427198347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalps_28
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 344
+        width: 192
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 272e25d2162c4b6f0800000000000000
+      internalID: -669696721943338382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalps_29
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 344
+        width: 192
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10514169daba134e0800000000000000
+      internalID: -2003631597167569663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalps_30
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 344
+        width: 192
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f57e170deb05a5f30800000000000000
+      internalID: 4565049952764553055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalps_31
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 344
+        width: 192
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0414819dff79fe430800000000000000
+      internalID: 3814434534520799552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalps_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 174
+        width: 192
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a5947f809c5e7330800000000000000
+      internalID: 3710504918951695778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalps_33
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 174
+        width: 192
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63f4742616c1e3920800000000000000
+      internalID: 2971844008697351990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalps_34
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 174
+        width: 192
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4a8cc92008c04d70800000000000000
+      internalID: 9025433556277299788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalps_35
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 174
+        width: 192
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fb7f056ab291cc30800000000000000
+      internalID: 4377941642037918707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalps_36
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 174
+        width: 192
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c037ad077994fff90800000000000000
+      internalID: -6917729587835538676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalps_37
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 174
+        width: 192
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 958f1feb4a6a312c0800000000000000
+      internalID: -4462039579285653415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalps_38
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 174
+        width: 192
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f659d8e6aa450e240800000000000000
+      internalID: 4818944692262376815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalps_39
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 174
+        width: 192
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed6b8db6b9606e670800000000000000
+      internalID: 8567542605718009566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalps_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4
+        width: 192
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bfdf9fb9b426f3e0800000000000000
+      internalID: -2020387002626613319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalps_41
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 4
+        width: 192
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44b97d718c5878170800000000000000
+      internalID: 8180654342581754692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalps_42
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 4
+        width: 192
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: daabb4dd25ca98900800000000000000
+      internalID: 687269890050734765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalps_43
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 4
+        width: 192
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 957a20e193f286d90800000000000000
+      internalID: -7104376489813825703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalps_44
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 4
+        width: 192
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48315ac2c7776caf0800000000000000
+      internalID: -376482143630191740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalps_45
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 4
+        width: 192
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8bdf4a04f0f1bdc0800000000000000
+      internalID: -3624851294120846451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalps_46
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 4
+        width: 192
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cba011c26ab51560800000000000000
+      internalID: 7283932905650301891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kalps_47
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 4
+        width: 192
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac7b87b4a02d0c730800000000000000
+      internalID: 4017441809272190922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 633ac0ac46a1c7f4a846e2d06ee02c16
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":8.0,"y":6.0},"gridSpriteSize":{"x":192.0,"y":170.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      kalps_0: -524950724884202592
+      kalps_1: 2845628117350617578
+      kalps_10: -4291406441315834289
+      kalps_11: -8112791796778574955
+      kalps_12: 2179988679205593577
+      kalps_13: -6729558262928903931
+      kalps_14: 8355798349252803669
+      kalps_15: 7638300183420397992
+      kalps_16: 2866207049843879707
+      kalps_17: -4768003263242369438
+      kalps_18: -6649396249729253614
+      kalps_19: -8215134639082049400
+      kalps_2: -6660755766934756670
+      kalps_20: 8699459973282759478
+      kalps_21: -1129602410096808820
+      kalps_22: 996178214115960019
+      kalps_23: 9126054428598446118
+      kalps_24: -2167147603953596461
+      kalps_25: 7163810818831979453
+      kalps_26: 1675947003680011359
+      kalps_27: 3293655993427198347
+      kalps_28: -669696721943338382
+      kalps_29: -2003631597167569663
+      kalps_3: 1967466068643982045
+      kalps_30: 4565049952764553055
+      kalps_31: 3814434534520799552
+      kalps_32: 3710504918951695778
+      kalps_33: 2971844008697351990
+      kalps_34: 9025433556277299788
+      kalps_35: 4377941642037918707
+      kalps_36: -6917729587835538676
+      kalps_37: -4462039579285653415
+      kalps_38: 4818944692262376815
+      kalps_39: 8567542605718009566
+      kalps_4: 5640461037002670033
+      kalps_40: -2020387002626613319
+      kalps_41: 8180654342581754692
+      kalps_42: 687269890050734765
+      kalps_43: -7104376489813825703
+      kalps_44: -376482143630191740
+      kalps_45: -3624851294120846451
+      kalps_46: 7283932905650301891
+      kalps_47: 4017441809272190922
+      kalps_5: 6756127254454369736
+      kalps_6: -2867425341218908825
+      kalps_7: 8233653187119347067
+      kalps_8: 635783665980185465
+      kalps_9: 161862983392351915
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

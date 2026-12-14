@@ -1,0 +1,1438 @@
+fileFormatVersion: 2
+guid: 15d6072eff27a524689c46dae0475a0a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 590587900785439939
+    second: meteors_0
+  - first:
+      213: -7378646750854389795
+    second: meteors_1
+  - first:
+      213: -3681506911545476353
+    second: meteors_2
+  - first:
+      213: 2895713919399605181
+    second: meteors_3
+  - first:
+      213: 1308758506097066283
+    second: meteors_4
+  - first:
+      213: -5389869764559535385
+    second: meteors_5
+  - first:
+      213: -1060444643804703716
+    second: meteors_6
+  - first:
+      213: -8465238115124871299
+    second: meteors_7
+  - first:
+      213: 3666911191371626459
+    second: meteors_8
+  - first:
+      213: 7048394027749519037
+    second: meteors_9
+  - first:
+      213: 1309567258200039278
+    second: meteors_10
+  - first:
+      213: -5466012372490861267
+    second: meteors_11
+  - first:
+      213: 7977080283699220936
+    second: meteors_12
+  - first:
+      213: -4212198195764266277
+    second: meteors_13
+  - first:
+      213: -6408316909213721456
+    second: meteors_14
+  - first:
+      213: -1229232163890477012
+    second: meteors_15
+  - first:
+      213: 1107047064519538210
+    second: meteors_16
+  - first:
+      213: -2564902422650221544
+    second: meteors_17
+  - first:
+      213: 1875138388828271384
+    second: meteors_18
+  - first:
+      213: -4419162033082515532
+    second: meteors_19
+  - first:
+      213: 7963948161351782087
+    second: meteors_20
+  - first:
+      213: -3912072185587116934
+    second: meteors_21
+  - first:
+      213: 5396961002252266647
+    second: meteors_22
+  - first:
+      213: 3028958599544561598
+    second: meteors_23
+  - first:
+      213: -4812845114888818319
+    second: meteors_24
+  - first:
+      213: -6504374400952523192
+    second: meteors_25
+  - first:
+      213: 7261375812939952316
+    second: meteors_26
+  - first:
+      213: 7765379651347465583
+    second: meteors_27
+  - first:
+      213: -5829250126763140826
+    second: meteors_28
+  - first:
+      213: 525063354849842283
+    second: meteors_29
+  - first:
+      213: 1703706328657182947
+    second: meteors_30
+  - first:
+      213: 702296242100728438
+    second: meteors_31
+  - first:
+      213: -419126796503636222
+    second: meteors_32
+  - first:
+      213: -346013431764367324
+    second: meteors_33
+  - first:
+      213: 6785845044185720898
+    second: meteors_34
+  - first:
+      213: 4917757187597609252
+    second: meteors_35
+  - first:
+      213: 6655331218871018087
+    second: meteors_36
+  - first:
+      213: -8208685923976468772
+    second: meteors_37
+  - first:
+      213: -8377997745137376541
+    second: meteors_38
+  - first:
+      213: 1100460259524922001
+    second: meteors_39
+  - first:
+      213: 4117927408873115768
+    second: meteors_40
+  - first:
+      213: -8873933627753665453
+    second: meteors_41
+  - first:
+      213: 8021487974520755330
+    second: meteors_42
+  - first:
+      213: 60654047275996329
+    second: meteors_43
+  - first:
+      213: 3128951470512740343
+    second: meteors_44
+  - first:
+      213: -8000987973428071202
+    second: meteors_45
+  - first:
+      213: 1954726968062603298
+    second: meteors_46
+  - first:
+      213: -1521037743388108864
+    second: meteors_47
+  - first:
+      213: 2987060779811949724
+    second: meteors_48
+  - first:
+      213: -6079492535757000886
+    second: meteors_49
+  - first:
+      213: 4576626469832434361
+    second: meteors_50
+  - first:
+      213: 4305577329563795170
+    second: meteors_51
+  - first:
+      213: 5083304426891777760
+    second: meteors_52
+  - first:
+      213: 6159260407686461154
+    second: meteors_53
+  - first:
+      213: 1952199731528060182
+    second: meteors_54
+  - first:
+      213: 6082532598673247710
+    second: meteors_55
+  - first:
+      213: 3485184798991307568
+    second: meteors_56
+  - first:
+      213: -5858393633183261476
+    second: meteors_57
+  - first:
+      213: 4430993107089671032
+    second: meteors_58
+  - first:
+      213: 3745144439698864682
+    second: meteors_59
+  - first:
+      213: -2701587910907665087
+    second: meteors_60
+  - first:
+      213: -6680581744900549945
+    second: meteors_61
+  - first:
+      213: 5741656262440396006
+    second: meteors_62
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: meteors_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1387
+        width: 312
+        height: 277
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c4b5f21190323800800000000000000
+      internalID: 590587900785439939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meteors_1
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 1387
+        width: 312
+        height: 277
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddfdb34bfd7c99990800000000000000
+      internalID: -7378646750854389795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meteors_2
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 1387
+        width: 312
+        height: 277
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffabf2b28f8a8ecc0800000000000000
+      internalID: -3681506911545476353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meteors_3
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 1387
+        width: 312
+        height: 277
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db3b7f0b774af2820800000000000000
+      internalID: 2895713919399605181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meteors_4
+      rect:
+        serializedVersion: 2
+        x: 1248
+        y: 1387
+        width: 312
+        height: 277
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b21cfac5de4a92210800000000000000
+      internalID: 1308758506097066283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meteors_5
+      rect:
+        serializedVersion: 2
+        x: 1560
+        y: 1387
+        width: 312
+        height: 277
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e28fc181065335b0800000000000000
+      internalID: -5389869764559535385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meteors_6
+      rect:
+        serializedVersion: 2
+        x: 1872
+        y: 1387
+        width: 312
+        height: 277
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c141e06073b8841f0800000000000000
+      internalID: -1060444643804703716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meteors_7
+      rect:
+        serializedVersion: 2
+        x: 2184
+        y: 1387
+        width: 312
+        height: 277
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7f72e8f8ce658a80800000000000000
+      internalID: -8465238115124871299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meteors_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1074
+        width: 312
+        height: 277
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd73c98ec4c73e230800000000000000
+      internalID: 3666911191371626459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meteors_9
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 1071
+        width: 312
+        height: 277
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbeaef4360de0d160800000000000000
+      internalID: 7048394027749519037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meteors_10
+      rect:
+        serializedVersion: 2
+        x: 634
+        y: 1058
+        width: 312
+        height: 277
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6fde72ab748c2210800000000000000
+      internalID: 1309567258200039278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meteors_11
+      rect:
+        serializedVersion: 2
+        x: 939
+        y: 1087
+        width: 312
+        height: 277
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d25cac715b2d424b0800000000000000
+      internalID: -5466012372490861267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meteors_12
+      rect:
+        serializedVersion: 2
+        x: 1248
+        y: 1074
+        width: 312
+        height: 277
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c11aaee04844be60800000000000000
+      internalID: 7977080283699220936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meteors_13
+      rect:
+        serializedVersion: 2
+        x: 1560
+        y: 1071
+        width: 312
+        height: 277
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdafde1ee044b85c0800000000000000
+      internalID: -4212198195764266277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meteors_14
+      rect:
+        serializedVersion: 2
+        x: 1862
+        y: 1084
+        width: 312
+        height: 277
+      alignment: 9
+      pivot: {x: 0.5499381, y: 0.5468728}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09cdf2a49b51117a0800000000000000
+      internalID: -6408316909213721456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meteors_15
+      rect:
+        serializedVersion: 2
+        x: 2184
+        y: 1074
+        width: 312
+        height: 277
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c28c2d41cd3e0fee0800000000000000
+      internalID: -1229232163890477012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meteors_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 802
+        width: 312
+        height: 277
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5374985}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 226735690750d5f00800000000000000
+      internalID: 1107047064519538210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meteors_17
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 778
+        width: 312
+        height: 277
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81c056606d2a76cd0800000000000000
+      internalID: -2564902422650221544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meteors_18
+      rect:
+        serializedVersion: 2
+        x: 621
+        y: 768
+        width: 312
+        height: 277
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 813bec20e64d50a10800000000000000
+      internalID: 1875138388828271384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meteors_19
+      rect:
+        serializedVersion: 2
+        x: 939
+        y: 784
+        width: 312
+        height: 277
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bf393d6b8bfba2c0800000000000000
+      internalID: -4419162033082515532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meteors_20
+      rect:
+        serializedVersion: 2
+        x: 1258
+        y: 768
+        width: 312
+        height: 277
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4062544}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ce8ffe68a0a58e60800000000000000
+      internalID: 7963948161351782087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meteors_21
+      rect:
+        serializedVersion: 2
+        x: 1565
+        y: 768
+        width: 312
+        height: 277
+      alignment: 9
+      pivot: {x: 0.43341652, y: 0.39687988}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a74d462031785b9c0800000000000000
+      internalID: -3912072185587116934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meteors_22
+      rect:
+        serializedVersion: 2
+        x: 1869
+        y: 758
+        width: 312
+        height: 277
+      alignment: 9
+      pivot: {x: 0.7163962, y: 0.218763}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79ce1edef6bd5ea40800000000000000
+      internalID: 5396961002252266647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meteors_23
+      rect:
+        serializedVersion: 2
+        x: 2184
+        y: 755
+        width: 312
+        height: 277
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebfd7355cc5090a20800000000000000
+      internalID: 3028958599544561598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meteors_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 488
+        width: 312
+        height: 277
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 171f3181ed6553db0800000000000000
+      internalID: -4812845114888818319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meteors_25
+      rect:
+        serializedVersion: 2
+        x: 309
+        y: 481
+        width: 312
+        height: 277
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 846a419a1f1dbb5a0800000000000000
+      internalID: -6504374400952523192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meteors_26
+      rect:
+        serializedVersion: 2
+        x: 637
+        y: 473
+        width: 312
+        height: 277
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb036e654d695c460800000000000000
+      internalID: 7261375812939952316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meteors_27
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 491
+        width: 312
+        height: 277
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f65cc9076ab24cb60800000000000000
+      internalID: 7765379651347465583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meteors_28
+      rect:
+        serializedVersion: 2
+        x: 1248
+        y: 501
+        width: 312
+        height: 277
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 629d167f4e75a1fa0800000000000000
+      internalID: -5829250126763140826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meteors_29
+      rect:
+        serializedVersion: 2
+        x: 1568
+        y: 494
+        width: 312
+        height: 277
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b64566ed656694700800000000000000
+      internalID: 525063354849842283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meteors_30
+      rect:
+        serializedVersion: 2
+        x: 1867
+        y: 481
+        width: 312
+        height: 277
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e0423911e7c4a710800000000000000
+      internalID: 1703706328657182947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meteors_31
+      rect:
+        serializedVersion: 2
+        x: 2184
+        y: 463
+        width: 312
+        height: 277
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 672718516be0fb900800000000000000
+      internalID: 702296242100728438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meteors_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 217
+        width: 312
+        height: 277
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 207ad823666fe2af0800000000000000
+      internalID: -419126796503636222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meteors_33
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 227
+        width: 312
+        height: 277
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 428cb28fd96b23bf0800000000000000
+      internalID: -346013431764367324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meteors_34
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 224
+        width: 312
+        height: 277
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 248e88f5d1a2c2e50800000000000000
+      internalID: 6785845044185720898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meteors_35
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 224
+        width: 312
+        height: 277
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42921625b126f3440800000000000000
+      internalID: 4917757187597609252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meteors_36
+      rect:
+        serializedVersion: 2
+        x: 1264
+        y: 230
+        width: 312
+        height: 277
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 762ef5b6b7c7c5c50800000000000000
+      internalID: 6655331218871018087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meteors_37
+      rect:
+        serializedVersion: 2
+        x: 1565
+        y: 232
+        width: 312
+        height: 277
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd622a4c4a3e41e80800000000000000
+      internalID: -8208685923976468772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meteors_38
+      rect:
+        serializedVersion: 2
+        x: 1877
+        y: 214
+        width: 312
+        height: 277
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e22018707f5bbb80800000000000000
+      internalID: -8377997745137376541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meteors_39
+      rect:
+        serializedVersion: 2
+        x: 2184
+        y: 214
+        width: 312
+        height: 277
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19aca6a86ce954f00800000000000000
+      internalID: 1100460259524922001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meteors_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2
+        width: 312
+        height: 277
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8701ab02921d52930800000000000000
+      internalID: 4117927408873115768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meteors_41
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 2
+        width: 312
+        height: 277
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35c6955b16479d480800000000000000
+      internalID: -8873933627753665453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meteors_42
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 2
+        width: 312
+        height: 277
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 284906b20dc025f60800000000000000
+      internalID: 8021487974520755330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meteors_43
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 2
+        width: 312
+        height: 277
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a4531ed88c77d000800000000000000
+      internalID: 60654047275996329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meteors_44
+      rect:
+        serializedVersion: 2
+        x: 1248
+        y: 2
+        width: 312
+        height: 277
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 35}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f71957d8c44c6b20800000000000000
+      internalID: 3128951470512740343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meteors_45
+      rect:
+        serializedVersion: 2
+        x: 1560
+        y: 2
+        width: 312
+        height: 263
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed4b5a744d7c6f090800000000000000
+      internalID: -8000987973428071202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meteors_46
+      rect:
+        serializedVersion: 2
+        x: 1872
+        y: 2
+        width: 312
+        height: 277
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 27}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2207f3422d5902b10800000000000000
+      internalID: 1954726968062603298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meteors_47
+      rect:
+        serializedVersion: 2
+        x: 2184
+        y: 0
+        width: 312
+        height: 277
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 25}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c7d36f2b3034eae0800000000000000
+      internalID: -1521037743388108864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 55940ef9e376eef43bcfbe92adee25ed
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":8.0,"y":6.0},"gridSpriteSize":{"x":312.0,"y":277.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      meteors_0: 590587900785439939
+      meteors_1: -7378646750854389795
+      meteors_10: 1309567258200039278
+      meteors_11: -5466012372490861267
+      meteors_12: 7977080283699220936
+      meteors_13: -4212198195764266277
+      meteors_14: -6408316909213721456
+      meteors_15: -1229232163890477012
+      meteors_16: 1107047064519538210
+      meteors_17: -2564902422650221544
+      meteors_18: 1875138388828271384
+      meteors_19: -4419162033082515532
+      meteors_2: -3681506911545476353
+      meteors_20: 7963948161351782087
+      meteors_21: -3912072185587116934
+      meteors_22: 5396961002252266647
+      meteors_23: 3028958599544561598
+      meteors_24: -4812845114888818319
+      meteors_25: -6504374400952523192
+      meteors_26: 7261375812939952316
+      meteors_27: 7765379651347465583
+      meteors_28: -5829250126763140826
+      meteors_29: 525063354849842283
+      meteors_3: 2895713919399605181
+      meteors_30: 1703706328657182947
+      meteors_31: 702296242100728438
+      meteors_32: -419126796503636222
+      meteors_33: -346013431764367324
+      meteors_34: 6785845044185720898
+      meteors_35: 4917757187597609252
+      meteors_36: 6655331218871018087
+      meteors_37: -8208685923976468772
+      meteors_38: -8377997745137376541
+      meteors_39: 1100460259524922001
+      meteors_4: 1308758506097066283
+      meteors_40: 4117927408873115768
+      meteors_41: -8873933627753665453
+      meteors_42: 8021487974520755330
+      meteors_43: 60654047275996329
+      meteors_44: 3128951470512740343
+      meteors_45: -8000987973428071202
+      meteors_46: 1954726968062603298
+      meteors_47: -1521037743388108864
+      meteors_5: -5389869764559535385
+      meteors_6: -1060444643804703716
+      meteors_7: -8465238115124871299
+      meteors_8: 3666911191371626459
+      meteors_9: 7048394027749519037
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

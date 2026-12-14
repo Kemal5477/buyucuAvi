@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using System.Collections;
 
 public class CanSistemi : MonoBehaviour
 {
@@ -9,11 +10,16 @@ public class CanSistemi : MonoBehaviour
     public float mevcutCan;
 
     [Header("UI Bağlantıları")]
-    public Image canBariDolgu;       // Kırmızı veya mor dolgu Image'ı
-    public TMP_Text canYazisiTMP;    // TextMeshPro kullandıysanız bunu bağlayın
-    public Text canYazisiLegacy;     // Normal (Legacy) Text kullandıysanız bunu bağlayın
+    public Image canBariDolgu;
+    public TMP_Text canYazisiTMP;
+    public Text canYazisiLegacy;
 
     private bool olduMu = false;
+
+    [SerializeField] bool shield = false;
+    [SerializeField] int bonusDisableWaitTime = 5;
+    [SerializeField] GameObject shieldEffect;
+    Coroutine shieldCoroutine;
 
     void Start()
     {
@@ -21,7 +27,6 @@ public class CanSistemi : MonoBehaviour
         ArayuzuGuncelle();
     }
 
-    // Düşman mermileri (enemyProjectile_sc) doğrudan "TakeDamage" adını aradığı için bunu ekledik
     public void TakeDamage(float miktar)
     {
         HasarAl(miktar);
@@ -29,13 +34,18 @@ public class CanSistemi : MonoBehaviour
 
     public void HasarAl(float miktar)
     {
-        if (olduMu) return;
+        if (olduMu || shield) return;
 
         mevcutCan = Mathf.Clamp(mevcutCan - miktar, 0f, maxCan);
         ArayuzuGuncelle();
 
         if (mevcutCan <= 0f)
         {
+            GameObject smObj = GameObject.Find("SpawnManager");
+            if (smObj != null && smObj.TryGetComponent<SpawnManager_sc>(out SpawnManager_sc sm))
+            {
+                sm.OnPlayerDeath();
+            }
             Ol();
         }
     }
@@ -57,6 +67,34 @@ public class CanSistemi : MonoBehaviour
     {
         olduMu = true;
         Debug.Log(gameObject.name + " yenildi!");
-        gameObject.SetActive(false); // İleride buraya Kazanma/Kaybetme ekranı ekleyeceğiz
+        gameObject.SetActive(false);
+    }
+
+    public void canEkle(float miktar)
+    {
+        if (olduMu) return;
+
+        mevcutCan = Mathf.Clamp(mevcutCan + miktar, 0f, maxCan);
+        ArayuzuGuncelle();
+    }
+
+    public void EnableShield()
+    {
+        shield = true;
+        if (shieldEffect != null) shieldEffect.SetActive(true);
+
+        if (shieldCoroutine != null)
+        {
+            StopCoroutine(shieldCoroutine);
+        }
+        shieldCoroutine = StartCoroutine(DisableShieldRoutine());
+    }
+
+    IEnumerator DisableShieldRoutine()
+    {
+        yield return new WaitForSeconds(bonusDisableWaitTime);
+        shield = false;
+        if (shieldEffect != null) shieldEffect.SetActive(false);
+        shieldCoroutine = null;
     }
 }
