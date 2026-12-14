@@ -1893,6 +1893,9 @@ public class enemyAI_sc : MonoBehaviour
             if (t >= 1f) Destroy(gameObject);
         }
     }
+    private void LateUpdate(){
+        ClampPosition();
+    }
     private void ClampPosition(){
     Vector3 p = transform.position;
     p.x = Mathf.Clamp(p.x, arenaOrigin.x + enemyBoundsX.x, arenaOrigin.x + enemyBoundsX.y);
