@@ -1,9 +1,12 @@
+using System;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
 public class CanSistemi : MonoBehaviour
 {
+    public event Action<CanSistemi> OnDied;
+
     [Header("Can Ayarları")]
     public float maxCan = 100f;
     public float mevcutCan;
@@ -15,9 +18,25 @@ public class CanSistemi : MonoBehaviour
 
     private bool olduMu = false;
 
+    public bool OlduMu => olduMu;
+
     void Start()
     {
+        if (mevcutCan <= 0f || mevcutCan > maxCan)
+        {
+            mevcutCan = maxCan;
+        }
+        ArayuzuGuncelle();
+    }
+
+    /// <summary>
+    /// Bölüm ve zorluk yöneticisinin düşman/oyuncu canını dinamik olarak ayarlamasını sağlar.
+    /// </summary>
+    public void CaniAyarla(float yeniMaxCan)
+    {
+        maxCan = Mathf.Max(1f, yeniMaxCan);
         mevcutCan = maxCan;
+        olduMu = false;
         ArayuzuGuncelle();
     }
 
@@ -57,6 +76,7 @@ public class CanSistemi : MonoBehaviour
     {
         olduMu = true;
         Debug.Log(gameObject.name + " yenildi!");
-        gameObject.SetActive(false); // İleride buraya Kazanma/Kaybetme ekranı ekleyeceğiz
+        OnDied?.Invoke(this);
+        gameObject.SetActive(false);
     }
 }
