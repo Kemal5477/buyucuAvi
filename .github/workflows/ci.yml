@@ -1,0 +1,71 @@
+name: buyucuAvi CI — Unit Tests & Integrity
+
+on:
+  push:
+    branches:
+      - main
+      - "feature/**"
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    name: C# Unit Tests & Project Integrity
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Build Unit Test Suite
+        run: dotnet build Tests/BuyucuAvi.Tests/BuyucuAvi.Tests.csproj -c Release
+
+      - name: Run Unit Tests (AI Brain, Pretrained Models & Game Balance)
+        run: dotnet run --project Tests/BuyucuAvi.Tests/BuyucuAvi.Tests.csproj -c Release --no-build
+
+      - name: Verify Unity Assets, Scenes & No-MLAgents Guard
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          echo "1) Kritik sahne ve ön eğitimli AI model dosyaları kontrol ediliyor..."
+          for required in \
+            "Assets/Scenes/AnaMenu.unity" \
+            "Assets/MainScene/bfbdtb.unity" \
+            "Assets/Resources/AIModels/hard_model.json" \
+            "Assets/Resources/AIModels/master_model.json"; do
+            if [ ! -f "$required" ]; then
+              echo "HATA: Gerekli dosya eksik: $required"
+              exit 1
+            fi
+          done
+
+          echo "2) Assets/Scripts/*.cs için .meta eşleşmesi kontrol ediliyor..."
+          missing_meta=0
+          for script in Assets/Scripts/*.cs; do
+            if [ ! -f "${script}.meta" ]; then
+              echo "HATA: Eksik .meta dosyası: ${script}.meta"
+              missing_meta=1
+            fi
+          done
+          if [ "$missing_meta" -ne 0 ]; then
+            exit 1
+          fi
+
+          echo "3) Kaldırılan Unity.MLAgents bağımlılığı geri dönmüş mü kontrol ediliyor..."
+          if grep -rn "using Unity\.MLAgents" Assets/Scripts/; then
+            echo "HATA: Assets/Scripts altında yasaklı Unity.MLAgents referansı tespit edildi!"
+            exit 1
+          fi
+
+          echo "Tüm proje bütünlüğü kontrolleri başarıyla geçti."

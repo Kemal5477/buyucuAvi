@@ -55,7 +55,7 @@ public class CanSistemi : MonoBehaviour
     {
         if (olduMu || shield) return;
 
-        mevcutCan = Mathf.Clamp(mevcutCan - miktar, 0f, maxCan);
+        mevcutCan = GameBalanceRules.CalculateDamagedHp(mevcutCan, maxCan, miktar, olduMu, shield);
         ArayuzuGuncelle();
 
         if (mevcutCan <= 0f)
@@ -110,7 +110,7 @@ public class CanSistemi : MonoBehaviour
     {
         if (olduMu) return;
 
-        mevcutCan = Mathf.Clamp(mevcutCan + miktar, 0f, maxCan);
+        mevcutCan = GameBalanceRules.CalculateHealedHp(mevcutCan, maxCan, miktar, olduMu);
         ArayuzuGuncelle();
     }
 

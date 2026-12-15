@@ -95,7 +95,7 @@ public class enemyAI_sc : MonoBehaviour
     public RuntimeAnimatorController healOrbAnimatorController;
     public Vector2 healOrbSpawnInterval = new Vector2(10.0f, 15.0f);
     public float healOrbLifetime = 8.0f;
-    public float healOrbFixedHealAmount = 40f;
+    public float healOrbFixedHealAmount = 35f;
     public float healOrbPickupRadius = 0.88f;
 
     [Header("Oyuncu Yeteneklerine Tepki (Alev / Buz / Kara Delik)")]

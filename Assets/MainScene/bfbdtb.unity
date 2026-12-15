@@ -951,7 +951,7 @@ MonoBehaviour:
   healOrbAnimatorController: {fileID: 9100000, guid: ac1894c1676813143ac87623cea37693, type: 2}
   healOrbSpawnInterval: {x: 10, y: 15}
   healOrbLifetime: 8
-  healOrbFixedHealAmount: 40
+  healOrbFixedHealAmount: 35
   healOrbPickupRadius: 0.88
   threatDetectionRadius: 7.5
   selfHitRadius: 0.46

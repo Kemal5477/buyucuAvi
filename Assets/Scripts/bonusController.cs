@@ -20,7 +20,7 @@ public class bonusController : MonoBehaviour
             {
                 if (cs != null)
                 {
-                    cs.canEkle(40.0f);
+                    cs.canEkle(GameBalanceRules.HealOrbAmount);
                 }
             }
             else if (this.CompareTag("meteor"))
