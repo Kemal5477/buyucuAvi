@@ -41,6 +41,9 @@
 ExportedObj/
 .consulo/
 *.csproj
+!Tests/**/*.csproj
+Tests/**/bin/
+Tests/**/obj/
 *.unityproj
 *.sln
 *.slnx

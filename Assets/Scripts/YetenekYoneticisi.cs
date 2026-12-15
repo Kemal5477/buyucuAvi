@@ -94,7 +94,10 @@ public class YetenekYonetici : MonoBehaviour
         YetenekSlotu ultiSlot = slotlar[2];
         if (ultiSlot == null || ultiSlot.kalanSure <= 0f) return;
 
-        ultiSlot.kalanSure = Mathf.Max(0f, ultiSlot.kalanSure - damage * ultiCooldownReductionPerDamage);
+        ultiSlot.kalanSure = GameBalanceRules.CalculateReducedCooldown(
+            ultiSlot.kalanSure,
+            damage,
+            ultiCooldownReductionPerDamage);
 
         if (ultiSlot.kalanSure <= 0f)
         {

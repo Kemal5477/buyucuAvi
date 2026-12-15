@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <AssemblyName>BuyucuAvi.Tests</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Test Runner & Hafif Unity/NUnit Köprüleri -->
+    <Compile Include="UnityShim.cs" />
+    <Compile Include="NUnitShim.cs" />
+    <Compile Include="Program.cs" />
+
+    <!-- Doğrudan Üretim Kodları (Tek Kaynak) -->
+    <Compile Include="../../Assets/Scripts/EnemyRLBrain.cs" Link="GameScripts/EnemyRLBrain.cs" />
+    <Compile Include="../../Assets/Scripts/GameBalanceRules.cs" Link="GameScripts/GameBalanceRules.cs" />
+
+    <!-- Unity EditMode ile Paylaşılan NUnit Test Dosyaları (Tek Kaynak) -->
+    <Compile Include="../../Assets/Editor/Tests/*.cs" Link="UnitTests/%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

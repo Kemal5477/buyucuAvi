@@ -4,14 +4,14 @@ using UnityEngine;
 /// <summary>
 /// Düşman büyücünün kendi koridorunda beliren kırmızı kalp iyileşme orbu.
 /// - Oyuncunun CanBonus (kalps.png + CanBonus.controller) görsel ve animasyonunu kullanır.
-/// - Düşman üstünden geçince canının belirli bir yüzdesini (%8) yeniler ve RL ödülü verir.
+/// - Düşman üstünden geçince sabit +35 HP yeniler ve RL ödülü verir.
 /// - Oyuncu bu kalbi Alev/Buz büyüleriyle vurup parçalayarak düşmanın iyileşmesini engelleyebilir.
 /// </summary>
 public class EnemyHealOrb : MonoBehaviour
 {
     private enemyAI_sc ownerAI;
     private CanSistemi ownerHealth;
-    private float fixedHealAmount = 40f;
+    private float fixedHealAmount = 35f;
     private float pickupRadius = 0.88f;
     private float lifetime = 8.0f;
     private float elapsed;

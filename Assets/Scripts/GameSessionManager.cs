@@ -83,89 +83,32 @@ public class GameSessionManager : MonoBehaviour
 
     public static int GetTotalStages(GameDifficulty difficulty)
     {
-        return difficulty == GameDifficulty.MasterBoss ? 1 : 10;
+        return GameBalanceRules.GetTotalStages((GameBalanceRules.DifficultyTier)difficulty);
     }
 
     public static float GetStageEnemyMaxHp(GameDifficulty difficulty, int stage)
     {
-        int clampedStage = Mathf.Clamp(stage, 1, GetTotalStages(difficulty));
-        int step = clampedStage - 1;
-
-        switch (difficulty)
-        {
-            case GameDifficulty.EasyUntrained:
-                // Bölüm 1: 300 HP -> Bölüm 10: 570 HP (+30 HP / bölüm)
-                return 300f + step * 30f;
-
-            case GameDifficulty.HardPretrained:
-                // Bölüm 1: 440 HP -> Bölüm 10: 800 HP (+40 HP / bölüm)
-                return 440f + step * 40f;
-
-            case GameDifficulty.MasterBoss:
-                // Tek Bölüm Final Boss (düz 1000 HP)
-                return 1000f;
-
-            default:
-                return 300f;
-        }
+        return GameBalanceRules.GetStageEnemyMaxHp((GameBalanceRules.DifficultyTier)difficulty, stage);
     }
 
     public static float GetPlayerMaxHp()
     {
-        return 300f;
+        return GameBalanceRules.PlayerMaxHp;
     }
 
     public static float GetStageEnemyDamageMultiplier(GameDifficulty difficulty, int stage)
     {
-        int clampedStage = Mathf.Clamp(stage, 1, GetTotalStages(difficulty));
-        int step = clampedStage - 1;
-
-        switch (difficulty)
-        {
-            case GameDifficulty.EasyUntrained:
-                // Bölüm 1: 0.80x -> Bölüm 10: 1.25x (+0.05 / bölüm)
-                return 0.80f + step * 0.05f;
-
-            case GameDifficulty.HardPretrained:
-                // Bölüm 1: 1.00x -> Bölüm 10: 1.45x (+0.05 / bölüm)
-                return 1.00f + step * 0.05f;
-
-            case GameDifficulty.MasterBoss:
-                return 1.25f;
-
-            default:
-                return 1.0f;
-        }
+        return GameBalanceRules.GetStageEnemyDamageMultiplier((GameBalanceRules.DifficultyTier)difficulty, stage);
     }
 
     public static float GetGlobalAttackCooldown(GameDifficulty difficulty)
     {
-        switch (difficulty)
-        {
-            case GameDifficulty.EasyUntrained:
-                return 1.00f;
-            case GameDifficulty.HardPretrained:
-                return 0.65f;
-            case GameDifficulty.MasterBoss:
-                return 0.40f;
-            default:
-                return 1.00f;
-        }
+        return GameBalanceRules.GetGlobalAttackCooldown((GameBalanceRules.DifficultyTier)difficulty);
     }
 
     public static float GetAttackCooldownMultiplier(GameDifficulty difficulty)
     {
-        switch (difficulty)
-        {
-            case GameDifficulty.EasyUntrained:
-                return 1.25f;
-            case GameDifficulty.HardPretrained:
-                return 1.05f;
-            case GameDifficulty.MasterBoss:
-                return 0.85f;
-            default:
-                return 1.0f;
-        }
+        return GameBalanceRules.GetAttackCooldownMultiplier((GameBalanceRules.DifficultyTier)difficulty);
     }
 
     public static enemyAI_sc.AIBrainMode GetBrainModeForDifficulty(GameDifficulty difficulty)
@@ -185,17 +128,7 @@ public class GameSessionManager : MonoBehaviour
 
     public static string GetDifficultyTitle(GameDifficulty difficulty)
     {
-        switch (difficulty)
-        {
-            case GameDifficulty.EasyUntrained:
-                return "KOLAY (Eğitimsiz AI)";
-            case GameDifficulty.HardPretrained:
-                return "ZOR (Ön Eğitimli AI)";
-            case GameDifficulty.MasterBoss:
-                return "MASTER BOSS (Tam Eğitimli AI)";
-            default:
-                return "KOLAY";
-        }
+        return GameBalanceRules.GetDifficultyTitle((GameBalanceRules.DifficultyTier)difficulty);
     }
 
     // ---------------- SAHNE GEÇİŞLERİ VE BÖLÜM YÖNETİMİ ----------------
