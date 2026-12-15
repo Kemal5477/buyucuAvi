@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
@@ -13,7 +13,7 @@ using Random = UnityEngine.Random;
 /// </summary>
 public class enemyAI_sc : MonoBehaviour
 {
-    public const int ObservationCount = 25;
+    public const int ObservationCount = 28;
     public const string HardModelResourcePath = "AIModels/hard_model";
     public const string MasterModelResourcePath = "AIModels/master_model";
 
@@ -31,17 +31,23 @@ public class enemyAI_sc : MonoBehaviour
     [Range(1, 10)] public int decisionPeriod = 3;
     [Tooltip("Bölüm / zorluk sisteminin düşman hasarını ölçeklemesi için çarpan.")]
     public float damageMultiplier = 1.0f;
+    [Tooltip("Düşman kapıdan çıkıp arenaya girdiğinde ilk büyüyü atmadan önceki bekleme süresi (sn).")]
+    public float entryAttackGraceSeconds = 0.75f;
+    [Tooltip("Herhangi bir büyü atıldıktan sonra tüm saldırılar için ortak bekleme süresi (Global Cooldown).")]
+    public float globalAttackCooldown = 1.0f;
+    [Tooltip("Zorluğa göre büyü bekleme sürelerini ölçekler (Kolay > 1, Master < 1).")]
+    public float attackCooldownMultiplier = 1.0f;
 
     [Header("Hedef ve Giriş Bağlantıları")]
     [Tooltip("Boş bırakılırsa sahnedeki 'Biz' objesini otomatik bulur.")]
     public Transform target;
     private enemyController entryController;
 
-    [Header("Hareket ve Eşit Arena Sınırları (Seçenek B: 14.0 x 2.5)")]
+    [Header("Hareket ve Arena Sınırları")]
     public float moveSpeed = 5.0f;
     [Range(0.1f, 1f)] public float castSlowMultiplier = 0.45f;
     public Vector2 enemyBoundsX = new Vector2(-7.0f, 7.0f);
-    public Vector2 enemyBoundsY = new Vector2(0.0f, 2.5f);
+    public Vector2 enemyBoundsY = new Vector2(1.3f, 2.6f);
 
     [Header("Çift Dash & Hız Takviyesi Ayarları")]
     public float dashSpeed = 10f;
@@ -58,8 +64,8 @@ public class enemyAI_sc : MonoBehaviour
     public Sprite projectileSprite;
     public Transform firePoint;
     public float projectileSpeed = 8.0f;
-    public float projectileHitRadius = 0.65f;
-    public float baseProjectileDamage = 10f;
+    public float projectileHitRadius = 0.52f;
+    public float baseProjectileDamage = 32f;
     public float attackCooldown = 1.1f;
     public float maxAimLeadAngle = 35f;
 
@@ -69,31 +75,40 @@ public class enemyAI_sc : MonoBehaviour
     public float spreadCooldown = 4.0f;
     public float spreadAngle = 25f;
     public float spreadProjectileSpeed = 7.6f;
-    public float baseSpreadDamage = 9f;
+    public float baseSpreadDamage = 25f;
 
     [Header("3. Saldırı: Kartopu -> Kar Fırtınası Alanı")]
     [Tooltip("5. adımda eklenecek özel kartopu ve kar fırtınası görselleri için hazır yuvalar.")]
     public Sprite snowballSprite;
     public Sprite blizzardZoneSprite;
-    public float blizzardCooldown = 6.5f;
-    public float snowballFlightSpeed = 8.2f;
-    public float blizzardRadius = 1.8f;
-    public float blizzardDuration = 6.0f;
-    public float blizzardDamagePerSecond = 2.0f;
-    [Range(0.05f, 0.8f)] public float blizzardSlowRatio = 0.25f;
+    public float blizzardCooldown = 15.0f;
+    public float snowballFlightSpeed = 8.6f;
+    public float blizzardRadius = 1.65f;
+    public float blizzardDuration = 7.0f;
+    public float blizzardDamagePerSecond = 11.5f;
+    [Range(0.05f, 0.8f)] public float blizzardSlowRatio = 0.50f;
     public float blizzardSlowLingerSeconds = 1.0f;
+
+    [Header("Düşman İyileşme Orbları (Kırmızı Kalp — RL Gözlemli)")]
+    public bool enableEnemyHealOrbs = true;
+    public Sprite healOrbSprite;
+    public RuntimeAnimatorController healOrbAnimatorController;
+    public Vector2 healOrbSpawnInterval = new Vector2(10.0f, 15.0f);
+    public float healOrbLifetime = 8.0f;
+    public float healOrbFixedHealAmount = 40f;
+    public float healOrbPickupRadius = 0.88f;
 
     [Header("Oyuncu Yeteneklerine Tepki (Alev / Buz / Kara Delik)")]
     public float threatDetectionRadius = 7.5f;
-    public float selfHitRadius = 0.58f;
-    public float iceSlowDuration = 1.4f;
-    [Range(0.2f, 1f)] public float iceSlowMultiplier = 0.55f;
+    public float selfHitRadius = 0.46f;
+    public float iceSlowDuration = 2.5f;
+    [Range(0.2f, 1f)] public float iceSlowMultiplier = 0.45f;
     public float blackHoleDangerRadius = 1.85f;
     public float blackHolePullStrength = 1.1f;
 
-    [Header("Hareketlilik / Anti-Camping Ödül Ayarları")]
-    public float campEscapeRadius = 1.35f;
-    public float campThresholdSeconds = 1.25f;
+    [Header("Hareketlilik / Katı Anti-Camping & Anti-Köşe Ödül Ayarları")]
+    public float campEscapeRadius = 1.6f;
+    public float campThresholdSeconds = 0.75f;
 
     [Header("Unity İçi Hızlı Ön Eğitim Ayarları (FastSimulationTrainer)")]
     [Range(1f, 25f)] public float trainerTimeScale = 16f;
@@ -139,10 +154,19 @@ public class enemyAI_sc : MonoBehaviour
     private float cooldownTimer;
     private float spreadCooldownTimer;
     private float blizzardCooldownTimer;
+    private float globalAttackTimer;
+    private float entryGraceTimer;
+    private bool entryGraceStarted;
     private float castSlowTimer;
     private float iceSlowTimer;
     private float stunTimer;
+    private float blackHoleDamagePerSecond;
+    private float blackHoleTickTimer;
+    private int blackHoleTicksRemaining;
     private float hitFlashTimer;
+    private float healFlashTimer;
+    private EnemyHealOrb activeHealOrb;
+    private float healOrbSpawnTimer;
 
     private float dashTimer;
     private float shortDashCooldownTimer;
@@ -267,11 +291,11 @@ public class enemyAI_sc : MonoBehaviour
         switch (mode)
         {
             case AIBrainMode.UntrainedOnlineLearning:
-                // Oynadıkça hızlı ve gözle görülür adaptasyon için yüksek online öğrenme hızı
+                // Oynadıkça hızlı adaptasyon ve köşe cezasını ~1 sn içinde öğrenme için sık güncelleme
                 brain.LearningEnabled = true;
-                brain.LearningRate = 1.1e-3f;
-                brain.RolloutHorizon = 24;
-                brain.EntropyCoef = 0.018f;
+                brain.LearningRate = 1.6e-3f;
+                brain.RolloutHorizon = 16;
+                brain.EntropyCoef = 0.022f;
 
                 if (untrainedSessionWeights != null)
                 {
@@ -391,6 +415,7 @@ public class enemyAI_sc : MonoBehaviour
         episodeResetting = false;
         ClearActiveProjectiles();
         ClearActiveBlizzards();
+        ClearActiveHealOrb();
         ClearSimulatedThreats();
         ClearSimulatedBlackHole();
 
@@ -398,13 +423,21 @@ public class enemyAI_sc : MonoBehaviour
         episodeDecisionSteps = 0;
         currentEpisodeReward = 0f;
 
-        cooldownTimer = 0.25f;
-        spreadCooldownTimer = 0.75f;
-        blizzardCooldownTimer = 1.2f;
+        cooldownTimer = 0f;
+        spreadCooldownTimer = 0.35f;
+        blizzardCooldownTimer = 0.75f;
+        globalAttackTimer = 0f;
+        entryGraceTimer = IsTrainingSimulationActive ? 0f : entryAttackGraceSeconds;
+        entryGraceStarted = false;
         castSlowTimer = 0f;
         iceSlowTimer = 0f;
         stunTimer = 0f;
+        blackHoleDamagePerSecond = 0f;
+        blackHoleTickTimer = 0f;
+        blackHoleTicksRemaining = 0;
         hitFlashTimer = 0f;
+        healFlashTimer = 0f;
+        healOrbSpawnTimer = Random.Range(healOrbSpawnInterval.x * 0.7f, healOrbSpawnInterval.y * 0.85f);
         dashTimer = 0f;
         shortDashCooldownTimer = 0f;
         longDashCooldownTimer = 0f;
@@ -538,11 +571,12 @@ public class enemyAI_sc : MonoBehaviour
     }
 
     private bool IsDashing => dashTimer > 0f;
-    private bool CanCastSingle() => IsReadyToAct() && !IsDashing && stunTimer <= 0f && cooldownTimer <= 0f;
-    private bool CanCastSpread() => IsReadyToAct() && !IsDashing && stunTimer <= 0f && spreadCooldownTimer <= 0f;
-    private bool CanCastBlizzard() => IsReadyToAct() && !IsDashing && stunTimer <= 0f && blizzardCooldownTimer <= 0f;
-    private bool CanShortDash() => IsReadyToAct() && !IsDashing && stunTimer <= 0f && shortDashCooldownTimer <= 0f;
-    private bool CanLongDash() => IsReadyToAct() && !IsDashing && stunTimer <= 0f && longDashCooldownTimer <= 0f;
+    private bool CanCastAnySpell() => IsReadyToAct() && !IsDashing && stunTimer <= 0f && entryGraceTimer <= 0f && globalAttackTimer <= 0f;
+    private bool CanCastSingle() => CanCastAnySpell() && cooldownTimer <= 0f;
+    private bool CanCastSpread() => CanCastAnySpell() && spreadCooldownTimer <= 0f;
+    private bool CanCastBlizzard() => CanCastAnySpell() && blizzardCooldownTimer <= 0f;
+    private bool CanShortDash() => IsReadyToAct() && !IsDashing && stunTimer <= 0f && iceSlowTimer <= 0f && shortDashCooldownTimer <= 0f;
+    private bool CanLongDash() => IsReadyToAct() && !IsDashing && stunTimer <= 0f && iceSlowTimer <= 0f && longDashCooldownTimer <= 0f;
 
     private void FixedUpdate()
     {
@@ -559,6 +593,11 @@ public class enemyAI_sc : MonoBehaviour
         else if (IsReadyToAct())
         {
             ScanRealBlackHole(dt);
+        }
+
+        if (IsReadyToAct())
+        {
+            UpdateHealOrbSpawner(dt);
         }
 
         if (target != null)
@@ -588,10 +627,8 @@ public class enemyAI_sc : MonoBehaviour
             FillObservations(obsBuffer);
             FillActionMasks();
 
-            bool deterministic = brainMode == AIBrainMode.PretrainedMaster && !brain.LearningEnabled;
-            // Master modda bile çok hafif çeşitlilik için %85 deterministik / %15 örnekleme yerine stokastik politika da kullanılabilir;
-            // öğrenilmiş düşük std sayesinde stokastik örnekleme zaten keskin ve doğal davranır.
-            currentAction = brain.DecideAction(obsBuffer, attackMaskBuffer, dashMaskBuffer, deterministic: false);
+            bool useDeterministic = brainMode == AIBrainMode.PretrainedMaster && !brain.LearningEnabled;
+            currentAction = brain.DecideAction(obsBuffer, attackMaskBuffer, dashMaskBuffer, deterministic: useDeterministic);
             episodeDecisionSteps++;
 
             ExecuteDiscreteDecisions(currentAction);
@@ -610,10 +647,41 @@ public class enemyAI_sc : MonoBehaviour
 
     private void UpdateTimers(float dt)
     {
-        if (cooldownTimer > 0f) cooldownTimer = Mathf.Max(0f, cooldownTimer - dt);
-        if (spreadCooldownTimer > 0f) spreadCooldownTimer = Mathf.Max(0f, spreadCooldownTimer - dt);
-        if (blizzardCooldownTimer > 0f) blizzardCooldownTimer = Mathf.Max(0f, blizzardCooldownTimer - dt);
-        if (stunTimer > 0f) stunTimer = Mathf.Max(0f, stunTimer - dt);
+        bool ready = IsReadyToAct();
+        if (ready && !entryGraceStarted)
+        {
+            entryGraceStarted = true;
+            entryGraceTimer = IsTrainingSimulationActive ? 0f : entryAttackGraceSeconds;
+        }
+
+        if (ready)
+        {
+            if (entryGraceTimer > 0f) entryGraceTimer = Mathf.Max(0f, entryGraceTimer - dt);
+            if (globalAttackTimer > 0f) globalAttackTimer = Mathf.Max(0f, globalAttackTimer - dt);
+            if (cooldownTimer > 0f) cooldownTimer = Mathf.Max(0f, cooldownTimer - dt);
+            if (spreadCooldownTimer > 0f) spreadCooldownTimer = Mathf.Max(0f, spreadCooldownTimer - dt);
+            if (blizzardCooldownTimer > 0f) blizzardCooldownTimer = Mathf.Max(0f, blizzardCooldownTimer - dt);
+        }
+
+        if (stunTimer > 0f)
+        {
+            stunTimer = Mathf.Max(0f, stunTimer - dt);
+            if (blackHoleTicksRemaining > 0 && blackHoleDamagePerSecond > 0f)
+            {
+                blackHoleTickTimer -= dt;
+                if (blackHoleTickTimer <= 0f)
+                {
+                    blackHoleTicksRemaining--;
+                    blackHoleTickTimer += 1.0f;
+                    OnHitByPlayer(blackHoleDamagePerSecond, false);
+                }
+            }
+            if (stunTimer <= 0f)
+            {
+                blackHoleTicksRemaining = 0;
+                blackHoleDamagePerSecond = 0f;
+            }
+        }
         if (castSlowTimer > 0f) castSlowTimer = Mathf.Max(0f, castSlowTimer - dt);
         if (repositionRewardCooldown > 0f) repositionRewardCooldown = Mathf.Max(0f, repositionRewardCooldown - dt);
         if (shortDashCooldownTimer > 0f) shortDashCooldownTimer = Mathf.Max(0f, shortDashCooldownTimer - dt);
@@ -628,8 +696,8 @@ public class enemyAI_sc : MonoBehaviour
                 campTimer = 0f;
                 if (repositionRewardCooldown <= 0f)
                 {
-                    GiveReward(0.03f);
-                    repositionRewardCooldown = 0.85f;
+                    GiveReward(0.08f);
+                    repositionRewardCooldown = 0.65f;
                 }
             }
             else
@@ -680,6 +748,11 @@ public class enemyAI_sc : MonoBehaviour
         if (hitFlashTimer > 0f)
         {
             hitFlashTimer = Mathf.Max(0f, hitFlashTimer - dt);
+            tintChanged = true;
+        }
+        if (healFlashTimer > 0f)
+        {
+            healFlashTimer = Mathf.Max(0f, healFlashTimer - dt);
             tintChanged = true;
         }
         if (tintChanged)
@@ -781,6 +854,21 @@ public class enemyAI_sc : MonoBehaviour
         obs[23] = blizzardCooldown > 0.01f ? Mathf.Clamp01(1f - blizzardCooldownTimer / blizzardCooldown) : 1f;
         activeBlizzards.RemoveAll(b => b == null);
         obs[24] = activeBlizzards.Count > 0 ? 1f : 0f;
+
+        // 25-27: Düşman koridorundaki aktif iyileşme orbu algılaması (yön tamamen RL ağına verilir)
+        if (activeHealOrb != null)
+        {
+            Vector2 orbRel = (Vector2)activeHealOrb.transform.position - (Vector2)transform.position;
+            obs[25] = 1f;
+            obs[26] = Mathf.Clamp(orbRel.x / 14f, -1f, 1f);
+            obs[27] = Mathf.Clamp(orbRel.y / 3f, -1f, 1f);
+        }
+        else
+        {
+            obs[25] = 0f;
+            obs[26] = 0f;
+            obs[27] = 0f;
+        }
     }
 
     private void ExecuteDiscreteDecisions(EnemyRLBrain.ActionDecision decision)
@@ -893,7 +981,9 @@ public class enemyAI_sc : MonoBehaviour
     {
         if (target == null) return;
 
-        cooldownTimer = attackCooldown;
+        float cdMult = Mathf.Max(0.25f, attackCooldownMultiplier);
+        cooldownTimer = attackCooldown * cdMult;
+        globalAttackTimer = Mathf.Max(globalAttackTimer, globalAttackCooldown);
         castSlowTimer = 0.22f;
 
         if (hasAttackParam && animator != null)
@@ -919,8 +1009,10 @@ public class enemyAI_sc : MonoBehaviour
     {
         if (target == null) return;
 
-        spreadCooldownTimer = spreadCooldown;
-        cooldownTimer = Mathf.Max(cooldownTimer, 0.55f);
+        float cdMult = Mathf.Max(0.25f, attackCooldownMultiplier);
+        spreadCooldownTimer = spreadCooldown * cdMult;
+        globalAttackTimer = Mathf.Max(globalAttackTimer, globalAttackCooldown);
+        cooldownTimer = Mathf.Max(cooldownTimer, globalAttackCooldown);
         castSlowTimer = 0.28f;
 
         TriggerHeavyCastAnimation();
@@ -949,8 +1041,10 @@ public class enemyAI_sc : MonoBehaviour
     {
         if (target == null) return;
 
-        blizzardCooldownTimer = blizzardCooldown;
-        cooldownTimer = Mathf.Max(cooldownTimer, 0.5f);
+        float cdMult = Mathf.Max(0.25f, attackCooldownMultiplier);
+        blizzardCooldownTimer = blizzardCooldown * cdMult;
+        globalAttackTimer = Mathf.Max(globalAttackTimer, globalAttackCooldown);
+        cooldownTimer = Mathf.Max(cooldownTimer, globalAttackCooldown);
         castSlowTimer = 0.28f;
 
         TriggerHeavyCastAnimation();
@@ -1087,6 +1181,8 @@ public class enemyAI_sc : MonoBehaviour
 
         if (hitFlashTimer > 0f)
             spriteRenderer.color = new Color(1f, 0.45f, 0.45f, 1f);
+        else if (healFlashTimer > 0f)
+            spriteRenderer.color = new Color(0.55f, 1f, 0.68f, 1f);
         else if (IsDashing)
             spriteRenderer.color = new Color(0.82f, 0.6f, 1f, 0.85f);
         else if (iceSlowTimer > 0f)
@@ -1136,26 +1232,34 @@ public class enemyAI_sc : MonoBehaviour
         float dist = Vector2.Distance(localSelfPos, localTargetPos);
         bool isCamping = campTimer >= campThresholdSeconds;
 
-        if (!isCamping && currentVelocity.sqrMagnitude > 0.4f && dist >= 3.0f && dist <= 6.5f)
+        if (!isCamping && Mathf.Abs(localSelfPos.x) <= 4.8f && Mathf.Abs(currentVelocity.x) > 2.0f)
         {
-            GiveReward(0.002f);
+            GiveReward(0.008f);
         }
         else if (dist < 2.1f)
         {
-            GiveReward(-0.003f);
+            GiveReward(-0.004f);
         }
 
+        // Katı Anti-Camping cezası (0.75 sn yerinde durursa hızla artan ağır ceza)
         if (isCamping)
         {
-            float extraCamp = Mathf.Clamp01((campTimer - campThresholdSeconds) / 1.5f);
-            GiveReward(-0.012f - 0.012f * extraCamp);
+            float extraCamp = Mathf.Clamp01((campTimer - campThresholdSeconds) / 1.0f);
+            GiveReward(-0.04f - 0.08f * extraCamp);
         }
 
-        float edgeDistX = Mathf.Min(localSelfPos.x - enemyBoundsX.x, enemyBoundsX.y - localSelfPos.x);
-        float edgeDistY = Mathf.Min(localSelfPos.y - enemyBoundsY.x, enemyBoundsY.y - localSelfPos.y);
-        if (edgeDistX < 0.35f || edgeDistY < 0.22f)
+        // Geniş ve katı Köşe / Duvar cezası (|x| > 5.0 bölgesinde kalmak ağır ceza verir)
+        float absX = Mathf.Abs(localSelfPos.x);
+        if (absX > 5.0f)
         {
-            GiveReward(-0.004f);
+            float cornerDepth = Mathf.Clamp01((absX - 5.0f) / 2.0f);
+            GiveReward(-0.035f - 0.085f * cornerDepth);
+        }
+
+        float edgeDistY = Mathf.Min(localSelfPos.y - enemyBoundsY.x, enemyBoundsY.y - localSelfPos.y);
+        if (edgeDistY < 0.18f)
+        {
+            GiveReward(-0.025f);
         }
 
         if (TryGetProjectileEscapeDirection(localSelfPos, out Vector2 escapeDir, out float lateralOffset) &&
@@ -1176,6 +1280,100 @@ public class enemyAI_sc : MonoBehaviour
                 float severity = 1f - Mathf.Clamp01(bhDist / blackHoleDangerRadius);
                 GiveReward(-0.02f - 0.02f * severity);
             }
+        }
+
+        // Aktif iyileşme orbu varsa ve acil tehlike yoksa orba yaklaşmayı hafifçe ödüllendir (RL yönlendirmesi)
+        if (activeHealOrb != null && currentVelocity.sqrMagnitude > 0.4f)
+        {
+            Vector2 toOrb = (Vector2)activeHealOrb.transform.position - (Vector2)transform.position;
+            if (toOrb.sqrMagnitude > 0.1f)
+            {
+                float approach = Vector2.Dot(currentVelocity, toOrb.normalized);
+                if (approach > 1.2f) GiveReward(0.015f);
+            }
+        }
+    }
+
+    public void NotifyHealOrbCollected()
+    {
+        activeHealOrb = null;
+        healFlashTimer = 0.25f;
+        UpdateSpriteTint();
+        GiveReward(0.75f);
+    }
+
+    public void NotifyHealOrbDestroyedByPlayer()
+    {
+        activeHealOrb = null;
+        GiveReward(-0.12f);
+    }
+
+    public void NotifyHealOrbExpired()
+    {
+        activeHealOrb = null;
+    }
+
+    private void UpdateHealOrbSpawner(float dt)
+    {
+        if (!enableEnemyHealOrbs) return;
+        if (activeHealOrb != null) return;
+
+        healOrbSpawnTimer -= dt;
+        if (healOrbSpawnTimer > 0f) return;
+
+        // Can %96'nın üstündeyse gerçek oyunda boşuna spawn etme, kısa süre sonra tekrar kontrol et
+        if (!IsTrainingSimulationActive)
+        {
+            CanSistemi cs = GetComponent<CanSistemi>();
+            if (cs != null && !cs.OlduMu && cs.mevcutCan >= cs.maxCan * 0.96f)
+            {
+                healOrbSpawnTimer = 2.0f;
+                return;
+            }
+        }
+
+        SpawnEnemyHealOrb();
+        healOrbSpawnTimer = Random.Range(healOrbSpawnInterval.x, healOrbSpawnInterval.y);
+    }
+
+    private void SpawnEnemyHealOrb()
+    {
+        // Kırmızı kalp orblarını köşe duvarlarına değil, aktif orta savaş alanına ([-5.2, 5.2]) yerleştir
+        float minOrbX = Mathf.Max(enemyBoundsX.x + 1.8f, -5.2f);
+        float maxOrbX = Mathf.Min(enemyBoundsX.y - 1.8f, 5.2f);
+        Vector2 selfLocal = (Vector2)transform.position - arenaOrigin;
+        Vector2 spawnLocal = new Vector2(
+            Random.Range(minOrbX, maxOrbX),
+            Random.Range(enemyBoundsY.x + 0.14f, enemyBoundsY.y - 0.14f));
+
+        // Düşmanın hemen üstünde belirmemesi için en az 2.4 birim uzakta seç
+        for (int tries = 0; tries < 8; tries++)
+        {
+            if (Vector2.Distance(spawnLocal, selfLocal) >= 2.4f) break;
+            spawnLocal = new Vector2(
+                Random.Range(minOrbX, maxOrbX),
+                Random.Range(enemyBoundsY.x + 0.14f, enemyBoundsY.y - 0.14f));
+        }
+
+        GameObject orbObj = new GameObject("EnemyHealOrb");
+        orbObj.transform.position = arenaOrigin + spawnLocal;
+        activeHealOrb = orbObj.AddComponent<EnemyHealOrb>();
+        activeHealOrb.Initialize(
+            this,
+            GetComponent<CanSistemi>(),
+            healOrbFixedHealAmount,
+            healOrbLifetime,
+            healOrbPickupRadius,
+            healOrbSprite,
+            healOrbAnimatorController);
+    }
+
+    private void ClearActiveHealOrb()
+    {
+        if (activeHealOrb != null)
+        {
+            Destroy(activeHealOrb.gameObject);
+            activeHealOrb = null;
         }
     }
 
@@ -1231,12 +1429,19 @@ public class enemyAI_sc : MonoBehaviour
         UpdateSpriteTint();
     }
 
-    public void ApplyBlackHoleStun(float stunDuration, float damage)
+    public void ApplyBlackHoleStun(float stunDuration, float damagePerSecond)
     {
-        stunTimer = stunDuration;
+        stunTimer = Mathf.Max(stunTimer, stunDuration);
         dashTimer = 0f;
         currentVelocity = Vector2.zero;
-        OnHitByPlayer(damage, false);
+
+        // Tuttuğu her saniye damagePerSecond hasar uygular (örn. 3 sn x 45 = 135 hasar: 0., 1. ve 2. saniye)
+        int totalTicks = Mathf.Max(1, Mathf.RoundToInt(stunDuration));
+        blackHoleDamagePerSecond = damagePerSecond;
+        blackHoleTicksRemaining = totalTicks - 1;
+        blackHoleTickTimer = 1.0f;
+
+        OnHitByPlayer(damagePerSecond, false);
     }
 
     public void OnHitByPlayer(float damage = 10f, bool isIce = false)
@@ -1270,13 +1475,35 @@ public class enemyAI_sc : MonoBehaviour
 
         if (SafeCompareTag(other.gameObject, "alev"))
         {
-            OnHitByPlayer(15f, false);
+            OnHitByPlayer(18f, false);
+            NotifyPlayerNonUltiHit(18f);
             Destroy(other.gameObject);
         }
         else if (SafeCompareTag(other.gameObject, "buz"))
         {
-            OnHitByPlayer(10f, true);
+            OnHitByPlayer(22f, true);
+            NotifyPlayerNonUltiHit(22f);
             Destroy(other.gameObject);
+        }
+        else if (other.TryGetComponent<MeteorMermi>(out MeteorMermi meteor))
+        {
+            // MeteorMermi kendi içinde CanSistemi.TakeDamage çağırır; burada görsel tepki, RL cezası ve Ulti CD kısaltması uygulanır
+            hitFlashTimer = 0.18f;
+            if (hasTakeHitParam && animator != null) animator.SetTrigger("TakeHit");
+            UpdateSpriteTint();
+            GiveReward(-0.75f);
+            hitsTakenInEpisode++;
+            NotifyPlayerNonUltiHit(meteor.hasar);
+        }
+    }
+
+    private void NotifyPlayerNonUltiHit(float damage)
+    {
+        if (IsTrainingSimulationActive) return;
+        if (cachedSkillManager == null) cachedSkillManager = FindFirstObjectByType<YetenekYonetici>();
+        if (cachedSkillManager is YetenekYonetici yy)
+        {
+            yy.ReduceUltiCooldownFromDamage(damage);
         }
     }
 
@@ -1739,10 +1966,30 @@ public class enemyAI_sc : MonoBehaviour
         simBlackHole = null;
     }
 
+    /// <summary>
+    /// Maç ölüm anında aktif tehlikeleri temizler ve yapay zekâyı dondurur (ölüm animasyonu için).
+    /// </summary>
+    public void FreezeForMatchEnd()
+    {
+        ClearActiveProjectiles();
+        ClearActiveBlizzards();
+        ClearActiveHealOrb();
+        blackHoleTicksRemaining = 0;
+        blackHoleDamagePerSecond = 0f;
+        currentVelocity = Vector2.zero;
+
+        if (selfRb != null) selfRb.linearVelocity = Vector2.zero;
+        if (hasWalkParam && animator != null) animator.SetBool("isWalking", false);
+        if (spriteRenderer != null) spriteRenderer.color = Color.white;
+
+        enabled = false;
+    }
+
     private void OnDestroy()
     {
         ClearActiveProjectiles();
         ClearActiveBlizzards();
+        ClearActiveHealOrb();
         ClearSimulatedThreats();
         ClearSimulatedBlackHole();
     }
@@ -1893,13 +2140,17 @@ public class enemyAI_sc : MonoBehaviour
             if (t >= 1f) Destroy(gameObject);
         }
     }
-    private void LateUpdate(){
+    private void LateUpdate()
+    {
+        if (!IsReadyToAct()) return;
         ClampPosition();
     }
-    private void ClampPosition(){
-    Vector3 p = transform.position;
-    p.x = Mathf.Clamp(p.x, arenaOrigin.x + enemyBoundsX.x, arenaOrigin.x + enemyBoundsX.y);
-    p.y = Mathf.Clamp(p.y, arenaOrigin.y + 1.3f, arenaOrigin.y + enemyBoundsY.y);
-    transform.position = p;
+
+    private void ClampPosition()
+    {
+        Vector3 p = transform.position;
+        p.x = Mathf.Clamp(p.x, arenaOrigin.x + enemyBoundsX.x, arenaOrigin.x + enemyBoundsX.y);
+        p.y = Mathf.Clamp(p.y, arenaOrigin.y + enemyBoundsY.x, arenaOrigin.y + enemyBoundsY.y);
+        transform.position = p;
     }
 }

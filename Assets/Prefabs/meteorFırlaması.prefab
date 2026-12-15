@@ -129,7 +129,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeteorMermi
   hiz: 10
-  hasar: 25
+  hasar: 29
 --- !u!58 &3977661196208815314
 CircleCollider2D:
   m_ObjectHideFlags: 0
