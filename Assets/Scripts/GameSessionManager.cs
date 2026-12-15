@@ -1,3 +1,5 @@
+using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -10,6 +12,12 @@ public class GameSessionManager : MonoBehaviour
 {
     public const string MainMenuSceneName = "AnaMenu";
     public const string GameplaySceneName = "bfbdtb";
+    public const float DeathSequenceDuration = 2.0f;
+
+    /// <summary>
+    /// Ölüm anında çalınacak Zafer (true) veya Yenilgi (false) ses efekti için olay kancası.
+    /// </summary>
+    public static event Action<bool> OnMatchOutcomeAudioTrigger;
 
     public enum GameDifficulty
     {
@@ -27,8 +35,10 @@ public class GameSessionManager : MonoBehaviour
     private enemyAI_sc activeEnemyAI;
     private CanSistemi activeEnemyHealth;
     private CanSistemi activePlayerHealth;
+    private bizController activePlayerController;
     private InGameUIManager activeInGameUI;
     private bool matchFinished;
+    private Coroutine deathSequenceCoroutine;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void Bootstrap()
@@ -84,20 +94,25 @@ public class GameSessionManager : MonoBehaviour
         switch (difficulty)
         {
             case GameDifficulty.EasyUntrained:
-                // Bölüm 1: 80 HP -> Bölüm 10: 170 HP (+10 HP / bölüm)
-                return 80f + step * 10f;
+                // Bölüm 1: 300 HP -> Bölüm 10: 570 HP (+30 HP / bölüm)
+                return 300f + step * 30f;
 
             case GameDifficulty.HardPretrained:
-                // Bölüm 1: 110 HP -> Bölüm 10: 218 HP (+12 HP / bölüm)
-                return 110f + step * 12f;
+                // Bölüm 1: 440 HP -> Bölüm 10: 800 HP (+40 HP / bölüm)
+                return 440f + step * 40f;
 
             case GameDifficulty.MasterBoss:
-                // Tek Bölüm Final Boss
-                return 260f;
+                // Tek Bölüm Final Boss (düz 1000 HP)
+                return 1000f;
 
             default:
-                return 100f;
+                return 300f;
         }
+    }
+
+    public static float GetPlayerMaxHp()
+    {
+        return 300f;
     }
 
     public static float GetStageEnemyDamageMultiplier(GameDifficulty difficulty, int stage)
@@ -108,16 +123,46 @@ public class GameSessionManager : MonoBehaviour
         switch (difficulty)
         {
             case GameDifficulty.EasyUntrained:
-                // Bölüm 1: 0.85x -> Bölüm 10: 1.30x
-                return 0.85f + step * 0.05f;
+                // Bölüm 1: 0.80x -> Bölüm 10: 1.25x (+0.05 / bölüm)
+                return 0.80f + step * 0.05f;
 
             case GameDifficulty.HardPretrained:
-                // Bölüm 1: 1.00x -> Bölüm 10: 1.45x
+                // Bölüm 1: 1.00x -> Bölüm 10: 1.45x (+0.05 / bölüm)
                 return 1.00f + step * 0.05f;
 
             case GameDifficulty.MasterBoss:
-                return 1.40f;
+                return 1.25f;
 
+            default:
+                return 1.0f;
+        }
+    }
+
+    public static float GetGlobalAttackCooldown(GameDifficulty difficulty)
+    {
+        switch (difficulty)
+        {
+            case GameDifficulty.EasyUntrained:
+                return 1.00f;
+            case GameDifficulty.HardPretrained:
+                return 0.65f;
+            case GameDifficulty.MasterBoss:
+                return 0.40f;
+            default:
+                return 1.00f;
+        }
+    }
+
+    public static float GetAttackCooldownMultiplier(GameDifficulty difficulty)
+    {
+        switch (difficulty)
+        {
+            case GameDifficulty.EasyUntrained:
+                return 1.25f;
+            case GameDifficulty.HardPretrained:
+                return 1.05f;
+            case GameDifficulty.MasterBoss:
+                return 0.85f;
             default:
                 return 1.0f;
         }
@@ -189,7 +234,16 @@ public class GameSessionManager : MonoBehaviour
     public static void RetryCurrentStage()
     {
         EnsureInstance();
-        // Kolay (Eğitimsiz) modda "Tekrar Dene" deyince öğrenilen ağırlıklar korunur
+        // Kolay (Eğitimsiz) modda aynı bölümü tekrarlarken öğrenilen ağırlıklar korunur
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(GameplaySceneName);
+    }
+
+    public static void RestartFromStageOneKeepLearning()
+    {
+        EnsureInstance();
+        // 1. bölümden yeniden başlar; Kolay (Eğitimsiz) moddaki öğrenilmiş ağırlıklar korunur
+        CurrentStage = 1;
         Time.timeScale = 1f;
         SceneManager.LoadScene(GameplaySceneName);
     }
@@ -210,6 +264,11 @@ public class GameSessionManager : MonoBehaviour
 
     private void HandleActiveSceneSetup(Scene scene)
     {
+        if (deathSequenceCoroutine != null)
+        {
+            StopCoroutine(deathSequenceCoroutine);
+            deathSequenceCoroutine = null;
+        }
         UnsubscribeHealthEvents();
         matchFinished = false;
 
@@ -244,11 +303,29 @@ public class GameSessionManager : MonoBehaviour
         }
 
         activeEnemyAI.damageMultiplier = GetStageEnemyDamageMultiplier(CurrentDifficulty, CurrentStage);
+        activeEnemyAI.entryAttackGraceSeconds = 0.75f;
+        activeEnemyAI.globalAttackCooldown = GetGlobalAttackCooldown(CurrentDifficulty);
+        activeEnemyAI.attackCooldownMultiplier = GetAttackCooldownMultiplier(CurrentDifficulty);
 
-        // Master Boss görsel ölçek vurgusu
-        if (CurrentDifficulty == GameDifficulty.MasterBoss)
+        // Zorluğa göre hareket, dash ve büyü hızı temposu (Master gerçek boss hissi versin)
+        if (CurrentDifficulty == GameDifficulty.HardPretrained)
         {
-            activeEnemyAI.transform.localScale = new Vector3(3.3f, 3.3f, 3.3f);
+            activeEnemyAI.moveSpeed = 5.4f;
+            activeEnemyAI.projectileSpeed = 9.0f;
+            activeEnemyAI.spreadProjectileSpeed = 8.4f;
+            activeEnemyAI.snowballFlightSpeed = 9.0f;
+        }
+        else if (CurrentDifficulty == GameDifficulty.MasterBoss)
+        {
+            // Hitbox'ı aşırı büyütmeden hafif boss vurgusu + yüksek çeviklik ve dengeli mermi hızı
+            activeEnemyAI.transform.localScale = new Vector3(2.85f, 2.85f, 2.85f);
+            activeEnemyAI.moveSpeed = 6.2f;
+            activeEnemyAI.dashSpeed = 12.5f;
+            activeEnemyAI.projectileSpeed = 10.0f;
+            activeEnemyAI.spreadProjectileSpeed = 9.2f;
+            activeEnemyAI.snowballFlightSpeed = 9.6f;
+            activeEnemyAI.shortDashCooldown = 1.5f;
+            activeEnemyAI.longDashCooldown = 3.8f;
         }
 
         // Düşman canını bölüme göre ayarla ve ölüm olayına abone ol
@@ -260,14 +337,14 @@ public class GameSessionManager : MonoBehaviour
             activeEnemyHealth.OnDied += HandleEnemyDied;
         }
 
-        // Oyuncu (Biz) can sistemini bul ve ölüm olayına abone ol
-        bizController playerCtrl = FindFirstObjectByType<bizController>();
-        if (playerCtrl != null)
+        // Oyuncu (Biz) can sistemini bul, 4x can dengesini uygula ve ölüm olayına abone ol
+        activePlayerController = FindFirstObjectByType<bizController>();
+        if (activePlayerController != null)
         {
-            activePlayerHealth = playerCtrl.GetComponent<CanSistemi>();
+            activePlayerHealth = activePlayerController.GetComponent<CanSistemi>();
             if (activePlayerHealth != null)
             {
-                activePlayerHealth.CaniAyarla(activePlayerHealth.maxCan);
+                activePlayerHealth.CaniAyarla(GetPlayerMaxHp());
                 activePlayerHealth.OnDied += HandlePlayerDied;
             }
         }
@@ -301,20 +378,9 @@ public class GameSessionManager : MonoBehaviour
             activeEnemyAI.FinishEpisode(-1.0f, autoRestartEpisode: false);
         }
 
-        int totalStages = GetTotalStages(CurrentDifficulty);
-        bool isFinalVictory = CurrentStage >= totalStages;
-
-        if (activeInGameUI != null)
-        {
-            if (isFinalVictory)
-            {
-                activeInGameUI.ShowFinalVictory(CurrentDifficulty);
-            }
-            else
-            {
-                activeInGameUI.ShowStageCleared(CurrentDifficulty, CurrentStage, totalStages);
-            }
-        }
+        deathSequenceCoroutine = StartCoroutine(PlayDeathSequenceAndShowResult(
+            deadTarget: deadEnemy != null ? deadEnemy.gameObject : null,
+            playerWon: true));
     }
 
     private void HandlePlayerDied(CanSistemi deadPlayer)
@@ -328,9 +394,80 @@ public class GameSessionManager : MonoBehaviour
             activeEnemyAI.FinishEpisode(+1.0f, autoRestartEpisode: false);
         }
 
+        deathSequenceCoroutine = StartCoroutine(PlayDeathSequenceAndShowResult(
+            deadTarget: deadPlayer != null ? deadPlayer.gameObject : null,
+            playerWon: false));
+    }
+
+    private IEnumerator PlayDeathSequenceAndShowResult(GameObject deadTarget, bool playerWon)
+    {
+        // 1) Duraklatma menüsünü kilitle ve arena savaşını tamamen dondur
+        if (activeInGameUI != null) activeInGameUI.LockPauseMenu(true);
+        if (activeEnemyAI != null) activeEnemyAI.FreezeForMatchEnd();
+
+        if (activePlayerController != null)
+        {
+            if (activePlayerController.TryGetComponent<Rigidbody2D>(out Rigidbody2D prb))
+            {
+                prb.linearVelocity = Vector2.zero;
+            }
+            if (activePlayerController.TryGetComponent<SpriteRenderer>(out SpriteRenderer psr))
+            {
+                psr.color = Color.white;
+            }
+            activePlayerController.enabled = false;
+        }
+
+        YetenekYonetici skillMgr = FindFirstObjectByType<YetenekYonetici>();
+        if (skillMgr != null) skillMgr.enabled = false;
+
+        SpawnManager_sc spawnMgr = FindFirstObjectByType<SpawnManager_sc>();
+        if (spawnMgr != null) spawnMgr.OnPlayerDeath();
+
+        Time.timeScale = 0f;
+
+        // 2) Zafer / Yenilgi ses kancasını ölüm anında tetikle (Adım 5 ses sistemi buraya bağlanır)
+        OnMatchOutcomeAudioTrigger?.Invoke(playerWon);
+
+        // 3) Yalnızca ölen karakterin ölüm animasyonunu unscaledTime ile oynat
+        if (deadTarget != null)
+        {
+            if (deadTarget.TryGetComponent<SpriteRenderer>(out SpriteRenderer sr))
+            {
+                sr.color = Color.white;
+            }
+
+            if (deadTarget.TryGetComponent<Animator>(out Animator deadAnim))
+            {
+                deadAnim.updateMode = AnimatorUpdateMode.UnscaledTime;
+                deadAnim.SetTrigger("Die");
+            }
+        }
+
+        // 4) 2 saniye boyunca ölüm animasyonunun oynayıp oturmasını bekle
+        yield return new WaitForSecondsRealtime(DeathSequenceDuration);
+
+        // 5) Süre dolunca uygun ara ekranı aç
         if (activeInGameUI != null)
         {
-            activeInGameUI.ShowDefeat(CurrentDifficulty, CurrentStage, GetTotalStages(CurrentDifficulty));
+            int totalStages = GetTotalStages(CurrentDifficulty);
+            if (playerWon)
+            {
+                if (CurrentStage >= totalStages)
+                {
+                    activeInGameUI.ShowFinalVictory(CurrentDifficulty);
+                }
+                else
+                {
+                    activeInGameUI.ShowStageCleared(CurrentDifficulty, CurrentStage, totalStages);
+                }
+            }
+            else
+            {
+                activeInGameUI.ShowDefeat(CurrentDifficulty, CurrentStage, totalStages);
+            }
         }
+
+        deathSequenceCoroutine = null;
     }
 }

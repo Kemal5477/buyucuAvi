@@ -20,7 +20,7 @@ public class bonusController : MonoBehaviour
             {
                 if (cs != null)
                 {
-                    cs.canEkle(10.0f);
+                    cs.canEkle(40.0f);
                 }
             }
             else if (this.CompareTag("meteor"))

@@ -78,7 +78,12 @@ public class CanSistemi : MonoBehaviour
 
         string yazi = Mathf.CeilToInt(mevcutCan) + " / " + Mathf.CeilToInt(maxCan);
 
-        if (canYazisiTMP != null) canYazisiTMP.text = yazi;
+        if (canYazisiTMP != null)
+        {
+            canYazisiTMP.textWrappingMode = TextWrappingModes.NoWrap;
+            canYazisiTMP.alignment = TextAlignmentOptions.Center;
+            canYazisiTMP.text = yazi;
+        }
         if (canYazisiLegacy != null) canYazisiLegacy.text = yazi;
     }
 
@@ -86,8 +91,19 @@ public class CanSistemi : MonoBehaviour
     {
         olduMu = true;
         Debug.Log(gameObject.name + " yenildi!");
-        OnDied?.Invoke(this);
-        gameObject.SetActive(false);
+
+        if (TryGetComponent<Collider2D>(out Collider2D col)) col.enabled = false;
+        if (TryGetComponent<Rigidbody2D>(out Rigidbody2D rb)) rb.linearVelocity = Vector2.zero;
+
+        if (OnDied != null)
+        {
+            // Ölüm animasyonu oynatılacağı için objeyi gizleme; akışı GameSessionManager yönetir
+            OnDied.Invoke(this);
+        }
+        else
+        {
+            gameObject.SetActive(false);
+        }
     }
 
     public void canEkle(float miktar)

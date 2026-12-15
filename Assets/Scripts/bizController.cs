@@ -37,7 +37,7 @@ public class bizController : MonoBehaviour
     [Header("Ulti Ayarı")]
     [SerializeField] Transform dusmanHedef; // Sahnede düşman objesini buraya sürükleyin
     [SerializeField] float karaDelikSuresi = 3f;
-    [SerializeField] float karaDelikHasari = 40f;
+    [SerializeField] float karaDelikHasari = 45f; // Saniye başına hasar (3 sn x 45 = 135)
 
     void Start()
     {

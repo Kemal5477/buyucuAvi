@@ -149,7 +149,7 @@ public class EnemyRLBrain
     private int windowStepCount;
 
     public EnemyRLBrain(
-        int inputSize = 25,
+        int inputSize = 28,
         int hiddenSize = 48,
         int continuousSize = 3,
         int attackBranchSize = 4,
@@ -206,7 +206,7 @@ public class EnemyRLBrain
             w2 = CreateXavierArray(hidSize, hidSize, 1.0f),
             b2 = new float[hidSize],
             // Politika çıkış katmanları küçük ölçekle başlar -> başlangıçta eşit olasılıklı (rastgele) keşif
-            wMean = CreateXavierArray(hidSize, contSize, 0.1f),
+            wMean = CreateXavierArray(hidSize, contSize, 0.04f),
             bMean = new float[contSize],
             logStd = new float[contSize],
             wAttack = CreateXavierArray(hidSize, atkSize, 0.08f),
@@ -221,7 +221,7 @@ public class EnemyRLBrain
 
         for (int i = 0; i < contSize; i++)
         {
-            weights.logStd[i] = -0.35f; // std ≈ 0.70 (başlangıçta geniş rastgele hareket keşfi)
+            weights.logStd[i] = -0.18f; // std ≈ 0.83 (başlangıçta tek duvara kilitlenmeden dengeli keşif)
         }
 
         ResetOptimizerAndBuffers();

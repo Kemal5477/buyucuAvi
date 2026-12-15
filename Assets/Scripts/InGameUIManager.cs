@@ -26,6 +26,7 @@ public class InGameUIManager : MonoBehaviour
     // Pause Menüsü
     private GameObject pauseOverlay;
     private bool isPaused;
+    private bool pauseLocked;
 
     // Sonuç / Bölüm Geçiş Paneli
     private GameObject resultOverlay;
@@ -64,6 +65,7 @@ public class InGameUIManager : MonoBehaviour
         totalStages = maxStages;
 
         isPaused = false;
+        pauseLocked = false;
         isResultShown = false;
         activeResultKind = ResultKind.None;
 
@@ -88,8 +90,8 @@ public class InGameUIManager : MonoBehaviour
             aiTelemetryPanel.SetActive(showTelemetry);
         }
 
-        // ESC ile Pause Menüsü (Zafer/Yenilgi paneli açık değilken)
-        if (!isResultShown && Input.GetKeyDown(KeyCode.Escape))
+        // ESC ile Pause Menüsü (Zafer/Yenilgi paneli veya ölüm sekansı aktif değilken)
+        if (!isResultShown && !pauseLocked && Input.GetKeyDown(KeyCode.Escape))
         {
             TogglePause();
         }
@@ -103,9 +105,19 @@ public class InGameUIManager : MonoBehaviour
         }
     }
 
+    public void LockPauseMenu(bool locked)
+    {
+        pauseLocked = locked;
+        if (locked && isPaused)
+        {
+            isPaused = false;
+            if (pauseOverlay != null) pauseOverlay.SetActive(false);
+        }
+    }
+
     public void TogglePause()
     {
-        if (isResultShown) return;
+        if (isResultShown || pauseLocked) return;
 
         isPaused = !isPaused;
         Time.timeScale = isPaused ? 0f : 1f;
@@ -164,7 +176,7 @@ public class InGameUIManager : MonoBehaviour
         resultTitleText.color = new Color(1f, 0.42f, 0.42f, 1f);
         resultSubtitleText.text = "";
         resultSubtitleText.gameObject.SetActive(false);
-        primaryActionLabel.text = "Tekrar Dene";
+        primaryActionLabel.text = maxStages > 1 ? "Baştan Başla" : "Tekrar Dene";
     }
 
     private void OnPrimaryResultActionClicked()
@@ -178,7 +190,7 @@ public class InGameUIManager : MonoBehaviour
                 GameSessionManager.StartNewGame(currentDifficulty);
                 break;
             case ResultKind.Defeat:
-                GameSessionManager.RetryCurrentStage();
+                GameSessionManager.RestartFromStageOneKeepLearning();
                 break;
         }
     }
@@ -297,19 +309,20 @@ public class InGameUIManager : MonoBehaviour
         RectTransform boxRt = box.GetComponent<RectTransform>();
         boxRt.anchorMin = new Vector2(0.5f, 0.5f);
         boxRt.anchorMax = new Vector2(0.5f, 0.5f);
-        boxRt.sizeDelta = new Vector2(420f, 340f);
+        boxRt.sizeDelta = new Vector2(420f, 410f);
 
         Text title = CreateText(box.transform, "PauseTitle", "DURAKLATILDI", 30, TextAnchor.MiddleCenter, new Color(0.98f, 0.86f, 0.45f, 1f));
         RectTransform titleRt = title.rectTransform;
         titleRt.anchorMin = new Vector2(0f, 1f);
         titleRt.anchorMax = new Vector2(1f, 1f);
         titleRt.pivot = new Vector2(0.5f, 1f);
-        titleRt.anchoredPosition = new Vector2(0f, -24f);
+        titleRt.anchoredPosition = new Vector2(0f, -22f);
         titleRt.sizeDelta = new Vector2(0f, 48f);
 
-        CreateMenuButton(box.transform, "ResumeBtn", "Devam Et", new Color(0.2f, 0.52f, 0.34f, 1f), new Vector2(0f, 28f), TogglePause);
-        CreateMenuButton(box.transform, "RestartBtn", "Yeniden Başlat", new Color(0.28f, 0.32f, 0.55f, 1f), new Vector2(0f, -44f), () => GameSessionManager.RetryCurrentStage());
-        CreateMenuButton(box.transform, "MainMenuBtn", "Ana Menü", new Color(0.52f, 0.2f, 0.24f, 1f), new Vector2(0f, -116f), () => GameSessionManager.ReturnToMainMenu());
+        CreateMenuButton(box.transform, "ResumeBtn", "Devam Et", new Color(0.2f, 0.52f, 0.34f, 1f), new Vector2(0f, 72f), TogglePause);
+        CreateMenuButton(box.transform, "RestartStageBtn", "Bölümü Yeniden Başlat", new Color(0.26f, 0.36f, 0.58f, 1f), new Vector2(0f, 4f), () => GameSessionManager.RetryCurrentStage());
+        CreateMenuButton(box.transform, "RestartAllBtn", "Baştan Başlat", new Color(0.42f, 0.28f, 0.52f, 1f), new Vector2(0f, -64f), () => GameSessionManager.RestartFromStageOneKeepLearning());
+        CreateMenuButton(box.transform, "MainMenuBtn", "Ana Menü", new Color(0.52f, 0.2f, 0.24f, 1f), new Vector2(0f, -132f), () => GameSessionManager.ReturnToMainMenu());
 
         pauseOverlay.SetActive(false);
     }

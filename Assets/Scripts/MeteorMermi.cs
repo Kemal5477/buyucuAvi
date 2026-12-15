@@ -3,7 +3,7 @@ using UnityEngine;
 public class MeteorMermi : MonoBehaviour
 {
     public float hiz = 10f;
-    public float hasar = 25f;
+    public float hasar = 29f;
 
     private Transform hedef;
 
