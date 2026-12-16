@@ -21,6 +21,7 @@ public class bonusController : MonoBehaviour
                 if (cs != null)
                 {
                     cs.canEkle(GameBalanceRules.HealOrbAmount);
+                    GameAudioManager.PlayPickupHeal(isEnemy: false);
                 }
             }
             else if (this.CompareTag("meteor"))
@@ -29,6 +30,7 @@ public class bonusController : MonoBehaviour
                 {
                     // Bonusun tam bulunduğu konumda (transform.position) meteoru oluşturur
                     Instantiate(meteorPrefab, transform.position, Quaternion.identity);
+                    GameAudioManager.PlayPickupMeteor();
                 }
             }
             else if (this.CompareTag("kalkan"))
@@ -36,6 +38,7 @@ public class bonusController : MonoBehaviour
                 if (cs != null)
                 {
                     cs.EnableShield();
+                    GameAudioManager.PlayPickupShield();
                 }
             }
 

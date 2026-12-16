@@ -147,6 +147,7 @@ public class GameSessionManager : MonoBehaviour
             enemyAI_sc.ResetUntrainedSessionMemory();
         }
 
+        GameAudioManager.StopJingle();
         Time.timeScale = 1f;
         SceneManager.LoadScene(GameplaySceneName);
     }
@@ -160,6 +161,7 @@ public class GameSessionManager : MonoBehaviour
             CurrentStage++;
         }
 
+        GameAudioManager.StopJingle();
         Time.timeScale = 1f;
         SceneManager.LoadScene(GameplaySceneName);
     }
@@ -168,6 +170,7 @@ public class GameSessionManager : MonoBehaviour
     {
         EnsureInstance();
         // Kolay (Eğitimsiz) modda aynı bölümü tekrarlarken öğrenilen ağırlıklar korunur
+        GameAudioManager.StopJingle();
         Time.timeScale = 1f;
         SceneManager.LoadScene(GameplaySceneName);
     }
@@ -177,6 +180,7 @@ public class GameSessionManager : MonoBehaviour
         EnsureInstance();
         // 1. bölümden yeniden başlar; Kolay (Eğitimsiz) moddaki öğrenilmiş ağırlıklar korunur
         CurrentStage = 1;
+        GameAudioManager.StopJingle();
         Time.timeScale = 1f;
         SceneManager.LoadScene(GameplaySceneName);
     }
@@ -184,6 +188,7 @@ public class GameSessionManager : MonoBehaviour
     public static void ReturnToMainMenu()
     {
         EnsureInstance();
+        GameAudioManager.StopJingle();
         Time.timeScale = 1f;
         SceneManager.LoadScene(MainMenuSceneName);
     }
@@ -208,8 +213,9 @@ public class GameSessionManager : MonoBehaviour
         activeEnemyAI = FindFirstObjectByType<enemyAI_sc>();
         if (activeEnemyAI == null)
         {
-            // AnaMenu veya savaşsız sahnedeyiz; sadece zaman ölçeğini normal tut
+            // AnaMenu veya savaşsız sahnedeyiz; lobi müziğini çal ve zaman ölçeğini normal tut
             Time.timeScale = 1f;
+            GameAudioManager.PlayMenuMusic();
             return;
         }
 
@@ -220,6 +226,7 @@ public class GameSessionManager : MonoBehaviour
         }
 
         Time.timeScale = 1f;
+        GameAudioManager.PlayBattleMusic(CurrentDifficulty);
 
         // Zorluk & bölüm ayarlarını düşmana uygula
         enemyAI_sc.AIBrainMode targetMode = GetBrainModeForDifficulty(CurrentDifficulty);
@@ -240,23 +247,38 @@ public class GameSessionManager : MonoBehaviour
         activeEnemyAI.globalAttackCooldown = GetGlobalAttackCooldown(CurrentDifficulty);
         activeEnemyAI.attackCooldownMultiplier = GetAttackCooldownMultiplier(CurrentDifficulty);
 
-        // Zorluğa göre hareket, dash ve büyü hızı temposu (Master gerçek boss hissi versin)
-        if (CurrentDifficulty == GameDifficulty.HardPretrained)
+        // Zorluğa göre hareket, dash, nişan penceresi ve büyü hızı temposu (Master gerçek boss hissi versin)
+        if (CurrentDifficulty == GameDifficulty.EasyUntrained)
+        {
+            activeEnemyAI.maxAimLeadAngle = 30f; // Kolay mod: daha dengeli vuruş açısı
+        }
+        else if (CurrentDifficulty == GameDifficulty.HardPretrained)
         {
             activeEnemyAI.moveSpeed = 5.4f;
             activeEnemyAI.projectileSpeed = 9.0f;
+            activeEnemyAI.maxAimLeadAngle = 27f; // Kolay (30°) ile Master (24°) arası dengeli nişan
             activeEnemyAI.spreadProjectileSpeed = 8.4f;
             activeEnemyAI.snowballFlightSpeed = 9.0f;
         }
         else if (CurrentDifficulty == GameDifficulty.MasterBoss)
         {
-            // Hitbox'ı aşırı büyütmeden hafif boss vurgusu + yüksek çeviklik ve dengeli mermi hızı
+            // Sinematik Master Boss girişi (~4.0 sn): bgm_master 1:22'den başlayınca tam 1:26 patlama anında savaşa girer!
+            if (activeEnemyAI.TryGetComponent<enemyController>(out enemyController entryCtrl))
+            {
+                entryCtrl.doorOpenDelay = 1.25f;
+                entryCtrl.walkSpeed = 0.72f; // 1.76 birim / 0.72 ≈ 2.44 sn yürüyüş -> 1.25 + 2.44 = 3.69 sn varış
+            }
+            activeEnemyAI.entryAttackGraceSeconds = 0.30f; // 3.69 + 0.30 ≈ 4.00 sn (tam 1:26 patlama anı!)
+
+            // Hitbox'ı aşırı büyütmeden hafif boss vurgusu + yüksek çeviklik ve dengeli saldırı ritmi
             activeEnemyAI.transform.localScale = new Vector3(2.85f, 2.85f, 2.85f);
             activeEnemyAI.moveSpeed = 6.2f;
             activeEnemyAI.dashSpeed = 12.5f;
             activeEnemyAI.projectileSpeed = 10.0f;
+            activeEnemyAI.maxAimLeadAngle = 24f; // Master'da daha keskin ve isabetli ön-nişan penceresi
             activeEnemyAI.spreadProjectileSpeed = 9.2f;
             activeEnemyAI.snowballFlightSpeed = 9.6f;
+            activeEnemyAI.spreadCooldown = 5.6f; // 5.6 * 0.85 ≈ 4.76 sn -> 3'lü yelpaze taktiksel özel saldırı, Alev ana saldırı
             activeEnemyAI.shortDashCooldown = 1.5f;
             activeEnemyAI.longDashCooldown = 3.8f;
         }
@@ -359,7 +381,10 @@ public class GameSessionManager : MonoBehaviour
 
         Time.timeScale = 0f;
 
-        // 2) Zafer / Yenilgi ses kancasını ölüm anında tetikle (Adım 5 ses sistemi buraya bağlanır)
+        // 2) Ölüm anı ses ve müzik akışını tetikle
+        int totalStages = GetTotalStages(CurrentDifficulty);
+        bool isFinalStage = CurrentStage >= totalStages;
+        GameAudioManager.HandleDeathMoment(playerWon, isFinalStage);
         OnMatchOutcomeAudioTrigger?.Invoke(playerWon);
 
         // 3) Yalnızca ölen karakterin ölüm animasyonunu unscaledTime ile oynat
@@ -380,13 +405,13 @@ public class GameSessionManager : MonoBehaviour
         // 4) 2 saniye boyunca ölüm animasyonunun oynayıp oturmasını bekle
         yield return new WaitForSecondsRealtime(DeathSequenceDuration);
 
-        // 5) Süre dolunca uygun ara ekranı aç
+        // 5) Süre dolunca uygun ara ekranı aç ve müziği kıs/durdur + Zafer / Game Over fanfarını çal
+        GameAudioManager.HandleResultScreenShown(playerWon, isFinalStage);
         if (activeInGameUI != null)
         {
-            int totalStages = GetTotalStages(CurrentDifficulty);
             if (playerWon)
             {
-                if (CurrentStage >= totalStages)
+                if (isFinalStage)
                 {
                     activeInGameUI.ShowFinalVictory(CurrentDifficulty);
                 }

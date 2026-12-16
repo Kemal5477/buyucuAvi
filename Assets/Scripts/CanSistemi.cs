@@ -67,6 +67,11 @@ public class CanSistemi : MonoBehaviour
             }
             Ol();
         }
+        else
+        {
+            if (CompareTag("Player")) GameAudioManager.PlayHitPlayer();
+            else GameAudioManager.PlayHitEnemy();
+        }
     }
 
     void ArayuzuGuncelle()

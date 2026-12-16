@@ -44,7 +44,11 @@ public class MainMenuController : MonoBehaviour
         if (button == null) return;
 
         button.onClick.RemoveListener(action);
-        button.onClick.AddListener(action);
+        button.onClick.AddListener(() =>
+        {
+            GameAudioManager.PlayUiClick();
+            action();
+        });
 
         if (enableButtonAnimations)
         {

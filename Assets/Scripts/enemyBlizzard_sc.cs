@@ -24,7 +24,13 @@ public class enemyBlizzard_sc : MonoBehaviour
     private Transform target;
     private bizController targetBiz;
     private SpriteRenderer spriteRenderer;
+    private SpellSpriteAnimator spriteAnimator;
     private Sprite blizzardZoneSprite;
+    private Sprite[] blizzardLoopFrames;
+    private Sprite[] blizzardFadeFrames;
+    private Sprite[] shatterFrames;
+    private bool hasDirectionalFlightSprite;
+    private bool fadeAnimationStarted;
 
     private Vector2 landingPoint;
     private bool isZoneActive;
@@ -75,9 +81,36 @@ public class enemyBlizzard_sc : MonoBehaviour
         {
             spriteRenderer = gameObject.AddComponent<SpriteRenderer>();
         }
-        spriteRenderer.sprite = customSnowballSprite != null ? customSnowballSprite : GetOrCreateSnowballSprite();
+
+        Sprite[] flightFrames = customSnowballSprite == null ? SpellVfxLibrary.IceShardFrames : null;
+        blizzardLoopFrames = customBlizzardSprite == null ? SpellVfxLibrary.FrostNovaFrames : null;
+        blizzardFadeFrames = customBlizzardSprite == null ? SpellVfxLibrary.FrostNovaFadeFrames : null;
+        shatterFrames = SpellVfxLibrary.IceShatterFrames;
+        fadeAnimationStarted = false;
+
+        if (flightFrames != null && flightFrames.Length > 0)
+        {
+            hasDirectionalFlightSprite = true;
+            spriteAnimator = GetComponent<SpellSpriteAnimator>();
+            if (spriteAnimator == null) spriteAnimator = gameObject.AddComponent<SpellSpriteAnimator>();
+            spriteAnimator.Play(flightFrames, fps: 12f, shouldLoop: true, destroyWhenDone: false);
+
+            Vector2 dir = landingPoint - (Vector2)transform.position;
+            if (dir.sqrMagnitude > 0.0001f)
+            {
+                float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
+                transform.rotation = Quaternion.Euler(0f, 0f, angle);
+            }
+            transform.localScale = new Vector3(1.32f, 1.32f, 1f);
+        }
+        else
+        {
+            hasDirectionalFlightSprite = false;
+            spriteRenderer.sprite = customSnowballSprite != null ? customSnowballSprite : GetOrCreateSnowballSprite();
+            transform.localScale = new Vector3(1.1f, 1.1f, 1f);
+        }
+
         spriteRenderer.sortingOrder = 6;
-        transform.localScale = new Vector3(1.1f, 1.1f, 1f);
     }
 
     private void FixedUpdate()
@@ -100,7 +133,10 @@ public class enemyBlizzard_sc : MonoBehaviour
         Vector2 current = transform.position;
         Vector2 next = Vector2.MoveTowards(current, landingPoint, snowballSpeed * dt);
         transform.position = next;
-        transform.Rotate(0f, 0f, -360f * dt);
+        if (!hasDirectionalFlightSprite)
+        {
+            transform.Rotate(0f, 0f, -360f * dt);
+        }
 
         // Uçuş sırasında oyuncuya doğrudan temas ederse olduğu yerde fırtınayı aç
         if (target != null && Vector2.Distance(next, target.position) <= directHitRadius)
@@ -120,18 +156,42 @@ public class enemyBlizzard_sc : MonoBehaviour
         isZoneActive = true;
         zoneTimer = blizzardDuration;
         damageTickTimer = 0.25f; // İlk hasar kontrolü kısa sürede başlasın
+        fadeAnimationStarted = false;
         transform.position = center;
+        transform.rotation = Quaternion.identity;
 
+        if (owner == null || !owner.IsTrainingSimulationActive)
+        {
+            GameAudioManager.PlayBlizzardOpen();
+            if (shatterFrames != null && shatterFrames.Length > 0)
+            {
+                SpellSpriteAnimator.SpawnOneShot(shatterFrames, center, scale: 2.15f, sortingOrder: 7, fps: 14f);
+            }
+        }
+
+        bool useAnimatedFrostNova = blizzardLoopFrames != null && blizzardLoopFrames.Length > 0;
         if (spriteRenderer != null)
         {
-            spriteRenderer.sprite = blizzardZoneSprite != null ? blizzardZoneSprite : GetOrCreateBlizzardZoneSprite();
             // Arka planın (0) üstünde, karakterlerin (2 ve 5) ayaklarının altında görünsün
             spriteRenderer.sortingOrder = 1;
-            spriteRenderer.color = new Color(0.78f, 0.94f, 1f, 0.72f);
+
+            if (useAnimatedFrostNova)
+            {
+                if (spriteAnimator == null) spriteAnimator = gameObject.AddComponent<SpellSpriteAnimator>();
+                spriteAnimator.Play(blizzardLoopFrames, fps: 12f, shouldLoop: true, destroyWhenDone: false);
+                spriteRenderer.color = new Color(1f, 1f, 1f, 0.90f);
+            }
+            else
+            {
+                if (spriteAnimator != null) spriteAnimator.enabled = false;
+                spriteRenderer.sprite = blizzardZoneSprite != null ? blizzardZoneSprite : GetOrCreateBlizzardZoneSprite();
+                spriteRenderer.color = new Color(0.78f, 0.94f, 1f, 0.72f);
+            }
         }
 
         float diameter = blizzardRadius * 2f;
-        transform.localScale = new Vector3(diameter, diameter, 1f);
+        float visualScale = useAnimatedFrostNova ? diameter * 1.12f : diameter;
+        transform.localScale = new Vector3(visualScale, visualScale, 1f);
 
         // Açıldığı anda oyuncu alanın içindeyse yavaşlatmayı hemen uygula
         ApplyZoneEffectIfTargetInside(0f, true);
@@ -140,10 +200,17 @@ public class enemyBlizzard_sc : MonoBehaviour
     private void UpdateBlizzardZone(float dt)
     {
         zoneTimer -= dt;
-        transform.Rotate(0f, 0f, 95f * dt);
+        bool hasAnimatedNova = blizzardLoopFrames != null && blizzardLoopFrames.Length > 0;
+        transform.Rotate(0f, 0f, (hasAnimatedNova ? 38f : 95f) * dt);
 
-        // Son 0.8 saniyede yumuşakça şeffaflaşarak kaybolsun
-        if (spriteRenderer != null && zoneTimer < 0.8f)
+        // Son 0.67 saniyede 8 karelik frost_nova_fade animasyonuna pürüzsüz geçiş yap
+        if (hasAnimatedNova && !fadeAnimationStarted && zoneTimer <= 0.67f &&
+            blizzardFadeFrames != null && blizzardFadeFrames.Length > 0 && spriteAnimator != null)
+        {
+            fadeAnimationStarted = true;
+            spriteAnimator.Play(blizzardFadeFrames, fps: 12f, shouldLoop: false, destroyWhenDone: false);
+        }
+        else if (!hasAnimatedNova && spriteRenderer != null && zoneTimer < 0.8f)
         {
             float alpha = Mathf.Clamp01(zoneTimer / 0.8f) * 0.72f;
             spriteRenderer.color = new Color(0.78f, 0.94f, 1f, alpha);

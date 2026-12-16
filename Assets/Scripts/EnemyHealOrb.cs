@@ -123,6 +123,7 @@ public class EnemyHealOrb : MonoBehaviour
             string.Equals(tag, "buz", StringComparison.Ordinal))
         {
             consumed = true;
+            GameAudioManager.PlayHitEnemy();
             ownerAI?.NotifyHealOrbDestroyedByPlayer();
             Destroy(other.gameObject);
             Destroy(gameObject);
@@ -137,6 +138,7 @@ public class EnemyHealOrb : MonoBehaviour
         if (ownerHealth != null && !ownerHealth.OlduMu)
         {
             ownerHealth.canEkle(fixedHealAmount);
+            GameAudioManager.PlayPickupHeal(isEnemy: true);
         }
 
         ownerAI?.NotifyHealOrbCollected();
