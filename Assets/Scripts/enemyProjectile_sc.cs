@@ -22,6 +22,14 @@ public class enemyProjectile_sc : MonoBehaviour
     private float hitRewardScale = 1f;
     private float missPenaltyScale = 1f;
     private bool resolved;
+    private Sprite[] impactFrames;
+    private float impactScale = 1.4f;
+
+    public void ConfigureImpactEffect(Sprite[] frames, float scale = 1.4f)
+    {
+        impactFrames = frames;
+        impactScale = scale;
+    }
 
     public void Launch(
         enemyAI_sc ownerAgent,
@@ -106,6 +114,11 @@ public class enemyProjectile_sc : MonoBehaviour
         if (hitObject != null)
         {
             hitObject.SendMessage("TakeDamage", damage, SendMessageOptions.DontRequireReceiver);
+        }
+
+        if (impactFrames != null && impactFrames.Length > 0 && (owner == null || !owner.IsTrainingSimulationActive))
+        {
+            SpellSpriteAnimator.SpawnOneShot(impactFrames, transform.position, impactScale, sortingOrder: 7, fps: 14f);
         }
 
         if (owner != null)

@@ -27,6 +27,10 @@ public class InGameUIManager : MonoBehaviour
     private GameObject pauseOverlay;
     private bool isPaused;
     private bool pauseLocked;
+    private Button musicToggleButton;
+    private Text musicToggleLabel;
+    private Button sfxToggleButton;
+    private Text sfxToggleLabel;
 
     // Sonuç / Bölüm Geçiş Paneli
     private GameObject resultOverlay;
@@ -124,6 +128,7 @@ public class InGameUIManager : MonoBehaviour
         if (pauseOverlay != null)
         {
             pauseOverlay.SetActive(isPaused);
+            if (isPaused) RefreshAudioToggleButtons();
         }
     }
 
@@ -309,7 +314,7 @@ public class InGameUIManager : MonoBehaviour
         RectTransform boxRt = box.GetComponent<RectTransform>();
         boxRt.anchorMin = new Vector2(0.5f, 0.5f);
         boxRt.anchorMax = new Vector2(0.5f, 0.5f);
-        boxRt.sizeDelta = new Vector2(420f, 410f);
+        boxRt.sizeDelta = new Vector2(420f, 476f);
 
         Text title = CreateText(box.transform, "PauseTitle", "DURAKLATILDI", 30, TextAnchor.MiddleCenter, new Color(0.98f, 0.86f, 0.45f, 1f));
         RectTransform titleRt = title.rectTransform;
@@ -319,12 +324,62 @@ public class InGameUIManager : MonoBehaviour
         titleRt.anchoredPosition = new Vector2(0f, -22f);
         titleRt.sizeDelta = new Vector2(0f, 48f);
 
-        CreateMenuButton(box.transform, "ResumeBtn", "Devam Et", new Color(0.2f, 0.52f, 0.34f, 1f), new Vector2(0f, 72f), TogglePause);
-        CreateMenuButton(box.transform, "RestartStageBtn", "Bölümü Yeniden Başlat", new Color(0.26f, 0.36f, 0.58f, 1f), new Vector2(0f, 4f), () => GameSessionManager.RetryCurrentStage());
-        CreateMenuButton(box.transform, "RestartAllBtn", "Baştan Başlat", new Color(0.42f, 0.28f, 0.52f, 1f), new Vector2(0f, -64f), () => GameSessionManager.RestartFromStageOneKeepLearning());
-        CreateMenuButton(box.transform, "MainMenuBtn", "Ana Menü", new Color(0.52f, 0.2f, 0.24f, 1f), new Vector2(0f, -132f), () => GameSessionManager.ReturnToMainMenu());
+        CreateMenuButton(box.transform, "ResumeBtn", "Devam Et", new Color(0.2f, 0.52f, 0.34f, 1f), new Vector2(0f, 108f), TogglePause);
+        CreateMenuButton(box.transform, "RestartStageBtn", "Bölümü Yeniden Başlat", new Color(0.26f, 0.36f, 0.58f, 1f), new Vector2(0f, 40f), () => GameSessionManager.RetryCurrentStage());
+        CreateMenuButton(box.transform, "RestartAllBtn", "Baştan Başlat", new Color(0.42f, 0.28f, 0.52f, 1f), new Vector2(0f, -28f), () => GameSessionManager.RestartFromStageOneKeepLearning());
+        CreateMenuButton(box.transform, "MainMenuBtn", "Ana Menü", new Color(0.52f, 0.2f, 0.24f, 1f), new Vector2(0f, -96f), () => GameSessionManager.ReturnToMainMenu());
 
+        // Alt satır: Müzik ve Ses Efektleri ayrı aç/kapa butonları
+        musicToggleButton = CreateButton(box.transform, "MusicToggleBtn", "Müzik: Açık", new Color(0.22f, 0.40f, 0.36f, 1f), OnMusicToggleClicked, 19);
+        RectTransform mRt = musicToggleButton.GetComponent<RectTransform>();
+        mRt.anchorMin = new Vector2(0.5f, 0.5f);
+        mRt.anchorMax = new Vector2(0.5f, 0.5f);
+        mRt.anchoredPosition = new Vector2(-80f, -168f);
+        mRt.sizeDelta = new Vector2(148f, 46f);
+        musicToggleLabel = musicToggleButton.GetComponentInChildren<Text>();
+
+        sfxToggleButton = CreateButton(box.transform, "SfxToggleBtn", "Efekt: Açık", new Color(0.22f, 0.40f, 0.36f, 1f), OnSfxToggleClicked, 19);
+        RectTransform sRt = sfxToggleButton.GetComponent<RectTransform>();
+        sRt.anchorMin = new Vector2(0.5f, 0.5f);
+        sRt.anchorMax = new Vector2(0.5f, 0.5f);
+        sRt.anchoredPosition = new Vector2(80f, -168f);
+        sRt.sizeDelta = new Vector2(148f, 46f);
+        sfxToggleLabel = sfxToggleButton.GetComponentInChildren<Text>();
+
+        RefreshAudioToggleButtons();
         pauseOverlay.SetActive(false);
+    }
+
+    private void OnMusicToggleClicked()
+    {
+        GameAudioManager.ToggleMusicMute();
+        RefreshAudioToggleButtons();
+    }
+
+    private void OnSfxToggleClicked()
+    {
+        GameAudioManager.ToggleSfxMute();
+        RefreshAudioToggleButtons();
+    }
+
+    private void RefreshAudioToggleButtons()
+    {
+        Color activeColor = new Color(0.20f, 0.44f, 0.36f, 1f);
+        Color mutedColor = new Color(0.32f, 0.22f, 0.26f, 1f);
+
+        if (musicToggleButton != null && musicToggleLabel != null)
+        {
+            bool muted = GameAudioManager.IsMusicMuted;
+            musicToggleLabel.text = muted ? "Müzik: Kapalı" : "Müzik: Açık";
+            if (musicToggleButton.TryGetComponent<Image>(out Image img)) img.color = muted ? mutedColor : activeColor;
+        }
+
+        if (sfxToggleButton != null && sfxToggleLabel != null)
+        {
+            bool muted = GameAudioManager.IsSfxMuted;
+            sfxToggleLabel.text = muted ? "Efekt: Kapalı" : "Efekt: Açık";
+            if (sfxToggleButton.TryGetComponent<Image>(out Image img)) img.color = muted ? mutedColor : activeColor;
+        }
     }
 
     private void BuildResultPanel(Transform parent)
@@ -408,7 +463,11 @@ public class InGameUIManager : MonoBehaviour
         cb.highlightedColor = new Color(1.15f, 1.15f, 1.15f, 1f);
         cb.pressedColor = new Color(0.82f, 0.82f, 0.82f, 1f);
         btn.colors = cb;
-        btn.onClick.AddListener(onClick);
+        btn.onClick.AddListener(() =>
+        {
+            GameAudioManager.PlayUiClick();
+            onClick?.Invoke();
+        });
 
         Text txt = CreateText(obj.transform, "Label", label, fontSize, TextAnchor.MiddleCenter, Color.white);
         StretchRect(txt.rectTransform, 8f, 4f);

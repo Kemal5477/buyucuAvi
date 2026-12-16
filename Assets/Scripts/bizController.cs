@@ -95,12 +95,14 @@ public class bizController : MonoBehaviour
     public void AlevSaldirisi()
     {
         MermiAtesle(alevPrefab, alevHizi);
+        GameAudioManager.PlayPlayerFire();
     }
 
     // 2. Slot: Buz Saldırısı
     public void BuzSaldirisi()
     {
         MermiAtesle(buzPrefab, buzHizi);
+        GameAudioManager.PlayPlayerIce();
     }
 
     // 3. Slot: Kara Delik Ulti (Düşman neredeyse tam üstünde açılır)
@@ -135,6 +137,7 @@ public class bizController : MonoBehaviour
         GameObject karaDelik = Instantiate(karaDelikPrefab, hedefKonum, Quaternion.identity);
         Destroy(karaDelik, karaDelikSuresi);
         SaldiriAnimasyonuBaslat();
+        GameAudioManager.PlayPlayerUlti();
     }
 
     private void MermiAtesle(GameObject prefab, float hiz)

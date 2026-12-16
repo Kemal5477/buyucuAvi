@@ -949,7 +949,7 @@ MonoBehaviour:
   enableEnemyHealOrbs: 1
   healOrbSprite: {fileID: -524950724884202592, guid: 98b3f695b77d88f41a8179082b16b191, type: 3}
   healOrbAnimatorController: {fileID: 9100000, guid: ac1894c1676813143ac87623cea37693, type: 2}
-  healOrbSpawnInterval: {x: 10, y: 15}
+  healOrbSpawnInterval: {x: 20, y: 30}
   healOrbLifetime: 8
   healOrbFixedHealAmount: 35
   healOrbPickupRadius: 0.88

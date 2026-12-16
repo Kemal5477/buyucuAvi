@@ -66,7 +66,7 @@ namespace BuyucuAvi.Tests
             float masterGlobal = GameBalanceRules.GetGlobalAttackCooldown(GameBalanceRules.DifficultyTier.MasterBoss);
 
             Assert.AreEqual(1.00f, easyGlobal, 1e-4f);
-            Assert.AreEqual(0.65f, hardGlobal, 1e-4f);
+            Assert.AreEqual(0.52f, hardGlobal, 1e-4f);
             Assert.AreEqual(0.40f, masterGlobal, 1e-4f);
             Assert.Greater(easyGlobal, hardGlobal);
             Assert.Greater(hardGlobal, masterGlobal);
@@ -76,7 +76,7 @@ namespace BuyucuAvi.Tests
             float masterMult = GameBalanceRules.GetAttackCooldownMultiplier(GameBalanceRules.DifficultyTier.MasterBoss);
 
             Assert.AreEqual(1.25f, easyMult, 1e-4f);
-            Assert.AreEqual(1.05f, hardMult, 1e-4f);
+            Assert.AreEqual(0.92f, hardMult, 1e-4f);
             Assert.AreEqual(0.85f, masterMult, 1e-4f);
         }
 

@@ -83,7 +83,7 @@ public static class GameBalanceRules
             case DifficultyTier.EasyUntrained:
                 return 1.00f;
             case DifficultyTier.HardPretrained:
-                return 0.65f;
+                return 0.52f;
             case DifficultyTier.MasterBoss:
                 return 0.40f;
             default:
@@ -98,7 +98,7 @@ public static class GameBalanceRules
             case DifficultyTier.EasyUntrained:
                 return 1.25f;
             case DifficultyTier.HardPretrained:
-                return 1.05f;
+                return 0.92f;
             case DifficultyTier.MasterBoss:
                 return 0.85f;
             default:

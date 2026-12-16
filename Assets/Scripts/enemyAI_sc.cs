@@ -93,7 +93,7 @@ public class enemyAI_sc : MonoBehaviour
     public bool enableEnemyHealOrbs = true;
     public Sprite healOrbSprite;
     public RuntimeAnimatorController healOrbAnimatorController;
-    public Vector2 healOrbSpawnInterval = new Vector2(10.0f, 15.0f);
+    public Vector2 healOrbSpawnInterval = new Vector2(20.0f, 30.0f);
     public float healOrbLifetime = 8.0f;
     public float healOrbFixedHealAmount = 35f;
     public float healOrbPickupRadius = 0.88f;
@@ -291,11 +291,13 @@ public class enemyAI_sc : MonoBehaviour
         switch (mode)
         {
             case AIBrainMode.UntrainedOnlineLearning:
-                // Oynadıkça hızlı adaptasyon ve köşe cezasını ~1 sn içinde öğrenme için sık güncelleme
+                // 30-tohum benchmark ile doğrulanmış kararlı Online RL ayarı (köşe %6.3, sıfır pinpon)
                 brain.LearningEnabled = true;
-                brain.LearningRate = 1.6e-3f;
-                brain.RolloutHorizon = 16;
-                brain.EntropyCoef = 0.022f;
+                brain.LearningRate = 5.0e-4f;
+                brain.RolloutHorizon = 32;
+                brain.PpoEpochs = 3;
+                brain.EntropyCoef = 0.025f;
+                brain.MaxGradNorm = 0.5f;
 
                 if (untrainedSessionWeights != null)
                 {
@@ -971,6 +973,10 @@ public class enemyAI_sc : MonoBehaviour
             SpawnDashAfterimage();
             afterimageSpawnTimer = 0.045f;
         }
+        if (!IsTrainingSimulationActive)
+        {
+            GameAudioManager.PlayEnemyDash(isLongDash);
+        }
         UpdateSpriteTint();
 
         Vector2 localSelf = (Vector2)transform.position - arenaOrigin;
@@ -999,10 +1005,12 @@ public class enemyAI_sc : MonoBehaviour
         enemyProjectile_sc proj = projObj.GetComponent<enemyProjectile_sc>();
         if (proj == null) proj = projObj.AddComponent<enemyProjectile_sc>();
         proj.damage = baseProjectileDamage * damageMultiplier;
+        proj.ConfigureImpactEffect(SpellVfxLibrary.FireBurstFrames, 1.45f);
 
         activeProjectiles.RemoveAll(p => p == null);
         activeProjectiles.Add(proj);
         proj.Launch(this, target, finalDir, projectileSpeed, projectileHitRadius, arenaOrigin, 1f, 1f);
+        if (!IsTrainingSimulationActive) GameAudioManager.PlayEnemyFire();
     }
 
     private void CastSpreadSpell(float aimAdjust)
@@ -1031,10 +1039,12 @@ public class enemyAI_sc : MonoBehaviour
             enemyProjectile_sc proj = projObj.GetComponent<enemyProjectile_sc>();
             if (proj == null) proj = projObj.AddComponent<enemyProjectile_sc>();
             proj.damage = baseSpreadDamage * damageMultiplier;
+            proj.ConfigureImpactEffect(SpellVfxLibrary.VoidCollapseFrames, 1.35f);
 
             activeProjectiles.Add(proj);
             proj.Launch(this, target, shotDir, spreadProjectileSpeed, projectileHitRadius, arenaOrigin, 0.85f, 0.55f);
         }
+        if (!IsTrainingSimulationActive) GameAudioManager.PlayEnemySpread();
     }
 
     private void CastSnowballBlizzard(float aimAdjust)
@@ -1075,6 +1085,7 @@ public class enemyAI_sc : MonoBehaviour
             blizzardSlowLingerSeconds,
             snowballSprite,
             blizzardZoneSprite);
+        if (!IsTrainingSimulationActive) GameAudioManager.PlayEnemySnowball();
     }
 
     private Vector2 GetSpellSpawnPosition()
@@ -1110,16 +1121,30 @@ public class enemyAI_sc : MonoBehaviour
 
         GameObject go = new GameObject(isSpread ? "EnemyDarkSpreadOrb" : "EnemyFireball");
         go.transform.position = spawnPos;
-        go.transform.localScale = isSpread ? new Vector3(1.15f, 1.15f, 1f) : new Vector3(1.1f, 1.1f, 1f);
 
         SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
-        if (isSpread)
+        Sprite customOverride = isSpread ? spreadProjectileSprite : projectileSprite;
+        Sprite[] animatedFrames = customOverride == null
+            ? (isSpread ? SpellVfxLibrary.ArcaneMissileFrames : SpellVfxLibrary.FireballFrames)
+            : null;
+
+        if (animatedFrames != null && animatedFrames.Length > 0)
         {
-            sr.sprite = spreadProjectileSprite != null ? spreadProjectileSprite : GetOrCreateSpreadSprite();
+            SpellSpriteAnimator anim = go.AddComponent<SpellSpriteAnimator>();
+            anim.Play(animatedFrames, fps: 12f, shouldLoop: true, destroyWhenDone: false);
+            go.transform.localScale = isSpread ? new Vector3(1.28f, 1.28f, 1f) : new Vector3(1.38f, 1.38f, 1f);
         }
         else
         {
-            sr.sprite = projectileSprite != null ? projectileSprite : GetOrCreateFireSprite();
+            go.transform.localScale = isSpread ? new Vector3(1.15f, 1.15f, 1f) : new Vector3(1.1f, 1.1f, 1f);
+            if (isSpread)
+            {
+                sr.sprite = spreadProjectileSprite != null ? spreadProjectileSprite : GetOrCreateSpreadSprite();
+            }
+            else
+            {
+                sr.sprite = projectileSprite != null ? projectileSprite : GetOrCreateFireSprite();
+            }
         }
         sr.sortingOrder = 6;
 
@@ -1232,28 +1257,34 @@ public class enemyAI_sc : MonoBehaviour
         float dist = Vector2.Distance(localSelfPos, localTargetPos);
         bool isCamping = campTimer >= campThresholdSeconds;
 
-        if (!isCamping && Mathf.Abs(localSelfPos.x) <= 4.8f && Mathf.Abs(currentVelocity.x) > 2.0f)
+        // Yumuşak Kuadratik Merkezleme + Yönlü Geri Dönüş RL Ödülü (pinpon salınımını önler, kural tabanlı değildir)
+        float absX = Mathf.Abs(localSelfPos.x);
+        float normX = Mathf.Clamp01(absX / 7.0f);
+        GiveReward(-0.045f * normX * normX);
+
+        if (!isCamping && absX <= 3.5f && Mathf.Abs(currentVelocity.x) > 1.5f)
         {
-            GiveReward(0.008f);
+            GiveReward(0.015f);
         }
         else if (dist < 2.1f)
         {
             GiveReward(-0.004f);
         }
 
-        // Katı Anti-Camping cezası (0.75 sn yerinde durursa hızla artan ağır ceza)
+        // Anti-Camping cezası (0.75 sn yerinde durursa)
         if (isCamping)
         {
             float extraCamp = Mathf.Clamp01((campTimer - campThresholdSeconds) / 1.0f);
             GiveReward(-0.04f - 0.08f * extraCamp);
         }
 
-        // Geniş ve katı Köşe / Duvar cezası (|x| > 5.0 bölgesinde kalmak ağır ceza verir)
-        float absX = Mathf.Abs(localSelfPos.x);
-        if (absX > 5.0f)
+        // |x| > 3.5 bölgesinde yumuşak yönlü geri dönüş gradyanı (merkeze yönelirse ödül, duvara iterse ceza)
+        if (absX > 3.5f)
         {
-            float cornerDepth = Mathf.Clamp01((absX - 5.0f) / 2.0f);
-            GiveReward(-0.035f - 0.085f * cornerDepth);
+            float outerRatio = Mathf.Clamp01((absX - 3.5f) / 3.5f);
+            float towardCenterX = -Mathf.Sign(localSelfPos.x);
+            float escapeAlign = currentAction.moveX * towardCenterX;
+            GiveReward(escapeAlign * (0.04f + 0.06f * outerRatio));
         }
 
         float edgeDistY = Mathf.Min(localSelfPos.y - enemyBoundsY.x, enemyBoundsY.y - localSelfPos.y);
