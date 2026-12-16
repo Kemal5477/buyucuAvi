@@ -25,3 +25,13 @@ Karanlığın diyarı tamamen yutmasına izin vermeyen son **Büyücü Avcısı*
 * **⚔️ 10 Bölümlük Arena İlerlemesi:** Her bölümde giderek zorlaşan ve dinamik can barlarıyla takip edilen destansı düellolar.
 
 ![Oyun İçi Oynanış](screenshots/gameplay.png)
+
+## 🎮 Oynanış
+
+Ekrana mouse ile tıklayarak istediğin yöne doğru ateş edebilirsiniz ve bu sadece alev özelliğini kullanır.Aynı zamanda 1 tuşuna basarak da alev özelliğini kullanabilirsiniz.Alev özelliğinin bekleme süresi 1 saniyedir.
+
+2 tuşuna basarak buz özelliğini kullanabilirsiniz ve bastığınız an imlecin olduğu yere doğru ateş eder, düşmanı vurabilirseniz düşman hasar alır ve biraz yavaşlar.
+Bekleme süresi 10 saniyedir.
+
+3 tuşuna basarak ultinizi (kara delik) kullanabilirsiniz.3 tuşuna bastığınız an düşman nerde olursa olsun yerinde sabitlenir ve kara delik tarafından ağır hasar alır ve 
+düşman sabitlenmişken siz de ona ateş edebilirsiniz. Bekleme süresi 30 saniyedir.
