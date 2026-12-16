@@ -35,3 +35,7 @@ Bekleme süresi 10 saniyedir.
 
 3 tuşuna basarak ultinizi (kara delik) kullanabilirsiniz.3 tuşuna bastığınız an düşman nerde olursa olsun yerinde sabitlenir ve kara delik tarafından ağır hasar alır ve 
 düşman sabitlenmişken siz de ona ateş edebilirsiniz. Bekleme süresi 30 saniyedir.
+
+## Oynanış videosu -> https://youtu.be/jdr6lWcoBJA
+
+## Oynamak için -> https://obeq.itch.io/wizard-hunting
